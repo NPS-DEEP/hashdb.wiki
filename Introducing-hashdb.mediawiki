@@ -1,16 +1,21 @@
 Welcome to the hashdb wiki!
 
-hashdb provides tools for managing databases of chunk hashes and for performing hash lookups.  Chunk hashes are hashes taken on chunks of data, and are typically 4K in size.  A database is typically populated by running md5deep on files using the "-p" piecewise mode to create chunk hashes aligned on file boundaries rather than creating file hashes.
+hashdb provides tools for managing databases of chunk hashes and for performing hash lookups.  Chunk hashes are hashes computed from chunks of data, and are typically 4K in size.  Chunk hashes are not file hashes.
 
-* The '''hashdb_manager''' tool provides commands for building hash databases (hashdb).  Commands include:
-** Importing a hashdb from dfxml created by the '''md5deep''' tool, exporting a hashdb to dfxml.
+A hash database is typically populated by running md5deep on files using the "-p" piecewise option to create chunk hashes aligned on file boundaries, and then importing them into a hashdb using the '''hashdb_manager''' tool.  A hash database is then queried using software such as the '''hashdb_checker''' or bulk_extractor's scan_hashid scanner using the '''hashdb''' library.
+
+hashdb provides the following:
+
+* The '''hashdb_manager''' tool, which provides commands for building hash databases (hashdb).  Commands include:
+** Importing a hashdb from dfxml created by the md5deep tool, exporting a hashdb to dfxml.
 ** Copying, appending, merging hash databases.
 ** Source management, attribution management.
 ** The hashdb_manager also runs as a query service to provide remote hashdb lookup services.
-* The '''hashdb_checker''' tool provides query services:
+* The '''hashdb_checker''' tool, which provides query services:
 ** Query for hash values in a hashdb.
 ** Query for source information (repository name, filename, and file offset) corresponding to a hash value in a hashdb.
 ** Query for information relating to a hashdb.
-* The '''hashdb''' library provides an API so that user programs can directly query a hashdb.  In fact, the hashdb_checker tool uses the hashdb library.
-** bulk_extractor now contains a sectorid scanner that interfaces with the hashdb library to find chunk hashes along every sector boundary.
+* The '''hashdb''' library, allowing user programs to directly query a hashdb.
+** bulk_extractor contains a sectorid scanner that interfaces with the hashdb library to find chunk hashes along every sector boundary.
 ** the hashdb library compiles and links with user code via header file hashdb.h and library file libhashdb.a.
+** The hashdb_checker tool uses the hashdb library.
