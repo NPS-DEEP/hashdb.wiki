@@ -2,7 +2,7 @@ Welcome to the hashdb wiki!
 
 hashdb provides tools for managing databases of chunk hashes and for performing hash lookups.  Chunk hashes are hashes computed from chunks of data, and are typically 4K in size.  Chunk hashes are not file hashes.
 
-A hash database is typically populated by running md5deep on files using the "-p" piecewise option to create chunk hashes aligned on file boundaries, and then importing them into a hashdb using the '''hashdb_manager''' tool.  A hash database is then queried using software such as the '''hashdb_checker''' or bulk_extractor's scan_hashid scanner using the '''hashdb''' library.
+A hash database is typically populated by running md5deep on files using the "-p" piecewise option to create chunk hashes aligned on file boundaries, and then importing them into a hashdb using the '''hashdb_manager''' tool.  A hash database is then queried using software such as the '''hashdb_checker''' or bulk_extractor's scan_hashid scanner by interfacing with the '''hashdb''' library.
 
 hashdb provides the following:
 
