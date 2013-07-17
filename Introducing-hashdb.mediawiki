@@ -19,3 +19,15 @@ hashdb provides the following:
 ** bulk_extractor contains a sectorid scanner that interfaces with the hashdb library to find chunk hashes along every sector boundary.
 ** the hashdb library compiles and links with user code via header file hashdb.h and library file libhashdb.a.
 ** The hashdb_checker tool uses the hashdb library.
+
+== Papers ==
+* '''[http://ieeexplore.ieee.org/xpl/articleDetails.jsp?reload=true&arnumber=6311397 Distinct Sector Hashes for Target File Detection]''' describes using hash identifiers to identify the source of digital content in forensic investigations.
+== Downloads and Websites ==
+* Currently, source is available on GitHub at '''[https://github.com/simsong/bulk_extractor]'''.
+* Beta release available soon at '''[http://digitalcorpora.org/downloads/hashdb]'''.
+* Forensics wiki entry available soon at '''[http://www.forensicswiki.org/wiki/hashdb]'''.
+== Quick Links ==
+* [https://github.com/simsong/bulk_extractor/wiki/Introducing-bulk_extractor Introducing bulk_extractor].
+== Contacts ==
+* Developer: bdallen@nps.edu.
+* Bulk Extractor Users Group: [[http://groups.google.com/group/bulk_extractor-users]].
