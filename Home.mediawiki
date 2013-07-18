@@ -22,6 +22,7 @@ hashdb provides the following:
 
 == Papers ==
 * '''[http://ieeexplore.ieee.org/xpl/articleDetails.jsp?reload=true&arnumber=6311397 Distinct Sector Hashes for Target File Detection]''' describes using hash identifiers to identify the source of digital content in forensic investigations.
+* '''[http://www.dfrws.org/2010/proceedings/2010-302.pdf Using purpose-built functions and block hashes to enable small block and sub-file forensics]''' explores using small hashes for identifying data in file fragments.
 == Downloads and Websites ==
 * Currently, source is available on GitHub at '''[https://github.com/simsong/hashdb]'''.
 * Beta release available soon at '''[http://digitalcorpora.org/downloads/hashdb]'''.
