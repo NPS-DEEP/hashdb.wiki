@@ -1,31 +1,51 @@
 Welcome to the hashdb wiki!
 
-hashdb provides tools for managing databases of chunk hashes and for performing hash lookups.  Chunk hashes are hashes computed from chunks of data, and are typically 4K in size.  Chunk hashes are not file hashes.
+The '''hashdb''' tools are used for finding blacklist data in raw media by using cryptographic hashes calculated from hash blocks.  The '''hashdb''' tools provide two fundamental services:
+* Creating and maintaining hash databases.
+* Scanning media for matching hash values.
 
-A hash database is typically populated by running md5deep on files using the "-p" piecewise option to create chunk hashes aligned on file boundaries, and then importing them into a hashdb using the '''hashdb_manager''' tool.  A hash database is then queried using software such as the '''hashdb_checker''' or bulk_extractor's scan_hashid scanner by interfacing with the '''hashdb''' library.
+A hash database is typically populated by running the '''md5deep''' tool on files using the "-p" piecewise option to create cryptographic hashes from the hash blocks of files, and then importing these hashes into a hash database using the '''hashdb_manager''' tool.  A hash database is then queried using software such as the '''bulk_extractor scan_hashid''' scanner or the '''hashdb_checker''' tool.
 
-hashdb provides the following:
+'''hashdb''' provides the following:
 
-* The '''hashdb_manager''' tool, which provides commands for building hash databases (hashdb).  Commands include:
-** Importing a hashdb from dfxml created by the md5deep tool, exporting a hashdb to dfxml.
+* The '''hashdb_manager''' tool, which provides commands for building hash databases.  Commands include:
+** Importing a hash database from dfxml created by the md5deep tool, exporting a hash database to dfxml.
 ** Copying, appending, merging hash databases.
 ** Source management, attribution management.
-** The hashdb_manager also runs as a query service to provide remote hashdb lookup services.
+** The '''hashdb_manager''' tool also runs as a query service to provide remote hash database lookup services.
 * The '''hashdb_checker''' tool, which provides query services:
-** Query for hash values in a hashdb.
-** Query for source information (repository name, filename, and file offset) corresponding to a hash value in a hashdb.
-** Query for information relating to a hashdb.
-* The '''hashdb''' library, allowing user programs to directly query a hashdb.
-** bulk_extractor contains a sectorid scanner that interfaces with the hashdb library to find chunk hashes along every sector boundary.
-** the hashdb library compiles and links with user code via header file hashdb.h and library file libhashdb.a.
-** The hashdb_checker tool uses the hashdb library.
+** Query for hash values in a hash database.
+** Query for source information (repository name, filename, and file offset) corresponding to a hash value in a hash database.
+** Query for information relating to a hash database.
+* The '''hashdb''' library, allowing user programs to directly query a hash database.
+** bulk_extractor contains a sectorid scanner that interfaces with the '''hashdb''' library to find chunk hashes along every sector boundary.
+** the '''hashdb''' library compiles and links with user code via header file '''hashdb.h''' and library file '''libhashdb.a'''.
+** The '''hashdb_checker''' tool uses the '''hashdb''' library.
+
+== Downloads ==
+The '''hashdb''' toolset is available for Linux, Mac, and Windows users.
+=== Linux/Mac Users ===
+* Download the [http://digitalcorpora.org/downloads/hashdb/hashdb-0.9.0.tar.gz hashdb distribution tarball].
+* Unzip the tarball by typing "tar -zxvf hashdb-0.9.0.tar.gz" in the download directory.
+* Build and install '''hashdb''' as specified in its README File.
+=== Windows Users ===
+* Download the '''[http://digitalcorpora.org/downloads/hashdb/hashdb-0.9.0-windowsinstaller.exe hashdb windows installer]'''.
+* Run the hashdb windows installer.  Install either the 64-bit configuration or the 32-bit configuration but not both.
+=== Install hashdb from Source ===
+The '''hashdb''' source code is available on GitHub at '''[https://github.com/simsong/hashdb]'''.
+* Download and install '''hashdb''' from GitHub as specified in the hashdb/README file.
+=== Install '''bulk_extractor''' to use the hashid Scanner ===
+The '''bulk_extractor hashid''' scanner is not available in bulk_extractor v1.4.0 or earlier, so a pre-release of bulk_extractor v1.4.1 has been made available:
+* Until bulk_extractor v1.4.1 is available, please download and install the bulk_extractor pre-release provided on digitalcorpora at '''[http://digitalcorpora.org/downloads/hashdb]'''.  This pre-release was built from GitHub bulk_extractor snapshot '''ee65dbd18'''.
+* Or, if building from source code from GitHub, build bulk_extractor as specified in the bulk_extractor/README file.  If building from snapshot ee65dbd18 is desired, after typing "git clone...", please type "git checkout ee65dbd18".
 
 == Papers ==
+* '''[http://digitalcorpora.org/downloads/hashdb/hashdb_user_guide.pdf User Guide for the hashdb tools].
 * '''[http://ieeexplore.ieee.org/xpl/articleDetails.jsp?reload=true&arnumber=6311397 Distinct Sector Hashes for Target File Detection]''' describes using hash identifiers to identify the source of digital content in forensic investigations.
 * '''[http://www.dfrws.org/2010/proceedings/2010-302.pdf Using purpose-built functions and block hashes to enable small block and sub-file forensics]''' explores using small hashes for identifying data in file fragments.
 == Downloads and Websites ==
-* Currently, source is available on GitHub at '''[https://github.com/simsong/hashdb]'''.
-* Beta release available soon at '''[http://digitalcorpora.org/downloads/hashdb]'''.
+* Source code is available on GitHub at '''[https://github.com/simsong/hashdb]'''.
+* The '''hashdb''' distribution is available at '''[http://digitalcorpora.org/downloads/hashdb]'''.
 * Forensics wiki entry available soon at '''[http://www.forensicswiki.org/wiki/hashdb]'''.
 == Quick Links ==
 * [https://github.com/simsong/bulk_extractor/wiki/Introducing-bulk_extractor Introducing bulk_extractor].
