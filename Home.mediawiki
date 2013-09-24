@@ -36,8 +36,8 @@ The '''hashdb''' source code is available on GitHub at '''[https://github.com/si
 * Download and install '''hashdb''' from GitHub as specified in the hashdb/README file.
 === Install '''bulk_extractor''' to use the hashid Scanner ===
 The '''bulk_extractor hashid''' scanner is not available in bulk_extractor v1.4.0 or earlier, so a pre-release of bulk_extractor v1.4.1 has been made available:
-* Until bulk_extractor v1.4.1 is available, please download and install the bulk_extractor pre-release provided on digitalcorpora at '''[http://digitalcorpora.org/downloads/hashdb]'''.  This pre-release was built from GitHub bulk_extractor snapshot '''ee65dbd18'''.
-* Or, if building from source code from GitHub, build bulk_extractor as specified in the bulk_extractor/README file.  If building from snapshot ee65dbd18 is desired, after typing "git clone...", please type "git checkout ee65dbd18".
+* Until bulk_extractor v1.4.1 is available, please download and install the bulk_extractor pre-release provided on digitalcorpora at '''[http://digitalcorpora.org/downloads/hashdb]'''.  This pre-release was built from GitHub bulk_extractor snapshot '''376de45dc4'''.
+* Or, if building from source code from GitHub, build bulk_extractor as specified in the bulk_extractor/README file.  If building from snapshot 376de45dc4 is desired, after typing "git clone...", please type "git checkout 376de45dc4".
 
 == Papers ==
 * '''[http://digitalcorpora.org/downloads/hashdb/hashdb_user_guide.pdf User Guide for the hashdb tools].
