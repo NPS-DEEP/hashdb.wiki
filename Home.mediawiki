@@ -65,10 +65,16 @@ To change the '''hashdb''' repository to make it use a new master branch of a su
  cd back to the hashdb directory
  git add submodule directory, then commit and push the hashdb change of using the latest new submodule.
 
-=== Install '''bulk_extractor''' to use the hashid Scanner ===
-The '''bulk_extractor hashid''' scanner is not available in bulk_extractor v1.4.0 or earlier, so a pre-release of bulk_extractor v1.4.1 has been made available:
-* Until bulk_extractor v1.4.1 is available, please download and install the bulk_extractor pre-release provided on digitalcorpora at '''[http://digitalcorpora.org/downloads/hashdb]'''.  This pre-release was built from GitHub bulk_extractor snapshot '''376de45dc4'''.
-* Or, if building from source code from GitHub, build bulk_extractor as specified in the bulk_extractor/README file.  If building from snapshot 376de45dc4 is desired, after typing "git clone...", please type "git checkout 376de45dc4".
+== Install '''bulk_extractor''' containing '''hashid''' scanner ==
+The '''bulk_extractor hashid''' scanner is available in bulk_extractor v1.4.1 and later.  Please install '''bulk_extractor''' to have access to this scanner.
+=== Windows users ===
+* Download the '''[http://digitalcorpora.org/downloads/bulk_extractor/bulk_extractor-1.4.1-windowsinstaller.exe bulk_extractor windows installer]'''.
+* Run the hashdb windows installer.  Install either the 64-bit configuration or the 32-bit configuration, but not both.
+=== Linux/Mac Users ===
+* Install '''hashdb''' before building '''bulk_extractor''' because '''bulk_extractor''' requires '''hashdb''' in order to enable the '''hashid''' scanner.
+* Build '''bulk_extractor'''.  Presence of the '''hashid''' scanner may be verified in several ways:
+** Type "bulk_extractor -h" at the command prompt and verify that '''hashid''' is in the list of available scanners.
+** Check the output from running the "./configure" script to verify that the '''hashid''' scanner is not disabled.
 
 == Papers ==
 * '''[http://digitalcorpora.org/downloads/hashdb/hashdb_user_guide.pdf User Guide for the hashdb tools].
