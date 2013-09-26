@@ -23,64 +23,20 @@ A hash database is typically populated by running the '''md5deep''' tool on file
 ** The '''hashdb_checker''' tool uses the '''hashdb''' library.
 
 == Installing hashdb ==
-The '''hashdb''' toolset is available for Windows, Linux, and Mac users.
+The '''hashdb''' toolset is available for Windows, Linux, and Mac users, please see [[Installing hashdb|Installing hashdb]].
 
-=== Windows Users ===
-* Download the '''[http://digitalcorpora.org/downloads/hashdb/hashdb-0.9.0-windowsinstaller.exe hashdb windows installer]'''.
-* Run the hashdb windows installer.  Install either the 64-bit configuration or the 32-bit configuration, but not both.
-
-=== Linux Users ===
-Install the build environment.  For example on Fedora 19, please type:
- sudo yum update
- sudo yum groupinstall development-tools
- sudo yum install zeromq3-devel libxml2-devel openssl-devel tre-devel boost-devel
-Download and unzip the [http://digitalcorpora.org/downloads/hashdb/hashdb-0.9.0.tar.gz hashdb distribution tarball]:
- Click the link or type "wget http://digitalcorpora.org/downloads/hashdb/hashdb-0.9.0.tar.gz".
- Right-click "Extract To..." on the file or type "tar -xvf hashdb-0.9.0.tar.gz".
-Build and install '''hashdb''' in a command window by typing:
- ./configure
- make
- sudo make install
-For more details, please see the hashdb README file.
-
-=== Mac Users ===
-The install process for Mac users is similar to that for Linux users.  We recommend using MacPorts.
-
-=== Developers ===
-The '''hashdb''' source code is available on GitHub at '''[https://github.com/simsong/hashdb]'''.
-Install git:
- sudo yum install git
-Download '''hashdb''' and its submodules from GitHub:
- git clone --recursive https://github.com/simsong/hashdb.git
-Build and install '''hashdb''':
- sh bootstrap.sh
- ./configure
- make
- sudo make install
-If '''hashdb''' submodules need to be updated to keep up with a changed submodule origin, please do so by typing:
- git submodule update
-To change the '''hashdb''' repository to make it use a new master branch of a submodule:
- cd to the submodule
- git pull origin master
- cd back to the hashdb directory
- git add submodule directory, then commit and push the hashdb change of using the latest new submodule.
-
-== Install '''bulk_extractor''' containing '''hashid''' scanner ==
-The '''bulk_extractor hashid''' scanner is available in bulk_extractor v1.4.1 and later.  Please install '''bulk_extractor''' to have access to this scanner.
-=== Windows users ===
-* Download the '''[http://digitalcorpora.org/downloads/bulk_extractor/bulk_extractor-1.4.1-windowsinstaller.exe bulk_extractor windows installer]'''.
-* Run the bulk_extractor windows installer.  Install either the 64-bit configuration or the 32-bit configuration, but not both.
-=== Linux/Mac Users ===
-* Install '''hashdb''' before building '''bulk_extractor''' because '''bulk_extractor''' requires '''hashdb''' in order to enable the '''hashid''' scanner.
-* Then build '''bulk_extractor'''.  Once built, there are several ways to verify that the '''hashid''' scanner is available:
-** Type "bulk_extractor -h" at the command prompt and verify that '''hashid''' is in the list of available scanners.
-** Or check the output from running the "./configure" script to verify that the '''hashid''' scanner is not disabled.
+== Known Limitations ==
+The following are known limitations of '''hashdb''' v0.9.0:
+* The BTree storage type of the '''hashdb''' hash database cannot support multiple threads.  As a result, the '''bulk_extractor hashid''' scanner must be run with one thread or else the database must be built using an alternate storage type such as '''red-black-tree'''.  This limitation will be fixed in the next release of '''hashdb'''.
+* In bulk_extractor v1.4.1, the Bulk Extractor Viewer GUI settable options in the Run bulk_extractor window cannot contain spaces.  Because of this limitation, the '''hashid''' scanner '''path''' option cannot specify a file path containing spaces.  This limitation will be fixed in the next release of '''bulk_extractor'''.
+* Hash databases cannot be copied between Windows, Linux, and Mac systems unless they are built with the '''btree''' storage type.  This limitation is inherent to the design of storage types.  In the future, we may only support the '''btree''' storage type and discontinue supporting other storage types.
 
 == Papers ==
 * '''[http://digitalcorpora.org/downloads/hashdb/hashdb_user_guide.pdf User Guide for the hashdb tools].
 * '''[http://ieeexplore.ieee.org/xpl/articleDetails.jsp?reload=true&arnumber=6311397 Distinct Sector Hashes for Target File Detection]''' describes using hash identifiers to identify the source of digital content in forensic investigations.
 * '''[http://www.dfrws.org/2010/proceedings/2010-302.pdf Using purpose-built functions and block hashes to enable small block and sub-file forensics]''' explores using small hashes for identifying data in file fragments.
 == Downloads and Websites ==
+* [[Installing hashdb|Installing hashdb]]
 * Source code is available on GitHub at '''[https://github.com/simsong/hashdb]'''.
 * The '''hashdb''' distribution is available at '''[http://digitalcorpora.org/downloads/hashdb]'''.
 * Forensics wiki entry available soon at '''[http://www.forensicswiki.org/wiki/hashdb]'''.
