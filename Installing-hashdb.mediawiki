@@ -46,8 +46,26 @@ The '''bulk_extractor hashid''' scanner is available in bulk_extractor v1.4.1 an
 * Download the '''[http://digitalcorpora.org/downloads/bulk_extractor/bulk_extractor-1.4.1-windowsinstaller.exe bulk_extractor windows installer]'''.
 * Run the bulk_extractor windows installer.  Install either the 64-bit configuration or the 32-bit configuration, but not both.
 === Linux/Mac Users ===
-* Install '''hashdb''' before building '''bulk_extractor''' because '''bulk_extractor''' requires '''hashdb''' in order to enable the '''hashid''' scanner.
-* Then build '''bulk_extractor'''.  Once built, there are several ways to verify that the '''hashid''' scanner is available:
-** Type "bulk_extractor -h" at the command prompt and verify that '''hashid''' is in the list of available scanners.
-** Or check the output from running the "./configure" script to verify that the '''hashid''' scanner is not disabled.
+'''hashdb''' must first be installed in order for '''bulk_extractor''' to build with '''hashdb'''.
+Build and install '''hashdb''', then build and install '''bulk_extractor''', as follows:
+ cd hashdb
+ ./configure
+ make
+ sudo make install
+ cd ../bulk_extractor
+ ./configure
+ make
+ sudo make install
+If you do not wish to use sudo, build and install '''hashdb''' and '''bulk_extractor''' in your own space at '''$HOME/local''' as follows:
+ cd hashdb
+ ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib/
+ make
+ make install
+ cd ../bulk_extractor
+ ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib/
+ make
+ make install
+There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
+* Check the output generated from running '''./configure''' to verify that the '''hashid''' scanner is not disabled.
+* Once '''bulk_extractor''' is installed, type "bulk_extractor -h" at the command prompt to verify that '''hashid''' is in the list of available scanners.
 __NOTOC__
