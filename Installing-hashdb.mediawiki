@@ -1,7 +1,8 @@
 The '''hashdb''' toolset is available for Windows, Linux, and Mac platforms.
+Please see the hashdb [downloads](http://digitalcorpora.org/downloads/hashdb/) page on digitalcorpora.org.
 
 === Windows Users ===
-* Download the '''[http://digitalcorpora.org/downloads/hashdb/hashdb-0.9.0-windowsinstaller.exe hashdb windows installer]'''.
+* Download the latest version of the Windows installer [http://digitalcorpora.org/downloads/hashdb/ here].
 * Run the hashdb windows installer.  Install either the 64-bit configuration or the 32-bit configuration, but not both.
 
 === Linux Users ===
@@ -9,9 +10,9 @@ Install the build environment.  For example on Fedora 19, please type:
  sudo yum update
  sudo yum groupinstall development-tools
  sudo yum install zeromq3-devel libxml2-devel openssl-devel tre-devel boost-devel
-Download and unzip the [http://digitalcorpora.org/downloads/hashdb/hashdb-0.9.0.tar.gz hashdb distribution tarball]:
- Click the link or type "wget http://digitalcorpora.org/downloads/hashdb/hashdb-0.9.0.tar.gz".
- Right-click "Extract To..." on the file or type "tar -xvf hashdb-0.9.0.tar.gz".
+Download and unzip the latest .tar.gz hashdb distribution tarball [http://digitalcorpora.org/downloads/hashdb/ here]:
+ Click the link or type "wget http://digitalcorpora.org/downloads/hashdb/hashdb-<latest version>.tar.gz".
+ Right-click "Extract To..." on the file or type "tar -xvf hashdb-<latest version>.tar.gz".
 Build and install '''hashdb''' in a command window by typing:
  ./configure
  make
@@ -43,7 +44,7 @@ To change the '''hashdb''' repository to make it use a new master branch of a su
 == Install '''bulk_extractor''' containing '''hashid''' scanner ==
 The '''bulk_extractor hashid''' scanner is available in bulk_extractor v1.4.1 and later.  Please install '''bulk_extractor''' to have access to this scanner.
 === Windows users ===
-* Download the '''[http://digitalcorpora.org/downloads/bulk_extractor/bulk_extractor-1.4.1-windowsinstaller.exe bulk_extractor windows installer]'''.
+* Download the latest bulk_extractor Windows installer [http://digitalcorpora.org/downloads/bulk_extractor/ here).
 * Run the bulk_extractor windows installer.  Install either the 64-bit configuration or the 32-bit configuration, but not both.
 === Linux/Mac Users ===
 '''hashdb''' must first be installed in order for '''bulk_extractor''' to build with '''hashdb'''.
