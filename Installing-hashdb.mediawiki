@@ -1,5 +1,5 @@
 The '''hashdb''' toolset is available for Windows, Linux, and Mac platforms.
-Please see the hashdb [downloads](http://digitalcorpora.org/downloads/hashdb/) page on digitalcorpora.org.
+Please see the hashdb [http://digitalcorpora.org/downloads/hashdb/ downloads] page on digitalcorpora.org.
 
 === Windows Users ===
 * Download the latest version of the Windows installer [http://digitalcorpora.org/downloads/hashdb/ here].
@@ -44,7 +44,7 @@ To change the '''hashdb''' repository to make it use a new master branch of a su
 == Install '''bulk_extractor''' containing '''hashid''' scanner ==
 The '''bulk_extractor hashid''' scanner is available in bulk_extractor v1.4.1 and later.  Please install '''bulk_extractor''' to have access to this scanner.
 === Windows users ===
-* Download the latest bulk_extractor Windows installer [http://digitalcorpora.org/downloads/bulk_extractor/ here).
+* Download the latest bulk_extractor Windows installer [http://digitalcorpora.org/downloads/bulk_extractor/ here].
 * Run the bulk_extractor windows installer.  Install either the 64-bit configuration or the 32-bit configuration, but not both.
 === Linux/Mac Users ===
 '''hashdb''' must first be installed in order for '''bulk_extractor''' to build with '''hashdb'''.
