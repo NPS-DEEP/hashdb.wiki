@@ -27,11 +27,11 @@ The '''hashdb''' toolset is available for Windows, Linux, and Mac users, please 
 
 == Known Limitations ==
 The following are known limitations of '''hashdb''' v0.9.0:
-* The BTree storage type of the '''hashdb''' hash database cannot support multiple threads.  As a result, the '''bulk_extractor hashid''' scanner must be run with one thread or else the database must be built using an alternate storage type such as '''red-black-tree'''.  This limitation will be fixed in the next release of '''hashdb'''.
+* The BTree storage type of the '''hashdb''' hash database cannot support multiple threads.  As a result, the '''bulk_extractor hashid''' scanner must be run with one thread or else the database must be built using an alternate storage type such as '''red-black-tree'''.  This limitation is fixed in '''hashdb''' v0.9.1.
 * In bulk_extractor v1.4.1, the Bulk Extractor Viewer GUI settable options in the Run bulk_extractor window cannot contain spaces.  Because of this limitation, the '''hashid''' scanner '''path''' option cannot specify a file path containing spaces.  This limitation will be fixed in the next release of '''bulk_extractor'''.
 * Hash databases cannot be copied between Windows, Linux, and Mac systems unless they are built with the '''btree''' storage type.  This limitation is inherent to the design of storage types.  In the future, we may only support the '''btree''' storage type and discontinue supporting other storage types.
 * A Progress indicator should be provided for indicating progress when importing, copying, or exporting large hash database files.
-* Database information statistics should be provided for indicating facts about a hash database such as the distribution of hash duplicates.
+* Database information statistics should be provided for indicating facts about a hash database such as the distribution of hash duplicates.  Database information is provided in '''hashdb''' v0.9.1.
 
 == Papers ==
 * '''[http://digitalcorpora.org/downloads/hashdb/hashdb_user_guide.pdf User Guide for the hashdb tools].
@@ -42,7 +42,7 @@ The following are known limitations of '''hashdb''' v0.9.0:
 * [[Installing hashdb|Installing hashdb]]
 * Source code is available on GitHub at '''[https://github.com/simsong/hashdb]'''.
 * The '''hashdb''' distribution is available at '''[http://digitalcorpora.org/downloads/hashdb]'''.
-* Forensics wiki entry available soon at '''[http://www.forensicswiki.org/wiki/hashdb]'''.
+<!-- * Forensics wiki entry available soon at '''[http://www.forensicswiki.org/wiki/hashdb]'''. -->
 == Quick Links ==
 * [https://github.com/simsong/bulk_extractor/wiki/Introducing-bulk_extractor Introducing bulk_extractor].
 * [[Licensing|Licensing]]
