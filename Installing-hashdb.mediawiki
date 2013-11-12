@@ -43,6 +43,10 @@ To change the '''hashdb''' repository to make it use a new master branch of a su
 
 == Install '''bulk_extractor''' containing '''hashid''' scanner ==
 The '''bulk_extractor hashid''' scanner is available in bulk_extractor v1.4.1 and later.  Please install '''bulk_extractor''' to have access to this scanner.
+
+'''NOTE:''' The '''bulk_extractor''' downloads run hashdb 0.9.0, not 0.9.1.
+Windows and Linux/Mac users: please obtain bulk_extractor downloads from [http://digitalcorpora.org/downloads/hashdb/ here] instead of from the bulk_extractor downloads.
+
 === Windows users ===
 * Download the latest bulk_extractor Windows installer [http://digitalcorpora.org/downloads/bulk_extractor/ here].
 * Run the bulk_extractor windows installer.  Install either the 64-bit configuration or the 32-bit configuration, but not both.
