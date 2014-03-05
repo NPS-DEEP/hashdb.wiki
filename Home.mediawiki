@@ -35,9 +35,9 @@ The following are known limitations of '''hashdb''' v0.9.0:
 
 == Documentation ==
 <!-- * '''[http://digitalcorpora.org/downloads/hashdb/hashdb_user_guide.pdf User Guide for the hashdb tools]. -->
-* '''[http://digitalcorpora.org/downloads/hashdb/demo/scanner_demo.pdf Demo: Finding Part of a Video File in a Media Image].
-* '''[http://digitalcorpora.org/downloads/hashdb/demo/similarity_demo.pdf Demo: Finding Common Data Between Two Media Images].
-* '''[http://digitalcorpora.org/downloads/hashdb/demo/blacklist_demo.pdf Demo: Preparing a Hash Database].
+* '''[http://digitalcorpora.org/downloads/hashdb/demo/scanner_demo.pdf Demo: Finding Part of a Video File in a Media Image]''' provides an introduction to using hashdb by finding part of a video file in a media image.
+* '''[http://digitalcorpora.org/downloads/hashdb/demo/blacklist_demo.pdf Demo: Preparing a Hash Database]''' walks through preparing a block hash database for use as a blacklist or whitelist reference.
+* '''[http://digitalcorpora.org/downloads/hashdb/demo/similarity_demo.pdf Demo: Finding Common Data Between Two Media Images]''' shows how to find user data that is common between media images, and shows ways to analyse that data.
 
 == Papers ==
 * '''[http://ieeexplore.ieee.org/xpl/articleDetails.jsp?reload=true&arnumber=6311397 Distinct Sector Hashes for Target File Detection]''' describes using hash identifiers to identify the source of digital content in forensic investigations.
