@@ -42,15 +42,20 @@ To change the '''hashdb''' repository to make it use a new master branch of a su
  git add submodule directory, then commit and push the hashdb change of using the latest new submodule.
 
 == Install '''bulk_extractor''' containing '''hashid''' scanner ==
-The '''bulk_extractor hashid''' scanner is available in bulk_extractor v1.4.1 and later.  Please install '''bulk_extractor''' to have access to this scanner.
+The '''bulk_extractor hashid''' scanner is available in bulk_extractor v1.4.5 and later.
 
-'''NOTE:''' The '''bulk_extractor''' downloads run hashdb 0.9.0, not 0.9.1.
-Windows and Linux/Mac users: please obtain bulk_extractor downloads from [http://digitalcorpora.org/downloads/hashdb/ here] instead of from the bulk_extractor downloads.
+'''NOTE:''' bulk_extractor v1.4.5 is not available yet.  A custom v1.4.1 is provided instead:
 
 === Windows users ===
 * Download the latest bulk_extractor Windows installer [http://digitalcorpora.org/downloads/bulk_extractor/ here].
 * Run the bulk_extractor windows installer.  Install either the 64-bit configuration or the 32-bit configuration, but not both.
 === Linux/Mac Users ===
+
+To build the custom v1.4.1 bulk_extractor, use source from[http://digitalcorpora.org/downloads/hashdb/ here] instead of from the bulk_extractor downloads.  An extra option is required to configure.  Where configure is required, below, instead, type:
+ ./configure CPPFLAGS=-Isrc
+Or, if building locally, type:
+ ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ CPPFLAGS=-Isrc
+
 '''hashdb''' must first be installed in order for '''bulk_extractor''' to build with '''hashdb'''.
 Build and install '''hashdb''', then build and install '''bulk_extractor''', as follows:
  cd hashdb
