@@ -26,12 +26,11 @@ A hash database is typically populated by running the '''md5deep''' tool on file
 The '''hashdb''' toolset is available for Windows, Linux, and Mac users, please see [[Installing hashdb|Installing hashdb]].
 
 == Known Limitations ==
-The following are known limitations of '''hashdb''' v0.9.0:
-* The BTree storage type of the '''hashdb''' hash database cannot support multiple threads.  As a result, the '''bulk_extractor hashid''' scanner must be run with one thread or else the database must be built using an alternate storage type such as '''red-black-tree'''.  This limitation is fixed in '''hashdb''' v0.9.1.
+The following are known limitations of '''hashdb''' v1.0.0-beta:
 * In bulk_extractor v1.4.1, the Bulk Extractor Viewer GUI settable options in the Run bulk_extractor window cannot contain spaces.  Because of this limitation, the '''hashid''' scanner '''path''' option cannot specify a file path containing spaces.  This limitation will be fixed in the next release of '''bulk_extractor'''.
 * Hash databases cannot be copied between Windows, Linux, and Mac systems unless they are built with the '''btree''' storage type.  This limitation is inherent to the design of storage types.  In the future, we may only support the '''btree''' storage type and discontinue supporting other storage types.
 * A Progress indicator should be provided for indicating progress when importing, copying, or exporting large hash database files.
-* Database information statistics should be provided for indicating facts about a hash database such as the distribution of hash duplicates.  Database information is provided in '''hashdb''' v0.9.1.
+* Database information statistics is limited and will be expanded in a future release of '''hashdb'''.
 
 == Documentation ==
 * The '''[http://digitalcorpora.org/downloads/hashdb/hashdbUsersManual.pdf hashdb Users Manual]'''.
