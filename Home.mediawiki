@@ -34,7 +34,7 @@ The following are known limitations of '''hashdb''' v0.9.0:
 * Database information statistics should be provided for indicating facts about a hash database such as the distribution of hash duplicates.  Database information is provided in '''hashdb''' v0.9.1.
 
 == Documentation ==
-<!-- * '''[http://digitalcorpora.org/downloads/hashdb/hashdb_user_guide.pdf User Guide for the hashdb tools]. -->
+* The '''[http://digitalcorpora.org/downloads/hashdb/hashdbUsersManual.pdf hashdb Users Manual]'''.
 * '''[http://digitalcorpora.org/downloads/hashdb/demo/scanner_demo.pdf Demo: Finding Fragments of Previously Encountered Data using hashdb and bulk_extractor]''' provides an introduction to using hashdb by finding part of a video file in a media image.
 * '''[http://digitalcorpora.org/downloads/hashdb/demo/create_hdb_demo.pdf Demo: Preparing a Hash Database]''' walks through preparing a block hash database so it can be used to find fragments of previously encountered data.
 * '''[http://digitalcorpora.org/downloads/hashdb/demo/similarity_demo.pdf Demo: Finding Similarities between Media Images]''' shows how to find fragments of user data that is common between media images, and shows ways to analyze that data.
