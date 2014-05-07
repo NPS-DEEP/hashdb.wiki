@@ -1,38 +1,62 @@
 The '''hashdb''' toolset is available for Windows, Linux, and Mac platforms.
-Please see the hashdb [http://digitalcorpora.org/downloads/hashdb/ downloads] page on digitalcorpora.org.
+Users will want the following toolsets:
+* '''hashdb''' available [http://digitalcorpora.org/downloads/hashdb/ here].
+* '''bulk_extractor''' built with the hashdb hashid scanner enabled, available [http://digitalcorpora.org/downloads/hashdb/ here].
+* '''md5deep''' for generating block hashes from files, available [http://sourceforge.net/projects/md5deep/files/md5deep/md5deep-4.3/ here].
 
 === Windows Users ===
-* Download the latest version of the Windows installer [http://digitalcorpora.org/downloads/hashdb/ here].
-* Run the hashdb windows installer.  Install either the 64-bit configuration or the 32-bit configuration, but not both.
+# Download '''hashdb''' from [http://digitalcorpora.org/downloads/hashdb/hashdb-1.0.0-beta-1-windowsinstaller.exe here].
+# Download '''bulk_extractor''' compiled with hashdb support from [http://digitalcorpora.org/downloads/hashdb/bulk\_extractor-1.4.1-windowsinstaller.exe here].
+# Install '''hashdb''' and '''bulk_extractor'' by running the downloaded installer files.
+# Download and install '''md5deep''':
+## Download '''md5deep-4.3.zip''' from [http://sourceforge.net/projects/md5deep/files/md5deep/md5deep-4.3/md5deep-4.3.zip/download
+## Unzip the downloaded .zip file into a directory.
+## Update your <tt>PATH</tt> environment variable to include the path to the directory containing the <tt>md5deep64.exe</tt> file.
 
 === Linux Users ===
 Install the build environment.  For example on Fedora 19, please type:
  sudo yum update
  sudo yum groupinstall development-tools
  sudo yum install zeromq3-devel libxml2-devel openssl-devel tre-devel boost-devel
+ sudo yum install gcc-c++
 Download and unzip the latest .tar.gz hashdb distribution tarball [http://digitalcorpora.org/downloads/hashdb/ here]:
  Click the link or type "wget http://digitalcorpora.org/downloads/hashdb/hashdb-<latest version>.tar.gz".
  Right-click "Extract To..." on the file or type "tar -xvf hashdb-<latest version>.tar.gz".
-Build and install '''hashdb''' in a command window by typing:
- ./configure
+Build and install '''hashdb'''.
+In a command window, Sudo users type:
+ cd hashdb
+ ./configure CPPFLAGS=-Isrc
  make
  sudo make install
+Or, if building locally, type this in a command window:
+ ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include/ -Isrc" LDFLAGS=-L$HOME/local/lib
+ make
+ make install
 For more details, please see the hashdb README file.
 
+Build and install '''bulk_extractor''' compiled with hashdb.
+In a command window, Sudo users type:
+ cd bulk_extractor
+ ./configure CPPFLAGS=-Isrc
+ make
+ sudo make install
+Or, if building locally, type this in a command window:
+ ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include/ -Isrc" LDFLAGS=-L$HOME/local/lib
+ make
+ make install
+For more details, please see the bulk_extractor README file.
 === Mac Users ===
 The install process for Mac users is similar to that for Linux users.  We recommend using MacPorts.
 
 === Developers ===
-The '''hashdb''' source code is available on GitHub at '''[https://github.com/simsong/hashdb]'''.
+The '''hashdb''' and '''bulk_extractor''' source code is available on GitHub.
 Install git:
  sudo yum install git
-Download '''hashdb''' and its submodules from GitHub:
+Download '''hashdb''' and its submodules:
  git clone --recursive https://github.com/simsong/hashdb.git
-Build and install '''hashdb''':
- sh bootstrap.sh
- ./configure
- make
- sudo make install
+Download '''bulk_extractor''' and its submodules:
+ git clone --recursive https://github.com/simsong/bulk_extractor.git
+
 If '''hashdb''' submodules need to be updated to keep up with a changed submodule origin, please do so by typing:
  git submodule update
 To change the '''hashdb''' repository to make it use a new master branch of a submodule:
@@ -41,40 +65,6 @@ To change the '''hashdb''' repository to make it use a new master branch of a su
  cd back to the hashdb directory
  git add submodule directory, then commit and push the hashdb change of using the latest new submodule.
 
-== Install '''bulk_extractor''' containing '''hashid''' scanner ==
-The '''bulk_extractor hashid''' scanner is available in bulk_extractor v1.4.5 and later.
-
-'''NOTE:''' bulk_extractor v1.4.5 is not available yet.  A custom v1.4.1 is provided instead:
-
-=== Windows users ===
-* Download the latest bulk_extractor Windows installer [http://digitalcorpora.org/downloads/bulk_extractor/ here].
-* Run the bulk_extractor windows installer.  Install either the 64-bit configuration or the 32-bit configuration, but not both.
-=== Linux/Mac Users ===
-
-To build the custom v1.4.1 bulk_extractor, use source from[http://digitalcorpora.org/downloads/hashdb/ here] instead of from the bulk_extractor downloads.  An extra option is required to configure.  Where configure is required, below, instead, type:
- ./configure CPPFLAGS=-Isrc
-Or, if building locally, type:
- ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include/ -Isrc" LDFLAGS=-L$HOME/local/lib
-
-'''hashdb''' must first be installed in order for '''bulk_extractor''' to build with '''hashdb'''.
-Build and install '''hashdb''', then build and install '''bulk_extractor''', as follows:
- cd hashdb
- ./configure
- make
- sudo make install
- cd ../bulk_extractor
- ./configure
- make
- sudo make install
-If you do not wish to use sudo, build and install '''hashdb''' and '''bulk_extractor''' in your own space at '''$HOME/local''' as follows:
- cd hashdb
- ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib/
- make
- make install
- cd ../bulk_extractor
- ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib/
- make
- make install
 There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
 * Check the output generated from running '''./configure''' to verify that the '''hashid''' scanner is not disabled.
 * Once '''bulk_extractor''' is installed, type "bulk_extractor -h" at the command prompt to verify that '''hashid''' is in the list of available scanners.
