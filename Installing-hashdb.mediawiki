@@ -29,21 +29,26 @@ To install globally using sudo, please type:
  make
  sudo make install
 To install in your local space without sudo, please type:
+ cd hashdb
  ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include/ -Isrc" LDFLAGS=-L$HOME/local/lib
  make
  make install
 For more details, please see the hashdb README file.
 
 Build and install '''bulk_extractor''' compiled with hashdb.
-In a command window, Sudo users type:
+To install globally using sudo, please type:
  cd bulk_extractor
  ./configure CPPFLAGS=-Isrc
  make
  sudo make install
-Or, if building locally, type this in a command window:
+To install in your local space without sudo, please type:
+ cd bulk_extractor
  ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include/ -Isrc" LDFLAGS=-L$HOME/local/lib
  make
  make install
+There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
+* Check the output generated from running '''./configure''' to verify that the '''hashid''' scanner is not disabled.
+* Once '''bulk_extractor''' is installed, type "bulk_extractor -h" at the command prompt to verify that '''hashid''' is in the list of available scanners.
 For more details, please see the bulk_extractor README file.
 === Mac Users ===
 The install process for Mac users is similar to that for Linux users.  We recommend using MacPorts.
@@ -64,8 +69,4 @@ To change the '''hashdb''' repository to make it use a new master branch of a su
  git pull origin master
  cd back to the hashdb directory
  git add submodule directory, then commit and push the hashdb change of using the latest new submodule.
-
-There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
-* Check the output generated from running '''./configure''' to verify that the '''hashid''' scanner is not disabled.
-* Once '''bulk_extractor''' is installed, type "bulk_extractor -h" at the command prompt to verify that '''hashid''' is in the list of available scanners.
 __NOTOC__
