@@ -38,6 +38,12 @@ The Windows <tt>find_blocks.bat</tt> batch script performs several steps to reac
  @echo Done.
 
 Here is what it does:
-# <tt>md5deep64 -p 4096 -d %1 > temp1.xml</tt> Runs ''md5deep'' to generate block hashes from the file specified in parameter ''%1'', and places the output in file <tt>temp1.xml</tt>.
-# <tt>hashdb create temp1.hdb</tt>
+# <tt>md5deep64 -p 4096 -d %1 > temp1.xml</tt> runs ''md5deep'' to generate block hashes from the file specified in parameter ''%1'', and places the output in file <tt>temp1.xml</tt>.
+# <tt>hashdb create temp1.hdb</tt> runs ''hashdb'' to create a new hash database named <tt>temp1.hdb</tt>.
+# <tt>hashdb import -r demo temp1.xml temp1.hdb</tt> runs ''hashdb'' to import block hashes from file <tt>temp1.xml</tt> into the newly created hash database <tt>temp1.hdb</tt>, associating all imported entries with repository name <tt>demo</tt>.
+# <tt>bulk_extractor -e hashid -S hashdb mode=scan -S hashdb_path_or_socket=temp1.hdb -o temp2 %2</tt> runs ''bulk_extractor'' with the ''hashid'' scanner enabled and in ''scan'' mode, to scan the media image specified in parameter <tt>%2</tt> for hash blocks that match those imported into the <tt>temp1.hdb</tt> hash database.  ''bulk_extractor'' places its output into new directory <tt>temp2</tt>.  The feature file containing the matching blocks is generated at path <tt>temp2\identified_blocks.txt</tt>.
+#<tt>hashdb expand_identified_blocks temp1.hdb temp2\identified_blocks.txt > temp2\identified_sources.txt</tt> runs ''hashdb'' to expand the identified blocks in file <tt>temp2\identified_blocks.txt</tt> into new file <tt>temp2\identified_sources.txt</tt> based on source information in the <tt>temp1.hdb</tt> hash database. The new file contains information about where the identified blocks were sourced from. In this case, fragments matched source file <tt>mock_video.mp4</tt>.
 
+== Notes ==
+* The <tt>find_blocks.bat</tt> file illustrates how ''hashdb'' and ''bulk_extractor'' are used to find matches.  In a more rigorous setup, the hash database would contain hashes from multiple files and repositories, and the ''bulk_extractor'' scan would identify matches from any of the sources.
+* The <tt>find_blocks.bat</tt> file is not intended to be run more than once. If you would like to run it again, please clean up the previous run by deleting all <tt>temp</tt> files and directories.
