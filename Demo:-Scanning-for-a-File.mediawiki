@@ -5,6 +5,7 @@ In this demo, we scan for fragments of video file <tt>mock_video.mp4</tt> in med
 == Required resources ==
 # The ''hashdb'', ''bulk_extractor'', and ''md5deep'' tools.  Please see [[Installing hashdb|Installing hashdb]].
 # The mock video file from [http://digitalcorpora.org/downloads/hashdb/demo/mock_video.mp4 here].
+# The media image containing part of the mock video, but with much of the video redacted, from [http://digitalcorpora.org/downloads/hashdb/demo/mock_video_redacted_image here].
 # The <tt>find_blocks.bat</tt> Windows batch script which orchestrates all the work, from [http://digitalcorpora.org/downloads/hashdb/demo/find_blocks.bat here].
 
 == Steps ==
