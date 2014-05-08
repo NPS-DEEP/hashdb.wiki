@@ -3,31 +3,37 @@ Demo: Scan for Fragments of a File in a Media Image using '''hashdb''', '''bulk_
 In this demo, we scan for fragments of video file <tt>mock_video.mp4</tt> in media image <tt>mock_video_redacted_image</tt> by running Windows batch script file <tt>find_blocks.bat</tt>.
 
 == Required resources ==
-# ''hashdb'', ''bulk_extractor'', and ''md5deep'' tools.  Please see [[Installing hashdb|Installing hashdb]].
+# The ''hashdb'', ''bulk_extractor'', and ''md5deep'' tools.  Please see [[Installing hashdb|Installing hashdb]].
 # The mock video file from [http://digitalcorpora.org/downloads/hashdb/demo/mock_video.mp4 here].
 # The <tt>find_blocks.bat</tt> Windows batch script which orchestrates all the work, from [http://digitalcorpora.org/downloads/hashdb/demo/find_blocks.bat here].
 
 == Steps ==
-# Run the Windows <tt>find_blocks.bat</tt> batch script from a Dos command window, specifying the name of the file to scan for fragments of and the name of the media to scan in:
+Run the Windows <tt>find_blocks.bat</tt> batch script from a Dos command window, specifying the name of the file to scan for fragments of and the name of the media to scan in:
  find_blocks mock_video.mp4 mock_video_redacted_image
-# View file <tt>temp2/identified_soruces.txt</tt> to reveal the filename that sourced the identified blocks:
+View file <tt>temp2/identified_soruces.txt</tt> to reveal the filename that sourced the identified blocks:
  notepad temp2\identified_sources.txt
 
 == Under the Hood ==
 The Windows <tt>find_blocks.bat</tt> batch script performs several steps to reach our goal.  Here is the listing:
  if -%1-==-- echo usage: find_blocks file image & exit /b
+ 
  @echo Using md5deep64 to generate temp1.xml from file %1 ...
  md5deep-4.3\md5deep64 -p 4096 -d %1 > temp1.xml
+ 
  @echo Creating hash database temp1.hdb ...
  hashdb create temp1.hdb
+ 
  @echo Importing hashes from temp1.xml into temp1.hdb ...
  hashdb import temp1.xml temp1.hdb
+ 
  @echo Scanning image %2 for block hashes that match block hashes
  @echo in temp1.hdb, putting result in %cd%\temp2 ...
  bulk_extractor -e hashid -S hashdb_mode=scan -S hashdb_path_or_socket=temp1.hdb -o temp2 %cd%\%2
+ 
  @echo Identifying sources from temp2\identified_blocks.txt ...
  @echo # Forensic Path          hashdigest         repository name, filename, file offset >  temp2\identified_sources.txt
  hashdb expand_identified_blocks temp1.hdb temp2\identified_blocks.txt >> temp2\identified_sources.txt
+ 
  @echo File temp2\identified_sources.txt is now ready.
  @echo Done.
 
