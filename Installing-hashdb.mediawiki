@@ -7,7 +7,7 @@ Users will want the following toolsets:
 === Windows Users ===
 # Download '''hashdb''' from [http://digitalcorpora.org/downloads/hashdb/hashdb-1.0.0-beta-1-windowsinstaller.exe here].
 # Download '''bulk_extractor''' compiled with hashdb support from [http://digitalcorpora.org/downloads/hashdb/bulk\_extractor-1.4.1-windowsinstaller.exe here].
-# Install '''hashdb''' and '''bulk_extractor'' by running the downloaded installer files.
+# Install '''hashdb''' and '''bulk_extractor''' by running the downloaded installer files.
 # Download and install '''md5deep''':
 ## Download '''md5deep-4.3.zip''' from [http://sourceforge.net/projects/md5deep/files/md5deep/md5deep-4.3/md5deep-4.3.zip/download here]
 ## Unzip the downloaded .zip file into a directory.
