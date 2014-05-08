@@ -37,4 +37,10 @@ The Windows <tt>find_blocks.bat</tt> batch script performs several steps to reac
  @echo File temp2\identified_sources.txt is now ready.
  @echo Done.
 
-Here is what it does
+Here is what it does:
+# <tt>md5deep64 -p 4096 -d %1 > temp1.xml</tt>
+
+Runs ''md5deep'' to generate block hashes from the file specified in parameter ''%1'', and places the output in file <tt>temp1.xml</tt>.
+
+# <tt>hashdb create temp1.hdb</tt>
+
