@@ -46,4 +46,4 @@ Here is what it does:
 
 == Notes ==
 * The <tt>find_blocks.bat</tt> file illustrates how ''hashdb'' and ''bulk_extractor'' are used to find matches.  In a more rigorous setup, the hash database would contain hashes from multiple files and repositories, and the ''bulk_extractor'' scan would identify matches from any of the sources.
-* The <tt>find_blocks.bat</tt> file is not intended to be run more than once. If you would like to run it again, please clean up the previous run by deleting all <tt>temp</tt> files and directories.
+* The <tt>find_blocks.bat</tt> file is not intended to be run more than once. If you would like to run it again, please clean up the previous run by deleting all the files and directories that it creates that start with the name <tt>temp</tt>.
