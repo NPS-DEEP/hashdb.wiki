@@ -17,7 +17,7 @@ Users will want the following toolsets:
 Install the build environment.  For example on Fedora 19, please type:
  sudo yum update
  sudo yum groupinstall development-tools
- sudo yum install zeromq3-devel libxml2-devel openssl-devel tre-devel boost-devel
+ sudo yum install libxml2-devel openssl-devel tre-devel boost-devel
  sudo yum install gcc-c++
 Download and unzip the latest .tar.gz hashdb distribution tarball from [http://digitalcorpora.org/downloads/hashdb/ here]:
  Click the link or type "wget http://digitalcorpora.org/downloads/hashdb/hashdb-<latest version>.tar.gz".
