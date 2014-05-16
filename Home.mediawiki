@@ -27,6 +27,7 @@ The '''hashdb''' toolset is available for Windows, Linux, and Mac users, please 
 
 == Documentation ==
 * '''[http://digitalcorpora.org/downloads/hashdb/hashdbUsersManual.pdf hashdb Users Manual]'''.
+* '''[http://digitalcorpora.org/downloads/hashdb/quick_reference.pdf hashdb Quick Reference sheet]'''.
 * '''[[Demo: Scanning for a file|Demo: Scanning for a file]]'''.
 * '''[http://digitalcorpora.org/downloads/hashdb/demo/scanner_demo.pdf Demo: Finding Fragments of Previously Encountered Data using hashdb and bulk_extractor]''' provides an introduction to using hashdb by finding part of a video file in a media image.
 * '''[http://digitalcorpora.org/downloads/hashdb/demo/create_hdb_demo.pdf Demo: Preparing a Hash Database]''' walks through preparing a block hash database so it can be used to find fragments of previously encountered data.
