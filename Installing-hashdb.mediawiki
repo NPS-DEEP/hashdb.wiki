@@ -14,28 +14,35 @@ Users will want the following toolsets:
 ## Update your <tt>PATH</tt> environment variable to include the path to the directory containing the <tt>md5deep64.exe</tt> file.
 
 === Linux Users ===
-Install the build environment.  For example on Fedora 19, please type:
+Build and install '''hashdb''' and '''bulk_extractor''' using a command window.
+First, please install the build environment.  For example on Fedora 19, please type:
  sudo yum update
  sudo yum groupinstall development-tools
  sudo yum install libxml2-devel openssl-devel tre-devel boost-devel
  sudo yum install gcc-c++
-Download and unzip the latest .tar.gz hashdb distribution tarball from [http://digitalcorpora.org/downloads/hashdb/ here]:
- Click the link or type "wget http://digitalcorpora.org/downloads/hashdb/hashdb-<latest version>.tar.gz".
- Right-click "Extract To..." on the file or type "tar -xvf hashdb-<latest version>.tar.gz".
-Build and install '''hashdb''' using a command window.
-To install globally using sudo, please type:
+Next, download, build, and install '''hashdb'''.
+Please download and unzip the latest .tar.gz hashdb distribution tarball available [http://digitalcorpora.org/downloads/hashdb/ here] by typing:
+ wget http://digitalcorpora.org/downloads/hashdb/hashdb-<latest version>.tar.gz
+ tar -xvf hashdb-<latest version>.tar.gz
+To build and install globally using sudo, please type:
  cd hashdb
  ./configure CPPFLAGS=-Isrc
  make
  sudo make install
-To install in your local space without sudo, please type:
+Or to build and install in your local space without sudo, please type:
  cd hashdb
  ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include/ -Isrc" LDFLAGS=-L$HOME/local/lib
  make
  make install
 For more details, please see the hashdb README file.
 
-Build and install '''bulk_extractor''' compiled with hashdb.
+Now build and install '''bulk_extractor''' compiled with hashdb.
+Please note that older versions of bulk_extractor are not compatible with hashdb.
+Currently, please only download versions of bulk_extractor that are provided
+[http://digitalcorpora.org/downloads/hashdb/ here] by typing:
+ wget http://digitalcorpora.org/downloads/hashdb/bulk_extractor-<latest version>.tar.gz
+ tar -xvf bulk_extractor-<latest version>.tar.gz
+
 To install globally using sudo, please type:
  cd bulk_extractor
  ./configure CPPFLAGS=-Isrc
@@ -48,9 +55,13 @@ To install in your local space without sudo, please type:
  make install
 For more details, please see the bulk_extractor README file.
 
-There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
-* Check the output generated from running '''./configure''' to verify that the '''hashid''' scanner is not disabled.
+Please verify that '''bulk_extractor''' successfully included '''hashdb''' and the '''hashid''' scanner.  There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
+* Check the output generated from running '''./configure''' to verify that '''hashdb''' was found.
 * Once '''bulk_extractor''' is installed, type "bulk_extractor -h" at the command prompt to verify that '''hashid''' is in the list of available scanners.
+
+=== CentOS Users ===
+The install process for CentOS is similar to that for Linux users, except packaging is slightly different:
+* Instead of typing <tt>sudo yum groupinstall development-tools</tt>, please type <tt>sudo yum groupinstall development tools</tt>
 
 === Mac Users ===
 The install process for Mac users is similar to that for Linux users.  We recommend using MacPorts.
