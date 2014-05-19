@@ -55,9 +55,9 @@ To install in your local space without sudo, please type:
  make install
 For more details, please see the bulk_extractor README file.
 
-Please verify that '''bulk_extractor''' successfully included '''hashdb''' and the '''hashid''' scanner.  There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
+Now please verify that '''bulk_extractor''' successfully included '''hashdb''' and the '''hashid''' scanner.  There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
 * Check the output generated from running '''./configure''' to verify that '''hashdb''' was found.
-* Once '''bulk_extractor''' is installed, type "bulk_extractor -h" at the command prompt to verify that '''hashid''' is in the list of available scanners.
+* Once '''bulk_extractor''' is installed, type <tt>bulk_extractor -h</tt> at the command prompt to verify that '''hashid''' is in the list of available scanners.
 
 === CentOS Users ===
 The install process for CentOS is similar to that for Linux users, except packaging is slightly different:
