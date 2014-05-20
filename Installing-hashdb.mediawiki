@@ -77,13 +77,13 @@ When installing the build environment:
 * Instead of typing <tt>sudo yum groupinstall development-tools</tt>, please type <tt>sudo yum groupinstall development tools</tt>
 * Boost v1.53 or newer is required.  Manually install Boost.  To sufficiently install Boost, bzip2-devel is required.  Please perform these steps to install the latest version of Boost:
  sudo yum install bzip2-devel
- mkdir /home/<username>/local
- mkdir /home/<username>/local/src
- cd /home/<username/local/src
+ mkdir $HOME/local
+ mkdir $HOME/local/src
+ cd $HOME/local/src
  wget http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2
  tar xvzf boost_1_55_0.tar.bz2
  cd boost_1_55_0
- ./bootstrap.sh --prefix=/home/<username>/local
+ ./bootstrap.sh --prefix=$HOME/local
  ./b2 link=static install
 Make equivalent symlinks that hashdb requires
  ln -s libboost_thread.a libboost_thread-mt.a
