@@ -61,11 +61,12 @@ Now please verify that '''bulk_extractor''' successfully included '''hashdb''' a
 
 Finally, please also install '''md5deep'''.  If the md5deep package is available (Fedora), please type:
  sudo yum install md5deep
-If the md5deep package is not available (CentOS), please manually download '''md5deep''' from [https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz here], build it, and install it:
+If the md5deep package is not available (CentOS), please manually download '''md5deep''' using <tt>wget</tt> or from [https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz here], build it, and install it:
  wget https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz
- tar -xvf hashdb-4.4.tar.gz
+ tar -xvf release-4.4.tar.gz
+ cd hashdeep-release-4.4
  sh bootstrap.sh
- ./compile
+ ./configure
  make
  sudo make install
 
