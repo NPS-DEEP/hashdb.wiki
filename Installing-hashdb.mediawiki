@@ -13,9 +13,13 @@ Users will want the following toolsets:
 ## Unzip the downloaded .zip file into a directory.
 ## Update your <tt>PATH</tt> environment variable to include the path to the directory containing the <tt>md5deep64.exe</tt> file.
 
-=== Linux Users ===
-Build and install '''hashdb''' and '''bulk_extractor''' using a command window.
-First, please install the build environment.  For example on Fedora 19, please type:
+=== Linux/CentOS/Mac Users ===
+Install the build environment, then download, build, and install '''hashdb''', '''bulk_extractor''', and '''md5deep''' from their latest available versions using a command window.
+Please note that older versions of bulk_extractor are not compatible with hashdb.
+Currently, please only download versions of bulk_extractor provided in the hashdb downloads page.
+
+=== Fedora Users ===
+First, please install the build environment by typing:
  sudo yum update
  sudo yum groupinstall development-tools
  sudo yum install libxml2-devel openssl-devel tre-devel boost-devel
@@ -26,19 +30,18 @@ Please download and unzip the latest .tar.gz hashdb distribution tarball availab
  tar -xvf hashdb-1.0.0-beta-1.tar.gz
 To build and install globally using sudo, please type:
  cd hashdb-1.0.0-beta-1
- ./configure CPPFLAGS=-Isrc
+ ./configure
  make
  sudo make install
 Or to build and install in your local space without sudo, please type:
  cd hashdb-1.0.0-beta-1
- ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include/ -Isrc" LDFLAGS=-L$HOME/local/lib
+ ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
 For more details, please see the hashdb README file.
 
 Now build and install '''bulk_extractor''' compiled with hashdb.
-Please note that older versions of bulk_extractor are not compatible with hashdb.
-Currently, please only download versions of bulk_extractor that are provided
+Please download and unzip the latest .tar.gz bulk_extractor distribution tarball available
 [http://digitalcorpora.org/downloads/hashdb/ here].  For example type:
  wget http://digitalcorpora.org/downloads/hashdb/bulk_extractor-1.4.1.tar.gz
  tar -xvf bulk_extractor-1.4.1.tar.gz
@@ -59,24 +62,20 @@ Now please verify that '''bulk_extractor''' successfully included '''hashdb''' a
 * Check the output generated from running '''./configure''' to verify that '''hashdb''' was found.
 * Once '''bulk_extractor''' is installed, type <tt>bulk_extractor -h</tt> at the command prompt to verify that '''hashid''' is in the list of available scanners.
 
-Finally, please also install '''md5deep'''.  If the md5deep package is available (Fedora), please type:
+Finally, please also install '''md5deep''' by typing the following:
  sudo yum install md5deep
-If the md5deep package is not available (CentOS), please manually download '''md5deep''' using <tt>wget</tt> or from [https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz here], build it, and install it:
- wget https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz
- tar -xvf release-4.4.tar.gz
- cd hashdeep-release-4.4
- sh bootstrap.sh
- ./configure
- make
- sudo make install
 
 === CentOS Users ===
-The install process for CentOS is similar to that for Linux users, except packaging is slightly different:
+Install the build environment:
+ sudo yum update
+ sudo yum groupinstall development tools
+ sudo yum install libxml2-devel openssl-devel tre-devel
 
-When installing the build environment:
-* Instead of typing <tt>sudo yum groupinstall development-tools</tt>, please type <tt>sudo yum groupinstall development tools</tt>
-* Boost v1.53 or newer is required.  Manually install Boost.  To sufficiently install Boost, bzip2-devel is required.  Please perform these steps to install the latest version of Boost:
+'''hashdb''' requires Boost v1.53 or newer.  CentOS 6.5 does not currently have a package for Boost v1.53+,
+so please build the latest Boost manually. To sufficiently install Boost, <tt>bzip2-devel</tt> is required.
+Install <tt>bzip2-devel</tt>:
  sudo yum install bzip2-devel
+Install Boost:
  mkdir $HOME/local
  mkdir $HOME/local/src
  cd $HOME/local/src
@@ -85,21 +84,60 @@ When installing the build environment:
  cd boost_1_55_0
  ./bootstrap.sh --prefix=$HOME/local
  ./b2 link=static install
-Make equivalent symlinks that hashdb requires
- ln -s libboost_thread.a libboost_thread-mt.a
- ln -s libboost_iostreams.a libboost_iostreams-mt.a
-Run the hashdb configure script, specifying the path to where you just built Boost, then make and install hashdb:
+
+Next, download, build, and install '''hashdb'''.
+Please download and unzip the latest .tar.gz hashdb distribution tarball available [http://digitalcorpora.org/downloads/hashdb/ here].  For example type:
+ wget http://digitalcorpora.org/downloads/hashdb/hashdb-1.0.0-beta-1.tar.gz
+ tar -xvf hashdb-1.0.0-beta-1.tar.gz
+To build and install globally using sudo, please type:
  cd hashdb-1.0.0-beta-1
  ./configure --with-boost=$HOME/local
  make
  sudo make install
 Or to build and install in your local space without sudo, please type:
  cd hashdb-1.0.0-beta-1
- ./configure --with-boost=$HOME/local --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include -Isrc" LDFLAGS=-L$HOME/local/lib
+ ./configure --with-boost=$HOME/local --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
+For more details, please see the hashdb README file.
+
+Now build and install '''bulk_extractor''' compiled with hashdb.
+Please download and unzip the latest .tar.gz bulk_extractor distribution tarball available
+[http://digitalcorpora.org/downloads/hashdb/ here].  For example type:
+ wget http://digitalcorpora.org/downloads/hashdb/bulk_extractor-1.4.1.tar.gz
+ tar -xvf bulk_extractor-1.4.1.tar.gz
+
+To install globally using sudo, please type:
+ cd bulk_extractor-1.4.1
+ ./configure --with-boost=$HOME/local CPPFLAGS=-Isrc
+ make
+ sudo make install
+To install in your local space without sudo, please type:
+ cd bulk_extractor-1.4.1
+ ./configure --with-boost=$HOME/local --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include/ -Isrc" LDFLAGS=-L$HOME/local/lib
+ make
+ make install
+For more details, please see the bulk_extractor README file.
+
+Now please verify that '''bulk_extractor''' successfully included '''hashdb''' and the '''hashid''' scanner.  There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
+* Check the output generated from running '''./configure''' to verify that '''hashdb''' was found.
+* Once '''bulk_extractor''' is installed, type <tt>bulk_extractor -h</tt> at the command prompt to verify that '''hashid''' is in the list of available scanners.
+
+Finally, please also manually download '''md5deep''' using <tt>wget</tt> or from [https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz here], build it, and install it.  To install globally using sudo, please type:
+ wget https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz
+ tar -xvf release-4.4.tar.gz
+ cd hashdeep-release-4.4
+ sh bootstrap.sh
+ ./configure
+ make
+ sudo make install
+To install in your local space without sudo, please type:
+ ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+ make
+ make install
+
 === Mac Users ===
-The install process for Mac users is similar to that for Linux users.  We recommend using MacPorts.
+The install process for Mac users is similar to that for Fedora users.  We recommend using MacPorts.
 
 === Developers ===
 The '''hashdb''' and '''bulk_extractor''' source code is available on GitHub.
