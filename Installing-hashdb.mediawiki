@@ -59,7 +59,9 @@ Now please verify that '''bulk_extractor''' successfully included '''hashdb''' a
 * Check the output generated from running '''./configure''' to verify that '''hashdb''' was found.
 * Once '''bulk_extractor''' is installed, type <tt>bulk_extractor -h</tt> at the command prompt to verify that '''hashid''' is in the list of available scanners.
 
-Finally, please also download and install the latest version of '''md5deep''' from [https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz here]:
+Finally, please also install '''md5deep'''.  If the md5deep package is available (Fedora), please type:
+ sudo yum install md5deep
+If the md5deep package is not available (CentOS), please manually download '''md5deep''' from [https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz here], build it, and install it:
  wget https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz
  tar -xvf hashdb-4.4.tar.gz
  sh bootstrap.sh
