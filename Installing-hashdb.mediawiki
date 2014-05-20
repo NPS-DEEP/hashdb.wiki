@@ -71,7 +71,6 @@ If the md5deep package is not available (CentOS), please manually download '''md
  sudo make install
 
 === CentOS Users ===
-'''NOTE: CentOS installation has not been fully worked out.  These instructions are incomplete!'''
 The install process for CentOS is similar to that for Linux users, except packaging is slightly different:
 
 When installing the build environment:
@@ -89,9 +88,16 @@ When installing the build environment:
 Make equivalent symlinks that hashdb requires
  ln -s libboost_thread.a libboost_thread-mt.a
  ln -s libboost_iostreams.a libboost_iostreams-mt.a
-Run the hashdb configure script.
-'''NOTE: This is currently failing because hashdb cannot find Boost libraries.
-
+Run the hashdb configure script, specifying the path to where you just built Boost, then make and install hashdb:
+ cd hashdb-1.0.0-beta-1
+ ./configure --with-boost=$HOME/local
+ make
+ sudo make install
+Or to build and install in your local space without sudo, please type:
+ cd hashdb-1.0.0-beta-1
+ ./configure --with-boost=$HOME/local --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include -Isrc" LDFLAGS=-L$HOME/local/lib
+ make
+ make install
 === Mac Users ===
 The install process for Mac users is similar to that for Linux users.  We recommend using MacPorts.
 
