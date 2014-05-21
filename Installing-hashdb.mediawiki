@@ -13,7 +13,7 @@ Users will want the following toolsets:
 ## Unzip the downloaded .zip file into a directory.
 ## Update your <tt>PATH</tt> environment variable to include the path to the directory containing the <tt>md5deep64.exe</tt> file.
 
-=== Linux/CentOS/Mac Users ===
+=== Fedora/CentOS/Mac Users ===
 Install the build environment, then download, build, and install '''hashdb''', '''bulk_extractor''', and '''md5deep''' from their latest available versions using a command window.
 Please note that older versions of bulk_extractor are not compatible with hashdb.
 Currently, please only download versions of bulk_extractor provided in the hashdb downloads page.
