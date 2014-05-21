@@ -143,10 +143,14 @@ The install process for Mac users is similar to that for Fedora users.  We recom
 The '''hashdb''' and '''bulk_extractor''' source code is available on GitHub.
 Install git:
  sudo yum install git
-Download '''hashdb''' and its submodules:
+Download '''hashdb''' and its submodules, then run <tt>bootstrap.sh</tt>:
  git clone --recursive https://github.com/simsong/hashdb.git
-Download '''bulk_extractor''' and its submodules:
+ cd hashdb
+ sh bootstrap.sh
+Download '''bulk_extractor''' and its submodules, then run <tt>bootstrap.sh</tt>:
  git clone --recursive https://github.com/simsong/bulk_extractor.git
+ cd bulk_extractor
+ sh bootstrap.sh
 
 If '''hashdb''' submodules need to be updated to keep up with a changed submodule origin, please do so by typing:
  git submodule update
