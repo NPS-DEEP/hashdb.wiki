@@ -91,12 +91,12 @@ Please download and unzip the latest .tar.gz hashdb distribution tarball availab
  tar -xvf hashdb-1.0.0-beta-1.tar.gz
 To build and install globally using sudo, please type:
  cd hashdb-1.0.0-beta-1
- ./configure --with-boost=$HOME/local
+ ./configure --with-boost=$HOME/local CPPFLAGS=-isystem$HOME/local/include
  make
  sudo make install
 Or to build and install in your local space without sudo, please type:
  cd hashdb-1.0.0-beta-1
- ./configure --with-boost=$HOME/local --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+ ./configure --with-boost=$HOME/local --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-isystem$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
 For more details, please see the hashdb README file.
