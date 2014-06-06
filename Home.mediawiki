@@ -1,26 +1,9 @@
 Welcome to the hashdb wiki!
 
-The '''hashdb''' tools are used for finding blacklist data in raw media by using cryptographic hashes calculated from hash blocks.  The '''hashdb''' tools provide two fundamental services:
-* Creating and maintaining hash databases.
-* Scanning media for matching hash values.
-
-A hash database is typically populated by running the '''md5deep''' tool on files using the "-p" piecewise option to create cryptographic hashes from the hash blocks of files, and then importing these hashes into a hash database using the '''hashdb_manager''' tool.  A hash database is then queried using software such as the '''bulk_extractor scan_hashid''' scanner or the '''hashdb_checker''' tool.
-
+'''hashdb''' is a tool for finding previously identified blocks of data in media such as disk images.
 '''hashdb''' provides the following:
-
-* The '''hashdb_manager''' tool, which provides commands for building hash databases.  Commands include:
-** Importing a hash database from dfxml created by the md5deep tool, exporting a hash database to dfxml.
-** Copying, appending, merging hash databases.
-** Source management, attribution management.
-** The '''hashdb_manager''' tool also runs as a query service to provide remote hash database lookup services.
-* The '''hashdb_checker''' tool, which provides query services:
-** Query for hash values in a hash database.
-** Query for source information (repository name, filename, and file offset) corresponding to a hash value in a hash database.
-** Query for information relating to a hash database.
-* The '''hashdb''' library, allowing user programs to directly query a hash database.
-** bulk_extractor contains a sectorid scanner that interfaces with the '''hashdb''' library to find chunk hashes along every sector boundary.
-** the '''hashdb''' library compiles and links with user code via header file '''hashdb.h''' and library file '''libhashdb.a'''.
-** The '''hashdb_checker''' tool uses the '''hashdb''' library.
+* The '''hashdb''' tool used to create hash databases, import block hashes, provide lookup services, and otherwise manage hash databases.
+* The '''hashdb''' library that allows other programs to create hash databases or scan for block hashes.  The '''hashid''' scanner in '''bulk_extractor''' uses '''libhashdb''' to search for previously identified blocks of data.
 
 == Installing hashdb ==
 The '''hashdb''' toolset is available for Windows, Linux, and Mac users, please see [[Installing hashdb|Installing hashdb]].
@@ -37,13 +20,12 @@ The '''hashdb''' toolset is available for Windows, Linux, and Mac users, please 
 * '''[http://ieeexplore.ieee.org/xpl/articleDetails.jsp?reload=true&arnumber=6311397 Distinct Sector Hashes for Target File Detection]''' describes using hash identifiers to identify the source of digital content in forensic investigations.
 * '''[http://www.dfrws.org/2010/proceedings/2010-302.pdf Using purpose-built functions and block hashes to enable small block and sub-file forensics]''' explores using small hashes for identifying data in file fragments.
 * '''[http://simson.net/ref/2012/kmf_thesis.pdf Using Distinct Sectors in Media Sampling and Full Media Analysis to Detect Presence of Documents From a Corpus]''' is the thesis created by Kristina Foster from which hashdb was based.
-== Downloads and Websites ==
-* [[Installing hashdb|Installing hashdb]]
-* Source code is available on GitHub at '''[https://github.com/simsong/hashdb]'''.
-* The '''hashdb''' distribution is available at '''[http://digitalcorpora.org/downloads/hashdb]'''.
+
 <!-- * Forensics wiki entry available soon at '''[http://www.forensicswiki.org/wiki/hashdb]'''. -->
 == Quick Links ==
-* [https://github.com/simsong/bulk_extractor/wiki/Introducing-bulk_extractor Introducing bulk_extractor].
+* [[Installing hashdb|Installing hashdb]]
+* [http://digitalcorpora.org/downloads/hashdb hashdb downloads]
+* [http://github.com/simsong/bulk_extractor/wiki bulk_extractor]
 * [[Licensing|Licensing]]
 == Contacts ==
 * Developer: bdallen@nps.edu.
