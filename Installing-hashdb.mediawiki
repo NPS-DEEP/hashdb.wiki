@@ -137,7 +137,8 @@ To install in your local space without sudo, please type:
  make install
 
 === Mac Users ===
-The install process for Mac users is similar to that for Fedora users.  We recommend using MacPorts.
+The install process for Mac users is similar to that for Fedora users.  We recommend using MacPorts:
+ sudo port install flex autoconf automake pkgconfig libewf md5deep
 
 === Alternate Configurations ===
 '''hashdb''' can be built to store other data besides MD5 hashes
