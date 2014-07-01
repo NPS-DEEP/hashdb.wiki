@@ -37,7 +37,7 @@ Then rebuild '''bulk_extractor''':
  make
  make install
 
-As with '''hashdb''', this custom scanner is different and incompatible with the '''hashdb''' scanner shipped with '''bulk_extractor'''.  You may wish to delete the '''hashdb''' library and rename this custom configuration of '''bulk_extractor''' in order to avoid confusion.  For example:
+As with '''hashdb''', this custom scanner is different and incompatible with the '''hashdb''' scanner shipped with '''bulk_extractor'''.  You may wish to delete the '''hashdb''' library and rename the custom configuration of '''hashdb''' and '''bulk_extractor''' in order to avoid confusion.  For example:
  mv hashdb custom_hashdb
  mv bulk_extractor custom_bulk_extractor
 
