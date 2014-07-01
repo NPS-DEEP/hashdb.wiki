@@ -1,4 +1,4 @@
-By default, '''hashdb''' is built to support databases that store MD5 hashes for data and manage data with a minimum of 512-byte alignment.  These defaults are set for '''hashdb''' and should not be changed.  Alternate configurations allow '''hashdb''' to be compiled to support use-cases that the '''hashdb''' tool was not intended for.
+By default, '''hashdb''' is built to support databases that store MD5 hashes for data and to manage data with a minimum of 512-byte alignment.  These defaults are set for '''hashdb''' and should not be changed.  Alternate configurations allow '''hashdb''' to be compiled to support use-cases that the '''hashdb''' tool was not intended for.
 
 == Configuration Parameters ==
 The following configuration settings may be applied when running the <tt>configure</tt> script:
@@ -37,4 +37,14 @@ Then rebuild '''bulk_extractor''':
  make
  make install
 
-As with '''hashdb''', this custom scanner is different and incompatible with the '''hashdb''' scanner shipped with '''bulk_extractor'''.  You may wish to delete the '''hashdb''' library and rename this custom configuration of '''bulk_extractor''' in order to avoid confusion.
+As with '''hashdb''', this custom scanner is different and incompatible with the '''hashdb''' scanner shipped with '''bulk_extractor'''.  You may wish to delete the '''hashdb''' library and rename this custom configuration of '''bulk_extractor''' in order to avoid confusion.  For example:
+ mv hashdb custom_hashdb
+ mv bulk_extractor custom_bulk_extractor
+
+The custom configuration is now ready for use.  Here is example syntax for importing 64-byte blocks from file <tt>imagefile1</tt>:
+ custom_bulk_extractor -e hashdb -S hashdb_mode=import -S hashdb_block_size=64 -S hashdb_import_sector_size=1 -o outdir1 imagefile1
+Here is example syntax for scanning file <tt>imagefile2</tt> for blocks matching blocks imported from <tt>imagefile1</tt>:
+ custom_bulk_extractor -e hashdb -S hashdb_mode=scan -S hashdb_block_size=64 -S hashdb_import_sector_size=1 -S hashdb_scan_path_or_socket=outdir1/hashdb.hdb -o outdir2 imagefile2
+Here is example syntax for querying for the size of the custom database generated at path <tt>outdir/hashdb.hdb</tt>:
+ custom_hashdb size outdir/hashdb.hdb
+
