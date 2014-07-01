@@ -1,6 +1,7 @@
 By default, '''hashdb''' is built to support databases that store MD5 hashes for data and manage data with a minimum of 512-byte alignment.  These defaults are set for '''hashdb''' and should not be changed.  Alternate configurations allow '''hashdb''' to be compiled to support use-cases that the '''hashdb''' tool was not intended for.
 
 == Configuration Parameters ==
+The following configuration settings may be applied when running the <tt>configure</tt> script:
 * <tt>HASH_TYPE</tt> allows an alternate hash type to be used instead of MD5.  We always recommend using MD5 because it is a shorter hash type, resulting in a smaller hash database.
 * <tt>BYTE_ALIGNMENT</tt> sets the minimum byte alignment required for sectors.  We recommend using 512 because this is the smallest common sector size supported by media.
 
@@ -32,4 +33,8 @@ to this:
    }
  } // hash_generator
 
-As with '''hashdb''', this custom scanner is different and incompatible with the '''hashdb''' scanner shipped with '''bulk_extractor'''.  You may wish to delete the '''hashdb''' library and rename this custom configuration of '''bulk_extractor''' to avoid confusion.
+Then rebuild '''bulk_extractor''':
+ make
+ make install
+
+As with '''hashdb''', this custom scanner is different and incompatible with the '''hashdb''' scanner shipped with '''bulk_extractor'''.  You may wish to delete the '''hashdb''' library and rename this custom configuration of '''bulk_extractor''' in order to avoid confusion.
