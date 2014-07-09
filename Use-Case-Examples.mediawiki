@@ -1,0 +1,5 @@
+Import using '''bulk_extractor'''
+ bulk_extractor -e hashdb -S hashdb_mode=import -o outdir1 my_image
+
+Scan using '''bulk_extractor'''
+ bulk_extractor -e hashdb -S hashdb_mode=scan -S hashdb_scan_path_or_socket=outdir1/hashdb.hdb -o outdir2 my_image2
