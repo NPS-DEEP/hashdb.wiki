@@ -159,8 +159,10 @@ Download '''bulk_extractor''' and its submodules, then run <tt>bootstrap.sh</tt>
  cd bulk_extractor
  sh bootstrap.sh
 
-If '''hashdb''' submodules need to be updated to keep up with a changed submodule origin, please do so by typing:
- git submodule update
+To keep '''hashdb''' and '''bulk_extractor''' modules and their submodules current with the latest code on GitHub, type:
+ cd to the hashdb or bulk_extractor directory
+ make pull
+
 To change the '''hashdb''' repository to make it use a new master branch of a submodule:
  cd to the submodule
  git pull origin master
