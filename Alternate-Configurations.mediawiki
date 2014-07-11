@@ -9,7 +9,8 @@ The following configuration settings may be applied when running the <tt>configu
 
 == Validation Testing ==
 This configuration turns '''hashdb''' into a tool for validating forensic paths by storing the first 16 bytes of the data as the hash value rather than storing the calculated MD5 cryptographic hash of the data.  To build this use-case of '''hashdb''', please type:
- configure HASH_TYPE=straight16 BYTE_ALIGNMENT=1 --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+ cd hashdb
+ ./configure HASH_TYPE=straight16 BYTE_ALIGNMENT=1 --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
 
@@ -38,7 +39,8 @@ Then rebuild '''bulk_extractor''':
 
 == Examining Properties of 64-byte Data Segments ==
 This configuration turns '''hashdb''' into a tool for studying properties of 64-byte wide data that may occur anywhere in media.  To build this use-case of '''hashdb''', please type:
- configure HASH_TYPE=straight64 BYTE_ALIGNMENT=1 --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+ cd hashdb
+ ./configure HASH_TYPE=straight64 BYTE_ALIGNMENT=1 --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
 
@@ -80,6 +82,6 @@ Please also remove custom builds and their associated infrastructure and remove 
  cd to hashdb
  make uninstall; make clean; make distclean
  cd to bulk_extractor
- make uninstall; make clean; make distclean
+ make uninstall; make clean;
  rm src/scan_hashdb.cpp
  make pull
