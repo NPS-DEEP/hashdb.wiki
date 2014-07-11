@@ -11,12 +11,18 @@ The following configuration settings may be applied when running the <tt>configu
 This configuration turns '''hashdb''' into a tool for validating forensic paths by storing the first 16 bytes of the data as the hash value rather than storing the calculated MD5 cryptographic hash of the data.  To build this use-case of '''hashdb''', please type:
  git clone --recursive https://github.com/simsong/hashdb.git
  cd hashdb
+ ./bootstrap.sh
  ./configure HASH_TYPE=straight16 --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
 
-Now update '''bulk_extractor''' to import and scan data based on the value of the first 16 bytes:
-change lines in file <tt>bulk_extractor/src/scan_hashdb.cpp</tt> from this:
+Now generate a custom configuration of '''bulk_extractor''' with a custom scanner to import and scan data based on the value of the first 16 bytes.  Please type:
+ git clone --recursive https://github.com/simsong/bulk_extractor.git
+ cd bulk_extractor
+ sh bootstrap.sh
+ ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+
+change lines in <tt>bulk_extractor</tt> file <tt>src/scan_hashdb.cpp</tt> from this:
 
  // hash type
  typedef md5_t hash_t;
@@ -34,7 +40,7 @@ to this:
    }
  } // hash_generator
 
-Then rebuild '''bulk_extractor''':
+Then build the custom '''bulk_extractor''':
  make
  make install
 
@@ -42,12 +48,18 @@ Then rebuild '''bulk_extractor''':
 This configuration turns '''hashdb''' into a tool for studying properties of 64-byte wide data that may occur anywhere in media.  To build this use-case of '''hashdb''', please type:
  git clone --recursive https://github.com/simsong/hashdb.git
  cd hashdb
+ .bootstrap.sh
  ./configure HASH_TYPE=straight64 BYTE_ALIGNMENT=1 --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
 
-Now update '''bulk_extractor''' to import and scan 64-byte data:
-change lines in file <tt>bulk_extractor/src/scan_hashdb.cpp</tt> from this:
+Now generate a custom configuration of '''bulk_extractor''' with a custom scanner to import and scan 64-byte data.  Please type:
+ git clone --recursive https://github.com/simsong/bulk_extractor.git
+ cd bulk_extractor
+ sh bootstrap.sh
+ ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+
+change lines in <tt>bulk_extractor</tt> file <tt>src/scan_hashdb.cpp</tt> from this:
 
  // hash type
  typedef md5_t hash_t;
@@ -60,12 +72,12 @@ to this:
  //typedef md5_generator hash_generator;
  typedef hash__<EVP_md_null,64> hash_t;
  namespace hash_generator {
-   inline hash_t hash_buf(const uint8_t *buf,size_t bufsize){
+   inline hash_t hash_buf(const uint8_t *buf, size_t bufsize){
      return hash_t(buf);
    }
  } // hash_generator
 
-Then rebuild '''bulk_extractor''':
+Then build the custom '''bulk_extractor''':
  make
  make install
 
@@ -80,10 +92,6 @@ Here is example syntax for querying for the size of the custom database generate
 To keep use-case configurations separate from '''hashdb''', please rename the generated '''hashdb''' and '''bulk_extractor''' programs to '''custom_hashdb''' and '''custom_bulk_extractor''':
  mv hashdb custom_hashdb
  mv bulk_extractor custom_bulk_extractor
-Please also remove custom builds and their associated infrastructure and remove custom source code.  For example:
- cd to hashdb
- make uninstall; make clean; make distclean
- cd to bulk_extractor
- make uninstall; make clean;
- rm src/scan_hashdb.cpp
- make pull
+Please uninstall the custom builds:
+ cd hashdb; make uninstall;
+ cd bulk_extractor; make uninstall;
