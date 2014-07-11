@@ -7,7 +7,7 @@ The following configuration settings may be applied when running the <tt>configu
 * <tt>HASH_TYPE</tt> allows an alternate hash type to be used instead of MD5.  We always recommend using MD5 because it is a shorter hash type, resulting in a smaller hash database.
 * <tt>BYTE_ALIGNMENT</tt> sets the minimum byte alignment required for sectors.  We recommend using 512 because this is the smallest common sector size supported by media.
 
-== Testing with Validation Capability ==
+== Validation Testing ==
 This configuration turns '''hashdb''' into a tool for validating forensic paths by storing the first 16 bytes of the data as the hash value rather than storing the calculated MD5 cryptographic hash of the data.  To build this use-case of '''hashdb''', please type:
  configure HASH_TYPE=straight16 BYTE_ALIGNMENT=1 --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
