@@ -9,6 +9,7 @@ The following configuration settings may be applied when running the <tt>configu
 
 == Validation Testing ==
 This configuration turns '''hashdb''' into a tool for validating forensic paths by storing the first 16 bytes of the data as the hash value rather than storing the calculated MD5 cryptographic hash of the data.  To build this use-case of '''hashdb''', please type:
+ git clone --recursive https://github.com/simsong/hashdb.git
  cd hashdb
  ./configure HASH_TYPE=straight16 --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
@@ -39,6 +40,7 @@ Then rebuild '''bulk_extractor''':
 
 == Examining Properties of 64-byte Data Segments ==
 This configuration turns '''hashdb''' into a tool for studying properties of 64-byte wide data that may occur anywhere in media.  To build this use-case of '''hashdb''', please type:
+ git clone --recursive https://github.com/simsong/hashdb.git
  cd hashdb
  ./configure HASH_TYPE=straight64 BYTE_ALIGNMENT=1 --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
