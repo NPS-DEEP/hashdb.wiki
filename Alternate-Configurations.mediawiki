@@ -44,6 +44,10 @@ Then build the custom '''bulk_extractor''':
  make
  make install
 
+The environment is now set up.  Example usage:
+ ~/local/bin/bulk_extractor -e hashdb -S hashdb_mode=import -o outdir1 my_image1
+ ~/local/bin/bulk_extractor -e hashdb -S hashdb_mode=scan -S hashdb_scan_path_or_socket=outdir1/hashdb.hdb -o outdir2 my_image2
+
 == Examining Properties of 64-byte Data Segments ==
 This configuration turns '''hashdb''' into a tool for studying properties of 64-byte wide data that may occur anywhere in media.  To build this use-case of '''hashdb''', please type:
  git clone --recursive https://github.com/simsong/hashdb.git
