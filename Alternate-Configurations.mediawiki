@@ -1,21 +1,49 @@
-By default, '''hashdb''' is built to support databases that store MD5 hashes for data and to manage data with a minimum of 512-byte alignment.  These defaults are set for '''hashdb''' and should not be changed.  Alternate configurations allow '''hashdb''' to be compiled to support use-cases that the '''hashdb''' tool was not intended for.
+By default, '''hashdb''' is built to support databases that store MD5 hashes for data and to manage data with a minimum of 512-byte alignment.  These defaults are set for '''hashdb''' and should not be changed.  Alternate configurations allow '''hashdb''' to be compiled to support use-cases that the '''hashdb''' tool is not intended for.
+
+To obtain these alternate configurations, please build them in your local space.  Please keep these configurations well separated since they are functionally different and are not compatible with '''hashdb'''.  Once built, please rename the generated '''hashdb''' and '''bulk_extractor''' programs to '''hashdb_custom''' and '''bulk_extractor_custom''' and restore your environment.  Please see section Managing Alternate Configurations, below, for tips on managing alternate configurations.
 
 == Configuration Parameters ==
 The following configuration settings may be applied when running the <tt>configure</tt> script:
 * <tt>HASH_TYPE</tt> allows an alternate hash type to be used instead of MD5.  We always recommend using MD5 because it is a shorter hash type, resulting in a smaller hash database.
 * <tt>BYTE_ALIGNMENT</tt> sets the minimum byte alignment required for sectors.  We recommend using 512 because this is the smallest common sector size supported by media.
 
-== Alternate Use Cases ==
-==== Examining Properties of 64-byte Data Segments ====
-This use case turns hashdb into a tool for studying properties of 64-byte wide data that may occur anywhere in media.  To build a configuration in your local space for this use case, please type the following:
+== Testing with Validation Capability ==
+This configuration turns '''hashdb''' into a tool for validating forensic paths by storing the first 16 bytes of the data as the hash value rather than storing the calculated MD5 cryptographic hash of the data.  To build this use-case of '''hashdb''', please type:
+ configure HASH_TYPE=straight16 BYTE_ALIGNMENT=1 --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+ make
+ make install
+
+Now update '''bulk_extractor''' to import and scan data based on the value of the first 16 bytes:
+change lines in file <tt>bulk_extractor/src/scan_hashdb.cpp</tt> from this:
+
+ // hash type
+ typedef md5_t hash_t;
+ typedef md5_generator hash_generator;
+
+to this:
+
+ // hash type
+ //typedef md5_t hash_t;
+ //typedef md5_generator hash_generator;
+ typedef hash__<EVP_md_null,16> hash_t;
+ namespace hash_generator {
+   inline hash_t hash_buf(const uint8_t *buf, size_t bufsize){
+     return hash_t(buf);
+   }
+ } // hash_generator
+
+Then rebuild '''bulk_extractor''':
+ make
+ make install
+
+== Examining Properties of 64-byte Data Segments ==
+This configuration turns '''hashdb''' into a tool for studying properties of 64-byte wide data that may occur anywhere in media.  To build this use-case of '''hashdb''', please type:
  configure HASH_TYPE=straight64 BYTE_ALIGNMENT=1 --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
-Please note that '''hashdb''' and the hashdb library generated are different and are incompatible with '''hashdb''' generated with the recommended default parameters.  You may wish to rename your configuration to avoid confusion.
 
-Now, update '''bulk_extractor''' to be able to import and scan for 64-byte data.
-The easiest way is to change how the '''bulk_extractor''' '''hashdb''' scanner works.
-Change lines in file <tt>bulk_extractor/src/scan_hashdb.cpp</tt> from this:
+Now update '''bulk_extractor''' to import and scan 64-byte data:
+change lines in file <tt>bulk_extractor/src/scan_hashdb.cpp</tt> from this:
 
  // hash type
  typedef md5_t hash_t;
@@ -37,10 +65,6 @@ Then rebuild '''bulk_extractor''':
  make
  make install
 
-As with '''hashdb''', this custom scanner is different and incompatible with the '''hashdb''' scanner shipped with '''bulk_extractor'''.  You may wish to delete the '''hashdb''' library and rename the custom configuration of '''hashdb''' and '''bulk_extractor''' in order to avoid confusion.  For example:
- mv hashdb custom_hashdb
- mv bulk_extractor custom_bulk_extractor
-
 The custom configuration is now ready for use.  Here is example syntax for importing 64-byte blocks from file <tt>imagefile1</tt>:
  custom_bulk_extractor -e hashdb -S hashdb_mode=import -S hashdb_block_size=64 -S hashdb_import_sector_size=1 -o outdir1 imagefile1
 Here is example syntax for scanning file <tt>imagefile2</tt> for blocks matching blocks imported from <tt>imagefile1</tt>:
@@ -48,3 +72,14 @@ Here is example syntax for scanning file <tt>imagefile2</tt> for blocks matching
 Here is example syntax for querying for the size of the custom database generated at path <tt>outdir/hashdb.hdb</tt>:
  custom_hashdb size outdir/hashdb.hdb
 
+== Managing Alternate Configurations ==
+To keep use-case configurations separate from '''hashdb''', please rename the generated '''hashdb''' and '''bulk_extractor''' programs to '''custom_hashdb''' and '''custom_bulk_extractor''':
+ mv hashdb custom_hashdb
+ mv bulk_extractor custom_bulk_extractor
+Please also remove custom builds and their associated infrastructure and remove custom source code.  For example:
+ cd to hashdb
+ make uninstall; make clean; make distclean
+ cd to bulk_extractor
+ make uninstall; make clean; make distclean
+ rm src/scan_hashdb.cpp
+ make pull
