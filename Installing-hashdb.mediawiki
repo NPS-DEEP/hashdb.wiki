@@ -48,12 +48,12 @@ Please download and unzip the latest .tar.gz bulk_extractor distribution tarball
 
 To install globally using sudo, please type:
  cd bulk_extractor-1.4.1
- ./configure CPPFLAGS=-Isrc
+ ./configure
  make
  sudo make install
 To install in your local space without sudo, please type:
  cd bulk_extractor-1.4.1
- ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include/ -Isrc" LDFLAGS=-L$HOME/local/lib
+ ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
 For more details, please see the bulk_extractor README file.
@@ -109,12 +109,12 @@ Please download and unzip the latest .tar.gz bulk_extractor distribution tarball
 
 To install globally using sudo, please type:
  cd bulk_extractor-1.4.1
- ./configure --with-boost=$HOME/local CPPFLAGS=-Isrc
+ ./configure --with-boost=$HOME/local
  make
  sudo make install
 To install in your local space without sudo, please type:
  cd bulk_extractor-1.4.1
- ./configure --with-boost=$HOME/local --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS="-I$HOME/local/include/ -Isrc" LDFLAGS=-L$HOME/local/lib
+ ./configure --with-boost=$HOME/local --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
 For more details, please see the bulk_extractor README file.
