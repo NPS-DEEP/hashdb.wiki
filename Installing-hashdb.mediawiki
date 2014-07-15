@@ -141,10 +141,7 @@ The install process for Mac users is similar to that for Fedora users.  We recom
  sudo port install flex autoconf automake pkgconfig libewf md5deep
 
 === Alternate Configurations ===
-'''hashdb''' can be built to store other data besides MD5 hashes
-Please type <tt>./configure --help</tt> and see environment variable <tt>HASH_TYPE</tt> for a list of supported types.
-For example to build a configuration that supports a straight 64-byte storage, type the following, along with other required configuration parameters:
- ./configure HASH_TYPE=straight64
+'''hashdb''' can be reconfigured to support [[Alternate Configurations]] for specific testing and analysis.  These configurations are different and incompatible with '''hashdb'''.
 
 === Developers ===
 The '''hashdb''' and '''bulk_extractor''' source code is available on GitHub.
