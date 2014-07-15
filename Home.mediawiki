@@ -30,7 +30,7 @@ Alternate configurations of '''hashdb''' may be generated to support special use
 * [[Installing hashdb|Installing hashdb]]
 * [http://digitalcorpora.org/downloads/hashdb hashdb downloads]
 * [http://github.com/simsong/bulk_extractor/wiki bulk_extractor]
-* [[Licensing|Licensing]]
+* [[License|License]]
 == Contacts ==
 * Developer: bdallen@nps.edu.
 * Bulk Extractor Users Group: [[http://groups.google.com/group/bulk_extractor-users]].
