@@ -1,15 +1,11 @@
-The '''hashdb''' toolset is available for Windows, Linux, and Mac platforms.
-Users will want the following toolsets:
-* '''hashdb'''
-* '''bulk_extractor''' built with the hashdb hashid scanner enabled
-* '''md5deep''' for generating block hashes from files
+'''hashdb''' is available for Windows, Linux, and Mac platforms.  '''hashdb''' users may also want to download '''bulk_extractor''' and '''md5deep'''.
 
 === Windows Users ===
 # Download the '''hashdb''' Windows installer from [http://digitalcorpora.org/downloads/hashdb/hashdb-1.0.0-beta-2-windowsinstaller.exe here].
 # Download the '''bulk_extractor''' Windows installer compiled with hashdb support from [http://digitalcorpora.org/downloads/hashdb/bulk_extractor-1.5.0-alpha9-windowsinstaller.exe here].
 # Install '''hashdb''' and '''bulk_extractor''' by running the downloaded installer files.
-# Download and install '''md5deep''':
-## Download '''md5deep-4.3.zip''' from [http://sourceforge.net/projects/md5deep/files/md5deep/md5deep-4.3/md5deep-4.3.zip/download here]
+# Download and configure to use '''md5deep''':
+## Download '''md5deep-4.3.zip''' from [http://sourceforge.net/projects/md5deep/files/md5deep/md5deep-4.3/md5deep-4.3.zip/download here].
 ## Unzip the downloaded .zip file into a directory.
 ## Update your <tt>PATH</tt> environment variable to include the path to the directory containing the <tt>md5deep64.exe</tt> file.
 
