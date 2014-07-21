@@ -4,10 +4,7 @@
 # Download the '''hashdb''' Windows installer from [http://digitalcorpora.org/downloads/hashdb/hashdb-1.0.0-beta-2-windowsinstaller.exe here].
 # Download the '''bulk_extractor''' Windows installer compiled with hashdb support from [http://digitalcorpora.org/downloads/hashdb/bulk_extractor-1.5.0-alpha9-windowsinstaller.exe here].
 # Install '''hashdb''' and '''bulk_extractor''' by running the downloaded installer files.
-# Download and configure to use '''md5deep''':
-## Download '''md5deep-4.3.zip''' from [http://sourceforge.net/projects/md5deep/files/md5deep/md5deep-4.3/md5deep-4.3.zip/download here].
-## Unzip the downloaded .zip file into a directory.
-## Update your <tt>PATH</tt> environment variable to include the path to the directory containing the <tt>md5deep64.exe</tt> file.
+# If you want to use '''md5deep''', please see [[Installing md5deep]].
 
 === Fedora/CentOS/Mac Users ===
 Install the build environment, then download, build, and install '''hashdb''', '''bulk_extractor''', and '''md5deep''' from their latest available versions using a command window.
@@ -20,7 +17,7 @@ First, please install the build environment by typing:
  sudo yum groupinstall development-tools
  sudo yum install libxml2-devel openssl-devel tre-devel boost-devel
  sudo yum install gcc-c++
-Next, download, build, and install '''hashdb'''.
+Now download, build, and install '''hashdb'''.
 Please download and unzip the latest .tar.gz hashdb distribution tarball available [http://digitalcorpora.org/downloads/hashdb/ here].  For example type:
  wget http://digitalcorpora.org/downloads/hashdb/hashdb-1.0.0-beta-1.tar.gz
  tar -xvf hashdb-1.0.0-beta-1.tar.gz
@@ -34,32 +31,13 @@ Or to build and install in your local space without sudo, please type:
  ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
-For more details, please see the hashdb README file.
 
-Now build and install '''bulk_extractor''' compiled with hashdb.
-Please download and unzip the latest .tar.gz bulk_extractor distribution tarball available
-[http://digitalcorpora.org/downloads/hashdb/ here].  For example type:
- wget http://digitalcorpora.org/downloads/hashdb/bulk_extractor-1.4.1.tar.gz
- tar -xvf bulk_extractor-1.4.1.tar.gz
-
-To install globally using sudo, please type:
- cd bulk_extractor-1.4.1
- ./configure
- make
- sudo make install
-To install in your local space without sudo, please type:
- cd bulk_extractor-1.4.1
- ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
- make
- make install
-For more details, please see the bulk_extractor README file.
-
-Now please verify that '''bulk_extractor''' successfully included '''hashdb''' and the '''hashid''' scanner.  There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
+If you would like to use '''bulk_extractor''' compiled with hashdb,
+please first install '''hashdb''', then build and install '''bulk_extractor''' as described [https://github.com/simsong/bulk_extractor/wiki/Installing-bulk_extractor here].  Please verify that '''bulk_extractor''' successfully included '''hashdb''' and the '''hashid''' scanner.  There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
 * Check the output generated from running '''./configure''' to verify that '''hashdb''' was found.
 * Once '''bulk_extractor''' is installed, type <tt>bulk_extractor -h</tt> at the command prompt to verify that '''hashid''' is in the list of available scanners.
 
-Finally, please also install '''md5deep''' by typing the following:
- sudo yum install md5deep
+If you want to use '''md5deep''', please see [[installing md5deep|here]].
 
 === CentOS Users ===
 Install the build environment:
@@ -95,46 +73,17 @@ Or to build and install in your local space without sudo, please type:
  ./configure --with-boost=$HOME/local --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-isystem$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
-For more details, please see the hashdb README file.
 
-Now build and install '''bulk_extractor''' compiled with hashdb.
-Please download and unzip the latest .tar.gz bulk_extractor distribution tarball available
-[http://digitalcorpora.org/downloads/hashdb/ here].  For example type:
- wget http://digitalcorpora.org/downloads/hashdb/bulk_extractor-1.4.1.tar.gz
- tar -xvf bulk_extractor-1.4.1.tar.gz
-
-To install globally using sudo, please type:
- cd bulk_extractor-1.4.1
- ./configure --with-boost=$HOME/local
- make
- sudo make install
-To install in your local space without sudo, please type:
- cd bulk_extractor-1.4.1
- ./configure --with-boost=$HOME/local --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
- make
- make install
-For more details, please see the bulk_extractor README file.
-
-Now please verify that '''bulk_extractor''' successfully included '''hashdb''' and the '''hashid''' scanner.  There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
+If you would like to use '''bulk_extractor''' compiled with hashdb,
+please first install '''hashdb''', then build and install '''bulk_extractor''' as described [https://github.com/simsong/bulk_extractor/wiki/Installing-bulk_extractor here].  Please verify that '''bulk_extractor''' successfully included '''hashdb''' and the '''hashid''' scanner.  There are several ways to verify that the '''hashid''' scanner is available in '''bulk_extractor''':
 * Check the output generated from running '''./configure''' to verify that '''hashdb''' was found.
 * Once '''bulk_extractor''' is installed, type <tt>bulk_extractor -h</tt> at the command prompt to verify that '''hashid''' is in the list of available scanners.
 
-Finally, please also manually download '''md5deep''' using <tt>wget</tt> or from [https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz here], build it, and install it.  To install globally using sudo, please type:
- wget https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz
- tar -xvf release-4.4.tar.gz
- cd hashdeep-release-4.4
- sh bootstrap.sh
- ./configure
- make
- sudo make install
-To install in your local space without sudo, please type:
- ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
- make
- make install
+If you want to use '''md5deep''', please see [[installing md5deep|here]].
 
 === Mac Users ===
 The install process for Mac users is similar to that for Fedora users.  We recommend using MacPorts:
- sudo port install flex autoconf automake pkgconfig libewf md5deep
+ sudo port install flex autoconf automake pkgconfig libewf tre md5deep
 
 === Alternate Configurations ===
 '''hashdb''' can be reconfigured to support [[Alternate Configurations]] for specific testing and analysis.  These configurations are different and incompatible with '''hashdb'''.
