@@ -85,6 +85,23 @@ If you want to use '''md5deep''', please see [[installing md5deep|here]].
 The install process for Mac users is similar to that for Fedora users.  We recommend using MacPorts:
  sudo port install flex autoconf automake pkgconfig libewf tre md5deep
 
+Note: on some Mac systems the '''hashdb''' build fails because:
+* Boost does not include the Boost Thread library component or
+* The Boost Thread library component requires a non-existing rt library
+
+If your build fails because of Boost, Please build the latest Boost manually. To sufficiently install Boost, <tt>bzip2-devel</tt> is required.
+Install <tt>bzip2-devel</tt>:
+ sudo yum install bzip2-devel
+then install Boost:
+ mkdir $HOME/local
+ mkdir $HOME/local/src
+ cd $HOME/local/src
+ wget http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2
+ tar xvzf boost_1_55_0.tar.bz2
+ cd boost_1_55_0
+ ./bootstrap.sh --prefix=$HOME/local
+ ./b2 link=static install
+
 === Alternate Configurations ===
 '''hashdb''' can be reconfigured to support [[Alternate Configurations]] for specific testing and analysis.  These configurations are different and incompatible with '''hashdb'''.
 
