@@ -3,7 +3,7 @@ Welcome to the hashdb wiki!
 '''hashdb''' is a tool for finding previously identified blocks of data in media such as disk images.
 '''hashdb''' provides the following:
 * The '''hashdb''' tool used to create hash databases, import block hashes, provide lookup services, and otherwise manage block hash databases.
-* The '''hashdb''' library that allows other programs to create hash databases or scan for block hashes.  The '''hashid''' scanner in '''bulk_extractor''' uses '''libhashdb''' to search for previously identified blocks of data.
+* The '''hashdb''' library that allows other programs to create hash databases or scan for block hashes.  The '''hashdb''' scanner in '''bulk_extractor''' uses '''libhashdb''' to search for previously identified blocks of data.
 
 == Download ==
 The '''hashdb''' toolset is available for Windows, Linux, and Mac users, please see the [[Download]] page.
