@@ -11,6 +11,10 @@ Install the build environment, then download, build, and install '''hashdb''', '
 Please note that older versions of bulk_extractor are not compatible with hashdb.
 Currently, please only download versions of bulk_extractor provided in the hashdb downloads page.
 
+If you build '''hashdb''' on another platform and are not sure the build went correctly, you may run the '''hashdb''' test set by typing the following at the command prompt:
+ cd to the hashdb directory
+ make check
+
 === Fedora Users ===
 First, please install the build environment by typing:
  sudo yum update
