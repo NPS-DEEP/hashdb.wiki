@@ -1,0 +1,34 @@
+This page outlines steps required for preparing a release for distribution.  '''This page is provided as a reference for internal use, and is not relavent for users who want do download and use hashdb.
+
+Make sure your git repository of hashdb is current.  Type:
+ cd hashdb
+ make pull
+or
+ git pull
+ cd src/dfxml;git checkout master; git pull
+ cd src/be13_api;git checkout master; git pull
+
+If the Version of '''hashdb''' needs to be updated, edit the version value in the <tt>configure.ac</tt> file.  Also, if needed, prepare the matching <tt>doc/announce/version*.md</tt> file.  After making the changes, push the change:
+ git add configure.ac
+ git add doc/announce/version*.md
+ git commit -m "update version"
+ git push
+
+Prepare the .tar.gz source distribution:
+ ./configure
+ make dist
+
+Upload the .tar.gz file using a tool such as <tt>scp</tt>.
+
+Prepare the Windows distribution:
+ make distclean
+ cd src_win
+ make clean
+ make
+
+Upload the Windows .src installer file.
+
+Also, install the hashdb library and header file into the MinGW environment so that '''bulk_extractor''' builds with this latest '''hashdb''':
+ sudo make install
+
+The process for preparing for a '''bulk_extractor''' distribution is similar.  Be sure that '''hashdb''' is installed before installing '''bulk_extractor''' so that '''bulk_extractor''' is compiled with the latest '''hashdb'''.
