@@ -130,4 +130,8 @@ To change the '''hashdb''' repository to make it use a new master branch of a su
  git pull origin master
  cd back to the hashdb directory
  git add submodule directory, then commit and push the hashdb change of using the latest new submodule.
+
+=== Preparing a Distribution (Internal) ===
+Internal notes about preparing a distribution are available at [[Preparing a Distribution (Internal)]].
+
 __NOTOC__
