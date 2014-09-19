@@ -1,5 +1,9 @@
 This page outlines steps required for preparing a release for distribution.  '''This page is provided as a reference for internal use, and is not relavent for users who want do download and use hashdb.
 
+If not done already, prepare your Fedora 20 system so it can cross-compile to Windows using MinGW:
+ cd bulk_extractor/src_win
+ ./CONFIGURE_F20.bash
+
 Make sure your git repository of hashdb is current.  Type:
  cd hashdb
  make pull
