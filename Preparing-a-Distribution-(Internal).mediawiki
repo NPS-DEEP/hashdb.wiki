@@ -3,10 +3,10 @@ This page outlines steps required for preparing a release for distribution.  '''
 Make sure your git repository of hashdb is current.  Type:
  cd hashdb
  make pull
-or
- git pull
- cd src/dfxml;git checkout master; git pull
- cd src/be13_api;git checkout master; git pull
+If <tt>make pull</tt> doesn't work (because the makefile does not exist), build the makefile and try again:
+ sh bootstrap.sh
+ ./configure
+ make pull
 
 If the Version of '''hashdb''' needs to be updated, edit the version value in the <tt>configure.ac</tt> file.  Also, if needed, prepare the matching <tt>doc/announce/version*.md</tt> file.  After making the changes, push the change:
  git add configure.ac
