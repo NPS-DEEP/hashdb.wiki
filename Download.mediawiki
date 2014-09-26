@@ -116,8 +116,6 @@ Download '''hashdb''' and its submodules, then run <tt>bootstrap.sh</tt>:
  git clone --recursive https://github.com/simsong/hashdb.git
  cd hashdb
  sh bootstrap.sh
-The required endian submodule is not from master.  Fix this:
- cd src/endian; git checkout 05ac935
 Download '''bulk_extractor''' and its submodules, then run <tt>bootstrap.sh</tt>:
  git clone --recursive https://github.com/simsong/bulk_extractor.git
  cd bulk_extractor
