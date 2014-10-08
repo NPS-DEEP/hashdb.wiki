@@ -13,7 +13,16 @@ Please install **md5deep** by typing:
     sudo yum install md5deep
 
 # CentOS/RHEL Users
-Please download **md5deep** using `wget` or from [here](https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz), build it, and install it.  To install globally using sudo, please type:
+
+Depending on which version of CentOS/RHEL you are using and the repos you have installed, you might be able to using yum to install md5deep, that is,
+
+    sudo yum install md5deep
+
+If md5deep isn't found, you can try to enable all the repos you have to search for and install it:
+
+    sudo yum install --enablerepo=* md5deep
+
+Otherwise, please download **md5deep** using `wget` or from [here](https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz), build it, and install it.  To install globally using sudo, please type:
 
     wget https://github.com/jessek/hashdeep/archive/release-4.4.tar.gz
     tar -xvf release-4.4.tar.gz
