@@ -1,6 +1,6 @@
-This page outlines steps required for preparing a release for distribution.  '''This page is provided as a reference for internal use, and is not relavent for users who want do download and use hashdb.'''
+This page outlines steps required for preparing a release for distribution.  '''This page is provided as a reference for internal use, and is not relevent for users who want do download and use hashdb.'''
 
-If not done already, prepare your Fedora 20 system so it can cross-compile to Windows using MinGW.  This is sufficient preparation for both '''bulk_extractor''' and '''hashdb''':
+If not done already, prepare your Fedora 20 system so it can cross-compile to Windows using MinGW.  The following is sufficient preparation for both '''bulk_extractor''' and '''hashdb''':
  cd bulk_extractor/src_win
  ./CONFIGURE_F20.bash
 
