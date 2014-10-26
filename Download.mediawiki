@@ -1,8 +1,8 @@
 '''hashdb''' is available for Windows, Linux, and Mac platforms.  '''hashdb''' users may also want to download '''bulk_extractor''' and '''md5deep'''.
 
 === Windows Users ===
-# Download the '''hashdb''' Windows installer from [http://digitalcorpora.org/downloads/hashdb/hashdb-1.0.0-windowsinstaller.exe here].
-# Download the '''bulk_extractor''' Windows installer compiled with hashdb support from [http://digitalcorpora.org/downloads/bulk_extractor/bulk_extractor-1.5.1-windowsinstaller.exe here].
+# Download the '''hashdb''' Windows installer from [http://digitalcorpora.org/downloads/hashdb/ here].
+# Download the '''bulk_extractor''' Windows installer compiled with hashdb support from [http://digitalcorpora.org/downloads/bulk_extractor/ here].
 # Install '''hashdb''' and '''bulk_extractor''' by running the downloaded installer files.
 # If you want to use '''md5deep''', please see [[Installing md5deep]].
 
