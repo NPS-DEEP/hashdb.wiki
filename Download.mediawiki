@@ -2,16 +2,14 @@
 
 === Windows Users ===
 # Download the '''hashdb''' Windows installer from [http://digitalcorpora.org/downloads/hashdb/ here].
-# Download the '''bulk_extractor''' Windows installer compiled with hashdb support from [http://digitalcorpora.org/downloads/bulk_extractor/ here].
+# Download the '''bulk_extractor''' Windows installer compiled with hashdb support from [http://digitalcorpora.org/downloads/bulk_extractor/ here].  If the version of '''hashdb''' is newer than the version of '''hashdb''' in '''bulk_extractor''', a pre-release version of '''bulk_extractor''' containing the latest '''hashdb''' may be available [http://digitalcorpora.org/downloads/hashdb/ here].
 # Install '''hashdb''' and '''bulk_extractor''' by running the downloaded installer files.
 # If you want to use '''md5deep''', please see [[Installing md5deep]].
 
 === Fedora/CentOS/Mac Users ===
-Install the build environment, then download, build, and install '''hashdb''', '''bulk_extractor''', and '''md5deep''' from their latest available versions using a command window.
-Please note that older versions of bulk_extractor are not compatible with hashdb.
-Currently, please only download versions of bulk_extractor provided in the hashdb downloads page.
+Install the build environment, then download, build, and install '''hashdb''', '''bulk_extractor''', and '''md5deep''' from their latest available versions using a command window, substituting x.x.x with the latest version.  If the version of '''hashdb''' is newer than the version of '''hashdb''' in '''bulk_extractor''', a pre-release version of '''bulk_extractor''' containing the latest '''hashdb''' may be available [http://digitalcorpora.org/downloads/hashdb/ here].
 
-If you build '''hashdb''' on another platform and are not sure the build went correctly, you may run the '''hashdb''' test set by typing the following at the command prompt in the <tt>hashdb</tt> directory, and then checking to see that all tests pass:
+If you would like to check that '''hashdb''' built correctly, type the following at the command prompt in the <tt>hashdb</tt> directory and check to see that all tests pass:
  make check
 
 === Fedora Users ===
@@ -22,15 +20,15 @@ First, please install the build environment by typing:
  sudo yum install gcc-c++
 Now download, build, and install '''hashdb'''.
 Please download and unzip the latest .tar.gz hashdb distribution tarball available [http://digitalcorpora.org/downloads/hashdb/ here].  For example type:
- wget http://digitalcorpora.org/downloads/hashdb/hashdb-1.0.0.tar.gz
- tar -xvf hashdb-1.0.0.tar.gz
+ wget http://digitalcorpora.org/downloads/hashdb/hashdb-x.x.x.tar.gz
+ tar -xvf hashdb-x.x.x.tar.gz
 To build and install globally using sudo, please type:
- cd hashdb-1.0.0
+ cd hashdb-x.x.x
  ./configure
  make
  sudo make install
 Or to build and install in your local space without sudo, please type:
- cd hashdb-1.0.0
+ cd hashdb-x.x.x
  ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
@@ -64,15 +62,15 @@ Install Boost:
 
 Next, download, build, and install '''hashdb'''.
 Please download and unzip the latest .tar.gz hashdb distribution tarball available [http://digitalcorpora.org/downloads/hashdb/ here].  For example type:
- wget http://digitalcorpora.org/downloads/hashdb/hashdb-1.0.0.tar.gz
- tar -xvf hashdb-1.0.0.tar.gz
+ wget http://digitalcorpora.org/downloads/hashdb/hashdb-x.x.x.tar.gz
+ tar -xvf hashdb-x.x.x.tar.gz
 To build and install globally using sudo, please type:
- cd hashdb-1.0.0
+ cd hashdb-x.x.x
  ./configure --with-boost=$HOME/local CPPFLAGS=-isystem$HOME/local/include
  make
  sudo make install
 Or to build and install in your local space without sudo, please type:
- cd hashdb-1.0.0
+ cd hashdb-x.x.x
  ./configure --with-boost=$HOME/local --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-isystem$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
  make
  make install
