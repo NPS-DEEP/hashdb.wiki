@@ -82,6 +82,10 @@ please first install '''hashdb''', then build and install '''bulk_extractor''' a
 
 If you want to use '''md5deep''', please see [[installing md5deep|here]].
 
+=== Ubuntu Users ===
+Similar to Fedora, but configuration for Boost may be required:
+ ./configure --with-boost-libdir=/usr/lib/x86_64-linux-gnu 
+
 === Mac Users ===
 The install process for Mac users is similar to that for Fedora users.  We recommend using MacPorts:
  sudo port install flex autoconf automake pkgconfig libewf tre md5deep
