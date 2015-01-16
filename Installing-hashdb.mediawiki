@@ -114,6 +114,8 @@ then install Boost:
 The '''hashdb''' and '''bulk_extractor''' source code is available on GitHub.
 Install git:
  sudo yum install git
+Install libtool and its requisites:
+ sudo yum install libtool
 Download '''hashdb''' and its submodules, then run <tt>bootstrap.sh</tt>:
  git clone --recursive https://github.com/simsong/hashdb.git
  cd hashdb
