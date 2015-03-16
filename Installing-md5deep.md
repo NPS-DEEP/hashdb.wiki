@@ -5,7 +5,7 @@ Download and configure to use **md5deep**:
 
 1. Download `md5deep-4.4.zip` from [here](https://github.com/jessek/hashdeep/releases/download/release-4.4/md5deep-4.4.zip).
 2. Unzip the downloaded `.zip` file into a directory.
-3. Update your `PATH` environment variable to include the path to the directory containing the `md5deep64.exe` file.
+3. Please either copy the unzipped `md5deep64.exe` file to your working directory or else update your `PATH` environment variable to include the path to the directory containing the `md5deep64.exe` file.
 
 # Fedora Users
 Please install **md5deep** by typing:
