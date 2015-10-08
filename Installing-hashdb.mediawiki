@@ -55,7 +55,7 @@ Install git:
 Install libtool and its requisites:
  sudo yum install libtool
 Download '''hashdb''' and run <tt>bootstrap.sh</tt>:
- git clone https://github.com/simsong/hashdb.git
+ git clone https://github.com/NPS-DEEP/hashdb.git
  cd hashdb
  sh bootstrap.sh
 
