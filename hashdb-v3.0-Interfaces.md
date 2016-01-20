@@ -66,11 +66,11 @@ Scan for hashes and report matches.
 Lines in `<hashes.txt>` contain hashes to scan for, formatted as `<forensic path> <tab> <hexdigest>`.  Comment lines starting with `#` are forwarded unchanged to the scan output.
 
 When a hash match is found, the match is printed as `<forensic path> <tab> <hexdigest> <tab> <JSON text>`.
-Here is an example abbreviated syntax of `<JSON text>:
+Here is an example abbreviated syntax of `<JSON text>`:
 
 `[{"source_list_id":57}, {"sources":[{"source_id":1, "filesize":800, "file_hash":"f7035a...", "names":[{"repository_name":"repository1", "filename":"filename1"}]}]}, {"id_offset_pairs":[1,0,1,65536]}]`
 
-The complete JSON text consists of three objects:
+The complete JSON text consists of:
   * `source_list_id` The source list ID which is a CRC of the source IDs associated with the hash.
   * `sources` An array of source data for each source matching the hash, consiting of:
     * `file_hash` The hexdigest of the source file containing the block hash.
@@ -83,9 +83,11 @@ The complete JSON text consists of three objects:
       * `filename` The file path to the file with this file hash.
   * `id_offset_pairs` An array of the source ID, source file offset pairs associated with this block hash.
 
-In order to not be redundant, *hashdb* internally caches matched hashes and source IDs and does not reprint hash and source information previously printed.  For example if a hash has already been matched, the `<JSON text>` output will simply be `[]`.
+To conserve space, *hashdb* internally caches matched hashes and source IDs and does not reprint hash and source information previously printed.  For example if source information has already been shown, the sources portion will be `{"sources":[]}`.  If a hash has already been matched, the whole `<JSON text>` output will be `[]`.
 
 #### `scan <hashdb.hdb> <hex block hash>`
 * `<hashdb.hdb>` The database to scan.
 * `<hex block hash>` The block hash hexdigest to scan for.
+
+Plese see above for output syntax.
 
