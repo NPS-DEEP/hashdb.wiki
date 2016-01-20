@@ -68,7 +68,7 @@ Lines in `<hashes.txt>` contain hashes to scan for, formatted as `<forensic path
 When a hash match is found, the match is printed as `<forensic path> <tab> <hexdigest> <tab> <JSON text>`.
 Here is an example abbreviated syntax of `<JSON text>`:
 
-`[{"source_list_id":57}, {"sources":[{"source_id":1, "filesize":800, "file_hash":"f7035a...", "names":[{"repository_name":"repository1", "filename":"filename1"}]}]}, {"id_offset_pairs":[1,0,1,65536]}]`
+`[{"source_list_id":57}, {"sources":[{"file_hash":f7035a...", "source_id":1, "filesize":800, "file_type":"exe", "low_entropy_count":8, "names":[{"repository_name":"repository1", "filename":"filename1"}]}]}, {"id_offset_pairs":[1,0,1,65536]}]`
 
 The complete JSON text consists of:
   * `source_list_id` The source list ID which is a CRC of the source IDs associated with the hash.
@@ -91,3 +91,19 @@ To conserve space, *hashdb* internally caches matched hashes and source IDs and 
 
 Plese see above for output syntax.
 
+### Statistics
+#### `size <hashdb.hdb>`
+Displays sizes of the *hashdb* databases, for example `{"hash_data_store":0, "hash_store":0, "source_data_store":0, "source_id_store":0, "source_name_store":0}`.  The number of unique hashes stored is in `hash_data_store`.
+#### `sources <hashdb.hdb>`
+Displays data for all sources, for example `{"file_hash":f7035a...", "source_id":1, "filesize":800, "file_type":"exe", "low_entropy_count":8, "names":[{"repository_name":"repository1", "filename":"filename1"}]}`, plese see sources in scan syntax, above.
+#### `histogram <hashdb.hdb>` Displays a histogram of hash frequency.  The first line provides a summary in JSON format.  The remaining lines show histogram information, one set per line, in JSON format.
+#### `duplicates <hashdb.hdb> <number>`
+Shows every hash in the database that contains that number of duplicates in format `<hash hexdigest> <tab> <JSON text>`.  Please see above for format of `<JSON text>`
+#### `hash table <hashdb.hdb> <hex file hash>`
+Shows every hash in the database that belongs to the source file identified by `<hex file hash>`.  Please see above for format of `<JSON text>` for the output of each hash.
+
+### Performance Analysis
+#### `add random <hashdb.hdb> <count>`
+Add `<count>` hashes to the given database.  Timing values are stored in `<hashdb.hdb>` in file `progress.json`.
+#### `scan random <hashdb.hdb> <count>`
+Scan for `<count>` hashes to the given database.  Timing values are stored in `<hashdb.hdb>` in file `progress.json`.
