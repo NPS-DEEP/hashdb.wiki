@@ -23,7 +23,7 @@ Import and export *hashdb* data.
 
 #### `import_json <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to import into.
-* `<hashdb.json>` The file to export to, in JSON format.  This file contains three types of JSON lines, where each line will provide one of three types of *hashdb* information:
+* `<hashdb.json>` The file to export to, in JSON format.  This file contains JSON lines, where each line will provide one of three types of *hashdb* information:
   * Block hash data: `{"block_hash":"a7df...", "file_hash":"b9e7...", "file_offset":4096, "low_entropy_label":"W", "entropy":8, "block_label":"txt"}`
     * `block_hash` A block hash hexdigest.
     * `file_hash` The hexdigest of the source file containing the block hash.
