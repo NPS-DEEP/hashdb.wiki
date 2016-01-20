@@ -3,9 +3,7 @@
 * C++ users refer to interface file `hashdb.hpp` at (https://github.com/NPS-DEEP/hashdb/blob/new_hashdb_3.0/src_libhashdb/hashdb.hpp)
 * Python users import package `hashdb`.
 
-Interfaces support import, scan, timestamp, and other miscelaneous functions.
-
-## Interfaces
+Interfaces support import, scan, timestamp, and other miscelaneous functions:
 
 ### Import
 Import hashes.  Interfaces use lock for DB safety.  Destructor appends changes to change log.
