@@ -3,7 +3,7 @@ The *hashdb* Tool supports the following commands, organized by category:
 ### New Database
 Create a new *hashdb* database.
 
-`create [-b <block size>] [-s <sector size>] [-m <max ID offset pairs>] [-t <hash prefix bits:hash suffix bytes>] <hashdb.hdb>`
+#### `create [-b <block size>] [-s <sector size>] [-m <max ID offset pairs>] [-t <hash prefix bits:hash suffix bytes>] <hashdb.hdb>`
 * `block size` The data size hashed, in bytes, typically 256.
 * `sector size` The number of bytes to increment along when scanning or importing, typically 256.
 * `max ID offset pairs` The maximum number of source references to store for a given hash.  A reference indicates the source ID and the file offset into the source where the hash is located.
@@ -13,16 +13,16 @@ Create a new *hashdb* database.
 ### Import/Export
 Import and export *hashdb* data.
 
-`import [-r <repository name>] [-w <whitelist.hdb>] <hashdb.hdb> <import directory>`
+#### `import [-r <repository name>] [-w <whitelist.hdb>] <hashdb.hdb> <import directory>`
 * `repository name` A repository name for uniquely distinguishing this import group.
 * `<whitelist.hdb>` Hashes matching whitelist hashes will be annotated as such in their low-entropy label.
 * `<hashdb.hdb>` The hash database to import into.
 * `<import directory>` The source path to recursively import block hashes from.
 
-`import_tab [-r <repository name>] <hashdb.hdb> <tab.txt>`
+#### `import_tab [-r <repository name>] <hashdb.hdb> <tab.txt>`
 * Currently, the format of `<tab.txt>` is: `<file hexdigest> <tab> <block hash> <tab> <block offset>` where `<block offset>` is the 256-byte block number, starting at 1.  Block 1 is at offset 0, block 1 is at offset 256, etc.  This format is lacking in that it does not allow expressing all hash and source fields supported by *hashdb*.
 
-`import_json <hashdb.hdb> <hashdb.json>`
+#### `import_json <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to import into.
 * `<hashdb.json>` The file to export to, in JSON format.  This file contains three types of JSON lines, where each line will provide one of three types of *hashdb* information:
   * Block hash data: `{"block_hash":"a7df...", "file_hash":"b9e7...", "file_offset":4096, "low_entropy_label":"W", "entropy":8, "block_label":"txt"}`
@@ -38,9 +38,54 @@ Import and export *hashdb* data.
     * `low_entropy_count` The number of blocks in the source that are considered to be of low entropy.  Although the user provides this value, it may be desirable to use the count of low entropy labels generated during import.
   * Source name: `{"file_hash":"b9e7...", "repository_name":"repository1", "filename":"filename1.dat"}`
     * `file_hash` The hexdigest of the source file containing the block hash.
-    * `repository name` A repository name for uniquely distinguishing this import group.
+    * `repository_name` A repository name for uniquely distinguishing this import group.
     * `filename` The file path to the file with this file hash.
 
-`export_json <hashdb.hdb> <hashdb.json>`
+#### `export_json <hashdb.hdb> <hashdb.json>`
+* Export the database to the file.  Please see `import_json` for details.
 
-Export the database to the file.  Please see `import_json` for details.
+### Database Manipulation
+These commands add databases based on conditions.
+#### `add <A.hdb> <B.hdb>`
+#### `add multiple <A.hdb> <B.hdb> ... <C.hdb>`
+#### `add repository <A.hdb> <B.hdb> <repository name>`
+#### `intersect <A.hdb> <B.hdb> <C.hdb>`
+#### `intersect hash <A.hdb> <B.hdb> <C.hdb>`
+#### `subtract <A.hdb> <B.hdb> <C.hdb>`
+#### `subtract hash <A.hdb> <B.hdb> <C.hdb>`
+#### `subtract repository <A.hdb> <B.hdb> <repository name>`
+#### `deduplicate <A.hdb> <B.hdb>`
+
+### Scan
+Scan for hashes and report matches.
+
+#### `scan <hashdb.hdb> <hashes.txt>`
+* `<hashdb.hdb>` The database to scan.
+* `<hashes.txt>` The file containing hashes to scan in.
+
+Lines in `<hashes.txt>` contain hashes to scan for, formatted as `<forensic path> <tab> <hexdigest>`.  Comment lines starting with `#` are forwarded unchanged to the scan output.
+
+When a hash match is found, the match is printed as `<forensic path> <tab> <hexdigest> <tab> <JSON text>`.
+Here is an example abbreviated syntax of `<JSON text>:
+
+`[{"source_list_id":57}, {"sources":[{"source_id":1, "filesize":800, "file_hash":"f7035a...", "names":[{"repository_name":"repository1", "filename":"filename1"}]}]}, {"id_offset_pairs":[1,0,1,65536]}]`
+
+The complete JSON text consists of three objects:
+  * `source_list_id` The source list ID which is a CRC of the source IDs associated with the hash.
+  * `sources` An array of source data for each source matching the hash, consiting of:
+    * `file_hash` The hexdigest of the source file containing the block hash.
+    * `source_id` An internal ID assigned to the source file containing the block hash.
+    * `filesize` The size, in bytes, of the source file.
+    * `file_type` A classification of what type of file the source file is.
+    * `low_entropy_count` The number of blocks in the source that are considered to be of low entropy.
+    * `names` An array of source names associated with this source, where a name consists of:
+      * `repository_name` A repository name for uniquely distinguishing this import group.
+      * `filename` The file path to the file with this file hash.
+  * `id_offset_pairs` An array of the source ID, source file offset pairs associated with this block hash.
+
+In order to not be redundant, *hashdb* internally caches matched hashes and source IDs and does not reprint hash and source information previously printed.  For example if a hash has already been matched, the `<JSON text>` output will simply be `[]`.
+
+#### `scan <hashdb.hdb> <hex block hash>`
+* `<hashdb.hdb>` The database to scan.
+* `<hex block hash>` The block hash hexdigest to scan for.
+
