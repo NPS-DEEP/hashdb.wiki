@@ -1,4 +1,3 @@
-## *hashdb* Tool
 The *hashdb* Tool supports the following commands, organized by category:
 ### New Database
 Create a new *hashdb* database.
@@ -96,7 +95,8 @@ Plese see above for output syntax.
 Displays sizes of the *hashdb* databases, for example `{"hash_data_store":0, "hash_store":0, "source_data_store":0, "source_id_store":0, "source_name_store":0}`.  The number of unique hashes stored is in `hash_data_store`.
 #### `sources <hashdb.hdb>`
 Displays data for all sources, for example `{"file_hash":f7035a...", "source_id":1, "filesize":800, "file_type":"exe", "low_entropy_count":8, "names":[{"repository_name":"repository1", "filename":"filename1"}]}`, plese see sources in scan syntax, above.
-#### `histogram <hashdb.hdb>` Displays a histogram of hash frequency.  The first line provides a summary in JSON format.  The remaining lines show histogram information, one set per line, in JSON format.
+#### `histogram <hashdb.hdb>`
+Displays a histogram of hash frequency.  The first line provides a summary in JSON format.  The remaining lines show histogram information, one set per line, in JSON format.
 #### `duplicates <hashdb.hdb> <number>`
 Shows every hash in the database that contains that number of duplicates in format `<hash hexdigest> <tab> <JSON text>`.  Please see above for format of `<JSON text>`
 #### `hash table <hashdb.hdb> <hex file hash>`
