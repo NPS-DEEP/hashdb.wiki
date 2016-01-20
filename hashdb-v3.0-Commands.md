@@ -3,17 +3,17 @@ The *hashdb* Tool supports the following commands, organized by category:
 Create a new *hashdb* database.
 
 #### `create [-b <block size>] [-s <sector size>] [-m <max ID offset pairs>] [-t <hash prefix bits:hash suffix bytes>] <hashdb.hdb>`
-* `block size` The data size hashed, in bytes, typically 256.
-* `sector size` The number of bytes to increment along when scanning or importing, typically 256.
-* `max ID offset pairs` The maximum number of source references to store for a given hash.  A reference indicates the source ID and the file offset into the source where the hash is located.
-* `hash prefix bits:hash suffix bytes` An optimization for minimizing scan lookup time and the size of the lookup data store.
+* `<block size>` The data size hashed, in bytes, typically 256.
+* `<sector size>` The number of bytes to increment along when scanning or importing, typically 256.
+* `<max ID offset pairs>` The maximum number of source references to store for a given hash.  A reference indicates the source ID and the file offset into the source where the hash is located.
+* `<hash prefix bits:hash suffix bytes>` An optimization for minimizing scan lookup time and the size of the lookup data store.
 * `<hashdb.hdb>` The new block hash database to create.
 
 ### Import/Export
 Import and export *hashdb* data.
 
 #### `import [-r <repository name>] [-w <whitelist.hdb>] <hashdb.hdb> <import directory>`
-* `repository name` A repository name for uniquely distinguishing this import group.
+* `<repository name>` A repository name for uniquely distinguishing this import group.
 * `<whitelist.hdb>` Hashes matching whitelist hashes will be annotated as such in their low-entropy label.
 * `<hashdb.hdb>` The hash database to import into.
 * `<import directory>` The source path to recursively import block hashes from.
