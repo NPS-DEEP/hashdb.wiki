@@ -1,9 +1,9 @@
 *hashdb* provides interfaces for **C++** and **Python**:
 
-* C++ users refer to interface file `hashdb.hpp` at (https://github.com/NPS-DEEP/hashdb/blob/new_hashdb_3.0/src_libhashdb/hashdb.hpp)
+* C++ users include interface file `hashdb.hpp` and link `libhashdb`.
 * Python users import package `hashdb`.
 
-Interfaces support import, scan, timestamp, and other miscelaneous functions:
+Interfaces support import, scan, timestamp, and miscellaneous functions.  For more detail, please see *hashdb* header file `hashdb.hpp` at https://github.com/NPS-DEEP/hashdb/blob/new_hashdb_3.0/src_libhashdb/hashdb.hpp.
 
 ### Import
 Import hashes.  Interfaces use lock for DB safety.  Destructor appends changes to change log.
@@ -40,5 +40,5 @@ Import hashes.  Interfaces use lock for DB safety.  Destructor appends changes t
 * `pair(bool, string) is_valid_hashdb` - Return true and "" else false and reason the DB is not valid.
 * `pair(bool, string) create_hashdb(hashdb_dir, setting parameters)` - Create a hash database given settings.  Return true and "" else false and reason for failure.
 * `pair(bool, string) hashdb_settings(hashdb_dir, setting parameters&)` - Query settings else false and reason for failure.
-* `print_enviornment(command_line_string, ostream&)` - print command and environment to output stream.
+* `print_environment(command_line_string, ostream&)` - print command and environment to output stream.
 * `import_recursive_dir(hashdb_dir, whitelist_dir, min_entropy, max_entropy, repository_name, import_path)` - import from path to hashdb
