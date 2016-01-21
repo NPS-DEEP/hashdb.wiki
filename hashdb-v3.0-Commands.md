@@ -1,12 +1,14 @@
-The *hashdb* Tool supports the following commands, organized by category:
+The *hashdb* Tool supports various commands for working with block hash data:
 ### New Database
 Create a new *hashdb* database.
 
 #### `create [-b <block size>] [-s <sector size>] [-m <max ID offset pairs>] [-t <hash prefix bits:hash suffix bytes>] <hashdb.hdb>`
-* `<block size>` The data size hashed, in bytes, typically 256.
-* `<sector size>` The number of bytes to increment along when scanning or importing, typically 256.
-* `<max ID offset pairs>` The maximum number of source references to store for a given hash.  A reference indicates the source ID and the file offset into the source where the hash is located.
-* `<hash prefix bits:hash suffix bytes>` An optimization for minimizing scan lookup time and the size of the lookup data store.
+* `<block size>` The data size hashed, in bytes, default 256.
+* `<sector size>` The number of bytes to increment when scanning or importing, default 256.
+* `<max ID offset pairs>` The maximum number of source ID and file offset pairs to store for a given hash, default 100,000.  Each pair identifies a location in a source where this hash is located.
+* `<hash prefix bits:hash suffix bytes>` An optimization to minimize scan lookup time and the size of the lookup data store, default 28:3.  The optimized hash store is dense and fast, but can have false positives.  False positives waste time as hashdb reads the slower hash data store and discovers that they are false.
+  * `hash prefix bits` is the number of bits of the hash prefix to use as the key in the store.  The idea is to select a value given the size of the database so that the average number of hashes with this prefix is slightly greater than 0, for example 20.  For example if you expect 5 billion hashes, you might select 28 because (5 billion)/(2^28)=18.6, which is near 20.
+  * `hash suffix bytes` is the number of bytes of the hash suffix to store in the set of values of hash suffixes for this hash key.  The idea is to store as few bytes as possible while minimizing false positives.  For example if you expect 5 billion hashes, you might select 3 bytes because (5 billion / (2^((28 prefix bits) + 8*(3 suffix bytes)))) = 5 billion / 2^52 = 0.00011% false positive rate, about 1 in 1 million.
 * `<hashdb.hdb>` The new block hash database to create.
 
 ### Import/Export
@@ -14,37 +16,40 @@ Import and export *hashdb* data.
 
 #### `import [-r <repository name>] [-w <whitelist.hdb>] <hashdb.hdb> <import directory>`
 * `<repository name>` A repository name for uniquely distinguishing this import group.
-* `<whitelist.hdb>` Hashes matching whitelist hashes will be annotated as such in their low-entropy label.
+* `<whitelist.hdb>` Hashes matching these whitelist hashes are be annotated as such in their `low_entropy_label` field.
 * `<hashdb.hdb>` The hash database to import into.
 * `<import directory>` The source path to recursively import block hashes from.
 
 #### `import_tab [-r <repository name>] <hashdb.hdb> <tab.txt>`
-* Currently, the format of `<tab.txt>` is: `<file hexdigest> <tab> <block hash> <tab> <block offset>` where `<block offset>` is the 256-byte block number, starting at 1.  Block 1 is at offset 0, block 1 is at offset 256, etc.  This format is lacking in that it does not allow expressing all hash and source fields supported by *hashdb*.
+* Currently, the format of `<tab.txt>` is: `<file hexdigest> <tab> <block hash> <tab> <block offset>` where `<block offset>` is the 256-byte block number, starting at 1.  Block 1 is at offset 0, block 1 is at offset 256, etc.  This format is lacking in that it does not allow expressing all hash and source fields supported by *hashdb*.  **NOTE:** We may consider upgrading this NSRL syntax to use more fields or replacing it with the JSON format supported by the `import_json` and `export_json` commands.
 
 #### `import_json <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to import into.
-* `<hashdb.json>` The file to export to, in JSON format.  This file contains JSON lines, where each line will provide one of three types of *hashdb* information:
-  * Block hash data: `{"block_hash":"a7df...", "file_hash":"b9e7...", "file_offset":4096, "low_entropy_label":"W", "entropy":8, "block_label":"txt"}`
+* `<hashdb.json>` The file to import from, in JSON format.  This file contains JSON lines, where each line provides one of three types of *hashdb* information:
+  * Block hash data.  This data defines information relating to one block hash.  For example `{"block_hash":"a7df...", "file_hash":"b9e7...", "file_offset":4096, "low_entropy_label":"W", "entropy":8, "block_label":"txt"}`.  Fields are:
     * `block_hash` A block hash hexdigest.
     * `file_hash` The hexdigest of the source file containing the block hash.
     * `file_offset` The offset, in bytes, into the source file where the block hash is calculated.
     * `low_entropy_label` A label indicating zero or more ways the block may be considered as having low entropy.  Low entropy may be determined by evaluating byte patterns in the block or by the block hash matching a whitelist database.
     * `entropy` The calculated entropy, scaled between 0 and 100, using an entropy calculation **TO BE DETERMINED**.
-  * Source data: `{"file_hash":"b9e7...", "filesize":8000, "file_type":"exe", "low_entropy_count":4}`
+  * Source data.  This data defines information about a source.  For example `{"file_hash":"b9e7...", "filesize":8000, "file_type":"exe", "low_entropy_count":4}`.  Fields are:
     * `file_hash` The hexdigest of the source file containing the block hash.
     * `filesize` The size, in bytes, of the source file.
     * `file_type` A classification of what type of file the source file is.
     * `low_entropy_count` The number of blocks in the source that are considered to be of low entropy.  Although the user provides this value, it may be desirable to use the count of low entropy labels generated during import.
-  * Source name: `{"file_hash":"b9e7...", "repository_name":"repository1", "filename":"filename1.dat"}`
+  * Source name.  This data defines the repository name and filename of a source.  For example `{"file_hash":"b9e7...", "repository_name":"repository1", "filename":"filename1.dat"}`.  Fields are:
     * `file_hash` The hexdigest of the source file containing the block hash.
     * `repository_name` A repository name for uniquely distinguishing this import group.
     * `filename` The file path to the file with this file hash.
 
 #### `export_json <hashdb.hdb> <hashdb.json>`
-* Export the database to the file.  Please see `import_json` for details.
+* `<hashdb.hdb>` The hash database to export.
+* `<hashdb.json>` The file to export to.
+
+Please see `import_json` for JSON syntax.
 
 ### Database Manipulation
-These commands add databases based on conditions.
+These commands add hash and source information to a target database based on conditions.
 #### `add <A.hdb> <B.hdb>`
 #### `add multiple <A.hdb> <B.hdb> ... <C.hdb>`
 #### `add repository <A.hdb> <B.hdb> <repository name>`
@@ -60,7 +65,7 @@ Scan for hashes and report matches.
 
 #### `scan <hashdb.hdb> <hashes.txt>`
 * `<hashdb.hdb>` The database to scan.
-* `<hashes.txt>` The file containing hashes to scan in.
+* `<hashes.txt>` The file containing hashes to scan for.
 
 Lines in `<hashes.txt>` contain hashes to scan for, formatted as `<forensic path> <tab> <hexdigest>`.  Comment lines starting with `#` are forwarded unchanged to the scan output.
 
