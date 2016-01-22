@@ -25,22 +25,22 @@ Import and export *hashdb* data.
 
 #### `import_json <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to import into.
-* `<hashdb.json>` The file to import from, in JSON format.  This file contains JSON lines, where each line provides one of three types of *hashdb* information:
-  * Block hash data.  This data defines information relating to one block hash.  For example `{"block_hash":"a7df...", "file_hash":"b9e7...", "file_offset":4096, "low_entropy_label":"W", "entropy":8, "block_label":"txt"}`.  Fields are:
-    * `block_hash` A block hash hexdigest.
-    * `file_hash` The hexdigest of the source file containing the block hash.
-    * `file_offset` The offset, in bytes, into the source file where the block hash is calculated.
-    * `low_entropy_label` A label indicating zero or more ways the block may be considered as having low entropy.  Low entropy may be determined by evaluating byte patterns in the block or by the block hash matching a whitelist database.
-    * `entropy` The calculated entropy, scaled between 0 and 100, using an entropy calculation **TO BE DETERMINED**.
-  * Source data.  This data defines information about a source.  For example `{"file_hash":"b9e7...", "filesize":8000, "file_type":"exe", "low_entropy_count":4}`.  Fields are:
+* `<hashdb.json>` The file to import from, in JSON format.  This file contains JSON lines, where each line provides source or hash data from the *hashdb*:
+  * Source data.  This defines information about a source.  For example `{"file_hash":"b9e7...", "filesize":8000, "file_type":"exe", "low_entropy_count":4, "names":[{"repository_name":"repository1", "filename":"filename1"}]}`.  Fields are:
     * `file_hash` The hexdigest of the source file containing the block hash.
     * `filesize` The size, in bytes, of the source file.
     * `file_type` A classification of what type of file the source file is.
-    * `low_entropy_count` The number of blocks in the source that are considered to be of low entropy.  Although the user provides this value, it may be desirable to use the count of low entropy labels generated during import.
-  * Source name.  This data defines the repository name and filename of a source.  For example `{"file_hash":"b9e7...", "repository_name":"repository1", "filename":"filename1.dat"}`.  Fields are:
-    * `file_hash` The hexdigest of the source file containing the block hash.
-    * `repository_name` A repository name for uniquely distinguishing this import group.
-    * `filename` The file path to the file with this file hash.
+    * `low_entropy_count` The number of blocks in the source that are considered to be of low entropy.
+    * `names` An array of source names associated with this source, where a name consists of:
+      * `repository_name` A repository name for uniquely distinguishing this import group.
+      * `filename` The file path to the file with this file hash.
+
+  * Block hash data.  This data defines information relating to one block hash.  For example `{"block_hash":"a7df...", "low_entropy_label":"W", "entropy":8, "block_label":"txt", "source_offset_pairs":["b9e7...", 4096]}`.  Fields are:
+    * `block_hash` A block hash hexdigest.
+    * `low_entropy_label` A label indicating zero or more ways the block may be considered as having low entropy.  Low entropy may be determined by evaluating byte patterns in the block or by the block hash matching a whitelist database.
+    * `entropy` The calculated entropy, scaled between 0 and 100, using an entropy calculation **TO BE DETERMINED**.
+    * `block_label` A label describing the type of data within the block.`
+    * `source_offset_pairs` Pairs of sources identified by source file hash and source file offset.
 
 #### `export_json <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to export.
