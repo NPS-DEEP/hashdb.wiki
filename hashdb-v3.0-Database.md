@@ -19,9 +19,8 @@ The *LMDB Hash Information* store is a store of all hashes and their associated 
 
 * The `key` portion consists of a block hash, in binary.
 * The `value` portion contains metadata fields about the hash plus a list of locations in sources where the block was identified.  Specifically, the `value` portion consists of:
-  * `low_entropy_label` A label indicating how the block has been identified as having low entropy, or blank if none.
   * `entropy` The calculated entropy for the block.
-  * `block_label` A label identifying information about the block.  Users may wish to examine the `block_label` and the `entropy` value together to determine whether to provide a `low_entropy_label`.
+  * `block_label` A label identifying information about the block.  Users may wish to examine `entropy` and `block_label` together to estimate that a block might be nonprobative.
   * A list of source IDs and file offset pairs indicating places where the block was identified.
 
 These tuning parameters help control the size of the *LMDB Hash Information* store:
@@ -41,7 +40,7 @@ The *LMDB Source Data* store holds all the metadata about sources:
   * `file_binary_hash` The source file hash associated with this source ID, in binary.
   * `filesize` The size of the source file, in bytes.
   * `file_type` A label indicating the type of the file, user defined.
-  * `low_entropy_count` The number of block hashes stored for this source which are considered to be of low entropy.  Users may wish to set `low_entropy_count` to the number of blocks of a source that have a value defined in their `low_entropy_label`.
+  * `low_entropy_count` The number of block hashes stored for this source which are considered to be of low entropy.  Users may wish to set the `low_entropy_count` value based on the `entropy` and `block_label` values of each block in the source.
 
 ### LMDB Source Name Store
 The *LMDB Source Name* store maps source IDs to source names.  This store allows us to not re-import hashes from the same source and also allows us to see the list of source names that are of the same source.
