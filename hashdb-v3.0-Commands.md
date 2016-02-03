@@ -16,7 +16,7 @@ Import and export *hashdb* data.
 
 #### `import [-r <repository name>] [-w <whitelist.hdb>] <hashdb.hdb> <import directory>`
 * `<repository name>` A repository name for uniquely distinguishing this import group.
-* `<whitelist.hdb>` Hashes matching these whitelist hashes are be annotated as such in their `low_entropy_label` field.
+* `<whitelist.hdb>` Hashes matching these whitelist hashes are be annotated as such in their `block_label` field.
 * `<hashdb.hdb>` The hash database to import into.
 * `<import directory>` The source path to recursively import block hashes from.
 
@@ -35,11 +35,10 @@ Import and export *hashdb* data.
       * `repository_name` A repository name for uniquely distinguishing this import group.
       * `filename` The file path to the file with this file hash.
 
-  * Block hash data.  This data defines information relating to one block hash.  For example `{"block_hash":"a7df...", "low_entropy_label":"W", "entropy":8, "block_label":"txt", "source_offset_pairs":["b9e7...", 4096]}`.  Fields are:
+  * Block hash data.  This data defines information relating to one block hash.  For example `{"block_hash":"a7df...", "entropy":8, "block_label":"W", "source_offset_pairs":["b9e7...", 4096]}`.  Fields are:
     * `block_hash` A block hash hexdigest.
-    * `low_entropy_label` A label indicating zero or more ways the block may be considered as having low entropy.  Low entropy may be determined by evaluating byte patterns in the block or by the block hash matching a whitelist database.
-    * `entropy` The calculated entropy, scaled between 0 and 100, using an entropy calculation **TO BE DETERMINED**.
-    * `block_label` A label describing the type of data within the block.`
+    * `entropy` The calculated entropy, scaled between 0 and 100, using an entropy calculation **TO BE DETERMINED**.  
+    * `block_label` A label describing the type of data within the block.  The block label may include information that it matched a whitelist database during import.  The `entropy` and `block_label` fields may be used together to estimate that a block might be nonprobative.
     * `source_offset_pairs` Pairs of sources identified by source file hash and source file offset.
 
 #### `export_json <hashdb.hdb> <hashdb.json>`
