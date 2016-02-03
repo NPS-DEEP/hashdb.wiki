@@ -38,7 +38,7 @@ Hold hashdb settings.
 
 ### Timestamp
 * `timestamp_t()`
-* `stamp(text)`
+* `string stamp(text)`
 ### Support Functions
 
 * `extern C char* version()` - Return the hashdb version.
