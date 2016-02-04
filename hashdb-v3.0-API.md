@@ -23,7 +23,7 @@ Scan for hashes.  Provide read-only access to hash and source data stores.
 * `scan_manager_t(hashdb_dir)`
 * `bool find_expanded_hash(binary_hash, expanded_text&)` - find and return JSON text
 * `bool find_hash(binary_hash, entropy&, block_label&, id_offset_pairs_t&)`
-* `size_t find_hash_count(binary_hash)` - return approximate hash count else zero
+* `size_t find_approximate_hash_count(binary_hash)` - return approximate hash count else zero, can be wrong
 * `bool find_source_data(source_id, file_binary_hash&, filesize&, file_type&, low_entropy_count&)` - false on no source ID
 * `bool find_source_names(source_id, source_names_t&)` - false on no source ID
 * `pair(bool, source_id) find_source_id(file_binary_hash)`
@@ -74,7 +74,7 @@ See if a block hash is likely to be present, find probable approximate source co
 
 * `lmdb_hash_manager_t(hashdb_dir, file_mode)`
 * `void insert(binary_hash, source_count, &changes)`
-* `size_t find(binary_hash)` - return approximate source count else 0
+* `size_t find(binary_hash)` - return approximate source count else 0, can be wrong
 * `size_t size()`
 
 ### LMDB Hash Data Manager
@@ -83,7 +83,7 @@ Look up information associated with a given block hash.
 `key=binary_hash, data=(entropy, block_label, set(source_id, file_offset))`
 
 * `lmdb_hash_data_manager_t(hashdb_dir, file_mode)`
-* `void insert(source_id, file_offset, binary_hash, entropy, block_label, &changes)` - change if different
+* `size_t insert(source_id, file_offset, binary_hash, entropy, block_label, &changes)` - change if different, return source count
 * `bool find(binary_hash, entropy&, block_label&, id_offset_pairs_t&)`
 * `pair(bool, binary_hash) find_begin()`
 * `pair(bool, binary_hash) find_next(last_binary_hash)`
