@@ -20,7 +20,7 @@ Import hashes.  Interfaces use lock for DB safety.  Destructor appends changes t
 * `scan_manager_t(hashdb_dir)`
 * `bool find_expanded_hash(binary_hash, expanded_text&)` - find and return JSON text
 * `bool find_hash(binary_hash, entropy&, block_label&, id_offset_pairs_t&)`
-* `size_t find_approximate_hash_count(binary_hash)`
+* `size_t find_approximate_source_count(binary_hash)`
 * `bool find_source_data(source_id, file_binary_hash&, filesize&, file_type&, low_entropy_count&)` - false on no source ID
 * `bool find_source_names(source_id, source_names_t&)` - false on no source ID
 * `pair(bool, source_id) find_source_id(file_binary_hash)`
