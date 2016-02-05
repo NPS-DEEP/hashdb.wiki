@@ -83,7 +83,7 @@ Look up information associated with a given block hash.
 `key=binary_hash, data=(entropy, block_label, set(source_id, file_offset))`
 
 * `lmdb_hash_data_manager_t(hashdb_dir, file_mode)`
-* `size_t insert(source_id, file_offset, binary_hash, entropy, block_label, &changes)` - change if different, return source count
+* `size_t insert(binary_hash, source_id, file_offset, entropy, block_label, &changes)` - change if different, return source count
 * `bool find(binary_hash, entropy&, block_label&, id_offset_pairs_t&)`
 * `pair(bool, binary_hash) find_begin()`
 * `pair(bool, binary_hash) find_next(last_binary_hash)`
