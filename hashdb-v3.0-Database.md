@@ -40,7 +40,7 @@ The *LMDB Source Data* store holds all the metadata about sources:
   * `file_binary_hash` The source file hash associated with this source ID, in binary.
   * `filesize` The size of the source file, in bytes.
   * `file_type` A label indicating the type of the file, user defined.
-  * `low_entropy_count` The number of block hashes stored for this source which are considered to be of low entropy.  Users may wish to set the `low_entropy_count` value based on the `entropy` and `block_label` values of each block in the source.
+  * `nonprobative_count` The number of block hashes stored for this source which are considered to be nonprobative.  Users may wish to set the `nonprobative_count` value based on the `entropy` and `block_label` values of each block in the source.
 
 ### LMDB Source Name Store
 The *LMDB Source Name* store maps source IDs to source names.  This store allows us to not re-import hashes from the same source and also allows us to see the list of source names that are of the same source.
