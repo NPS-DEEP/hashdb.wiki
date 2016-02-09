@@ -13,7 +13,7 @@ Import hashes.  Interfaces use lock for DB safety.  The destructor appends chang
 * `import_manager_t(hashdb_dir)`
 * `pair(bool, source_id) insert_source_id(file_binary_hash)` - false if already there
 * `void insert_source_name(source_id, repository_name, filename)`
-* `void insert_source_data(source_id, file_binary_hash, filesize, file_type, low_entropy_count)` - change if different
+* `void insert_source_data(source_id, file_binary_hash, filesize, file_type, nonprobative_count)` - change if different
 * `void insert_hash(binary_hash, source_id, file_offset, entropy, block_label)` - change if different
 * `string sizes()` - return number of entries in LMDB databases
 * `size_t size()` - return number of unique hashes in hash_data
@@ -25,7 +25,7 @@ Scan for hashes.  Provide read-only access to hash and source data stores.
 * `bool find_expanded_hash(binary_hash, expanded_text&)` - find and return JSON text
 * `bool find_hash(binary_hash, entropy&, block_label&, id_offset_pairs_t&)`
 * `size_t find_approximate_hash_count(binary_hash)` - return approximate hash count else zero, can be wrong
-* `bool find_source_data(source_id, file_binary_hash&, filesize&, file_type&, low_entropy_count&)` - false on no source ID
+* `bool find_source_data(source_id, file_binary_hash&, filesize&, file_type&, nonprobative_count&)` - false on no source ID
 * `bool find_source_names(source_id, source_names_t&)` - false on no source ID
 * `pair(bool, source_id) find_source_id(file_binary_hash)`
 * `pair(bool, binary_hash) hash_begin()`
@@ -103,11 +103,11 @@ Look up source ID from file binary hash.
 ### LMDB Source Data Manager
 Look up source data from source ID.
 
-`key=source_id, data=(file_binary_hash, filesize, file_type, low_entropy_count)`
+`key=source_id, data=(file_binary_hash, filesize, file_type, nonprobative_count)`
 
 * `lmdb_source_data_manager_t(hashdb_dir, file_mode)`
-* `void insert(source_id, file_binary_hash, filesize, file_type, low_entropy_count, &changes)` - change if different
-* `bool find(source_id, file_binary_hash&, filesize&, file_type&, low_entropy_count&)` - false on no source ID
+* `void insert(source_id, file_binary_hash, filesize, file_type, nonprobative_count, &changes)` - change if different
+* `bool find(source_id, file_binary_hash&, filesize&, file_type&, nonprobative_count&)` - false on no source ID
 * `pair(bool, source_id) find_begin()` - false if empty
 * `pair(bool, source_id) find_next()` - fail if already at end
 * `size_t size()`
