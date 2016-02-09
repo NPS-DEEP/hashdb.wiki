@@ -26,11 +26,11 @@ Import and export *hashdb* data.
 #### `import_json <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to import into.
 * `<hashdb.json>` The file to import from, in JSON format.  This file contains JSON lines, where each line provides source or hash data from the *hashdb*:
-  * Source data.  This defines information about a source.  For example `{"file_hash":"b9e7...", "filesize":8000, "file_type":"exe", "low_entropy_count":4, "names":[{"repository_name":"repository1", "filename":"filename1"}]}`.  Fields are:
+  * Source data.  This defines information about a source.  For example `{"file_hash":"b9e7...", "filesize":8000, "file_type":"exe", "nonprobative_count":4, "names":[{"repository_name":"repository1", "filename":"filename1"}]}`.  Fields are:
     * `file_hash` The hexdigest of the source file containing the block hash.
     * `filesize` The size, in bytes, of the source file.
     * `file_type` A classification of what type of file the source file is.
-    * `low_entropy_count` The number of blocks in the source that are considered to be of low entropy.
+    * `nonprobative_count` The number of blocks in the source that are considered to be nonprobative.
     * `names` An array of source names associated with this source, where a name consists of:
       * `repository_name` A repository name for uniquely distinguishing this import group.
       * `filename` The file path to the file with this file hash.
@@ -71,7 +71,7 @@ Lines in `<hashes.txt>` contain hashes to scan for, formatted as `<forensic path
 When a hash match is found, the match is printed as `<forensic path> <tab> <hexdigest> <tab> <JSON text>`.
 Here is an example of `<JSON text>`:
 
-`[{"source_list_id":57}, {"sources":[{"file_hash":f7035a...", "source_id":1, "filesize":800, "file_type":"exe", "low_entropy_count":8, "names":[{"repository_name":"repository1", "filename":"filename1"}]}]}, {"id_offset_pairs":[1,0,1,65536]}]`
+`[{"source_list_id":57}, {"sources":[{"file_hash":f7035a...", "source_id":1, "filesize":800, "file_type":"exe", "nonprobative_count":8, "names":[{"repository_name":"repository1", "filename":"filename1"}]}]}, {"id_offset_pairs":[1,0,1,65536]}]`
 
 The JSON text consists of:
   * `source_list_id` The source list ID which is a CRC of the source IDs associated with the hash.
@@ -80,7 +80,7 @@ The JSON text consists of:
     * `source_id` An internal ID assigned to the source file containing the block hash.
     * `filesize` The size, in bytes, of the source file.
     * `file_type` A classification of what type of file the source file is.
-    * `low_entropy_count` The number of blocks in the source that are considered to be of low entropy.
+    * `nonprobative_count` The number of blocks in the source that are considered to be nonprobative.
     * `names` An array of source names associated with this source, where a name consists of:
       * `repository_name` A repository name for uniquely distinguishing this import group.
       * `filename` The file path to the file with this file hash.
@@ -98,7 +98,7 @@ If the hash is found, `<JSON text>` will be printed as described above.
 #### `size <hashdb.hdb>`
 Displays sizes of the *hashdb* databases, for example `{"hash_data_store":0, "hash_store":0, "source_data_store":0, "source_id_store":0, "source_name_store":0}`.  The number of unique hashes stored is in `hash_data_store`.
 #### `sources <hashdb.hdb>`
-Displays source information for all sources, for example `{"file_hash":f7035a...", "source_id":1, "filesize":800, "file_type":"exe", "low_entropy_count":8, "names":[{"repository_name":"repository1", "filename":"filename1"}]}`, plese see the `sources` portion of `<JSON text>` shown above.
+Displays source information for all sources, for example `{"file_hash":f7035a...", "source_id":1, "filesize":800, "file_type":"exe", "nonprobative_count":8, "names":[{"repository_name":"repository1", "filename":"filename1"}]}`, plese see the `sources` portion of `<JSON text>` shown above.
 #### `histogram <hashdb.hdb>`
 Displays a histogram of hash frequency using JSON syntax.  The first line provides a summary.  The remaining lines show histogram information.
 #### `duplicates <hashdb.hdb> <number>`
