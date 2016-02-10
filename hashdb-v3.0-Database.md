@@ -43,9 +43,9 @@ The *LMDB Source Data* store holds all the metadata about sources:
   * `nonprobative_count` The number of block hashes stored for this source which are considered to be nonprobative.  Users may wish to set the `nonprobative_count` value based on the `entropy` and `block_label` values of each block in the source.
 
 ### LMDB Source Name Store
-The *LMDB Source Name* store maps source IDs to source names.  This store allows us to not re-import hashes from the same source and also allows us to see the list of source names that are of the same source.
-* The `key` is the `source_id`.
-* The `value` is the list of all source names attributed to this source, where names are:
+The *LMDB Source Name* store multimap maps source IDs to source names.  This store allows us to not re-import hashes from the same source and also allows us to see the list of source names that are of the same source.
+* The `key` is a `source_id`.
+* The `value` is a name pair of:
   * `repository_name` A label indicating the source repository.
   * `filename` The path to this source.
 
