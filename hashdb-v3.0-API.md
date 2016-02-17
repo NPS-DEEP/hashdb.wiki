@@ -10,7 +10,7 @@ Interfaces support import, scan, timestamp, and miscellaneous functions.  For mo
 ### Import
 Import hashes.  Interfaces use lock for DB safety.  The destructor appends changes to change log.
 
-* `import_manager_t(hashdb_dir)`
+* `import_manager_t(hashdb_dir, cmd)`
 * `pair(bool, source_id) insert_source_id(file_binary_hash)` - false if already there
 * `void insert_source_name(source_id, repository_name, filename)`
 * `void insert_source_data(source_id, file_binary_hash, filesize, file_type, nonprobative_count)` - change if different
