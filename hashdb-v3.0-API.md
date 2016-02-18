@@ -102,7 +102,7 @@ Look up source ID from file binary hash.
 `key=file_binary_hash, data=source_id`
 
 * `lmdb_source_id_hash_manager_t(hashdb_dir, file_mode)`
-* `pair(bool, source_id, &changes) insert(file_binary_hash)` - true if a new source ID is created, false if source ID already exists
+* `source_id insert(file_binary_hash, &changes)` - note whether a new source ID is created
 * `pair(bool, source_id) find(file_binary_hash)` - true if found else false and zero
 * `size_t size()`
 
