@@ -20,6 +20,7 @@ Import hashes.  Interfaces use lock for DB safety.  The destructor appends chang
 
 ### Scan
 Scan for hashes.  Provide read-only access to hash and source data stores.
+
 * `scan_manager_t(hashdb_dir)`
 * `bool find_expanded_hash(binary_hash, expanded_text&)` - find and return JSON text
 * `bool find_hash(binary_hash, entropy&, block_label&, source_hash_offset_pairs_t&)`
