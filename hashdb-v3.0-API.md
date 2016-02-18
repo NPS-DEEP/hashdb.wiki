@@ -11,10 +11,9 @@ Interfaces support import, scan, timestamp, and miscellaneous functions.  For mo
 Import hashes.  Interfaces use lock for DB safety.  The destructor appends changes to change log.
 
 * `import_manager_t(hashdb_dir, cmd)`
-* `pair(bool, source_id) insert_source_id(file_binary_hash)` - false if already there
-* `void insert_source_name(source_id, repository_name, filename)`
-* `void insert_source_data(source_id, file_binary_hash, filesize, file_type, nonprobative_count)` - change if different
-* `void insert_hash(binary_hash, source_id, file_offset, entropy, block_label)` - change if different
+* `void insert_source_name(file_binary_hash, repository_name, filename)`
+* `void insert_source_data(file_binary_hash, filesize, file_type, nonprobative_count)` - change if different
+* `void insert_hash(binary_hash, file_binary_hash, file_offset, entropy, block_label)` - change if different
 * `string sizes()` - return number of entries in LMDB databases
 * `size_t size()` - return number of unique hashes in hash_data
 * `~import_manager_t()` - append changes to change log at `hashdb_dir/log.dat`
@@ -23,16 +22,15 @@ Import hashes.  Interfaces use lock for DB safety.  The destructor appends chang
 Scan for hashes.  Provide read-only access to hash and source data stores.
 * `scan_manager_t(hashdb_dir)`
 * `bool find_expanded_hash(binary_hash, expanded_text&)` - find and return JSON text
-* `bool find_hash(binary_hash, entropy&, block_label&, id_offset_pairs_t&)`
+* `bool find_hash(binary_hash, entropy&, block_label&, source_hash_offset_pairs_t&)`
 * `size_t find_approximate_hash_count(binary_hash)` - return approximate hash count else zero, can be wrong
 * `size_t find_hash_count(binary_hash)` - return hash count else zero
-* `bool find_source_data(source_id, file_binary_hash&, filesize&, file_type&, nonprobative_count&)` - false on no source ID
-* `bool find_source_names(source_id, source_names_t&)` - false on no source ID
-* `pair(bool, source_id) find_source_id(file_binary_hash)`
+* `bool find_source_data(file_binary_hash, filesize&, file_type&, nonprobative_count&)` - false on no source ID
+* `bool find_source_names(file_binary_hash, source_names_t&)` - false on no source ID
 * `pair(bool, binary_hash) hash_begin()`
 * `pair(bool, binary_hash) hash_next(last_binary_hash)`
-* `pair(bool, source_id) source_begin()`
-* `pair(bool, source_id) source_next(last_source_id)`
+* `pair(bool, file_binary_hash) source_begin()`
+* `pair(bool, file_binary_hash) source_next(last_file_binary_hash)`
 * `string sizes()` - return number of entries in LMDB databases
 * `size_t size()` - return number of unique hashes in hash_data
 
@@ -57,13 +55,19 @@ Provide timestamp support.  Timestamp support may be removed in the future.
 ### Data Types
 The following data types are defined.
 
-* `id_offset_pair_t: typedef pair<source_id, file_offset> id_offset_pair_t`
-* `id_offset_pairs_t: typedef set<id_offset_pair_t> id_offset_pairs_t`
+* `source_hash_offset_pair_t: typedef pair<file_binary_hash, file_offset> id_offset_pair_t`
+* `source_hash_offset_pairs_t: typedef set<source_hash_offset_pair_t> source_hash_offset_pairs_t`
 * `source_name_t: typedef pair<repository_name, fillename> source_name_t`
 * `source_names_t: typedef set<source_name_t> source_names_t`
 
 ## LMDB Data Store Managers (INTERNAL)
 **LMDB data store managers provide low-level interfaces used by the hashdb library and are not visible at the hashdb interface.  They are described here for completeness.**
+
+### Data Types
+The following data types are defined.
+
+* `id_offset_pair_t: typedef pair<source_id, file_offset> id_offset_pair_t`
+* `id_offset_pairs_t: typedef set<id_offset_pair_t> id_offset_pairs_t`
 
 ### File Mode
 LMDB data stores open in one of three modes.
