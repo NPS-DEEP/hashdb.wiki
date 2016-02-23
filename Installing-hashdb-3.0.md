@@ -28,3 +28,7 @@ Set up the build environment:
     make
     make install
 
+# Mac
+We recommend using MacPorts:
+
+    sudo port install autoconf automake pkgconfig
