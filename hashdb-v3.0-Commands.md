@@ -69,12 +69,29 @@ Scan for hashes and report matches.
 Lines in `<hashes.txt>` contain hashes to scan for, formatted as `<forensic path> <tab> <hexdigest>`.  Lines starting with `#` are allowed as comment lines and are forwarded to scan output to provide context.
 
 When a hash match is found, the match is printed as `<forensic path> <tab> <hexdigest> <tab> <JSON text>`.
-Here is an example of `<JSON text>`:
+Here is an example of `<JSON text>` formatted with spacing:
 
-`[{"source_list_id":57}, {"sources":[{"file_hash":f7035a...", "filesize":800, "file_type":"exe", "nonprobative_count":8, "names":[{"repository_name":"repository1", "filename":"filename1"}]}]}, {"id_offset_pairs":["af...",0,"e3...",65536]}]`
+    {
+      "entropy": 8,
+      "block_label": "W",
+      "source_list_id": 57,
+      "sources": [{
+        "file_hash": "f7035a...",
+        "filesize": 800,
+        "file_type": "exe",
+        "nonprobative_count": 2,
+        "names": [{
+          "repository_name": "repository1",
+          "filename": "filename1"
+        }]
+      }],
+      "source_offset_pairs": ["f7035a...", 0, "f7035a...", 512]
+    }
 
 The JSON text consists of:
-  * `source_list_id` The source list ID which is a CRC of the source IDs associated with the hash.
+  * `entropy` The calculated entropy integer, scale and algorithm TBD.
+  * `block_label` A label describing the type of data within the block.
+  * `source_list_id` The source list ID which is a CRC of the associated source file hashes associated with the block hash.
   * `sources` An array of source data for each source matching the hash, consiting of:
     * `file_hash` The hexdigest of the source file containing the block hash.
     * `filesize` The size, in bytes, of the source file.
@@ -85,7 +102,7 @@ The JSON text consists of:
       * `filename` The file path to the file with this file hash.
   * `source_offset_pairs` An array of the source file hash, source file offset pairs associated with this block hash.
 
-To conserve space, *hashdb* internally caches matched hashes and sources and does not reprint hash and source information previously printed.  If source information has already been shown, the sources portion will be empty and will appear as `{"sources":[]}`.  If a hash has already been matched, the whole `<JSON text>` output will be empty and will appear as `[]`.
+To conserve space, *hashdb* internally caches matched hashes and sources and does not reprint hash and source information previously printed.  If source information has already been shown, the sources portion will be empty and will appear as `"sources":[]`.  If a hash has already been matched, the whole `<JSON text>` output will be empty.
 
 #### `scan <hashdb.hdb> <hex block hash>`
 * `<hashdb.hdb>` The database to scan.
