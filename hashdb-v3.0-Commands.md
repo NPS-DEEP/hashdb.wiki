@@ -26,20 +26,18 @@ Import and export *hashdb* data.
 #### `import_json <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to import into.
 * `<hashdb.json>` The file to import from, in JSON format.  This file contains JSON lines, where each line provides source or hash data from the *hashdb*:
-  * Source data.  This defines information about a source.  For example `{"file_hash":"b9e7...", "filesize":8000, "file_type":"exe", "nonprobative_count":4, "names":[{"repository_name":"repository1", "filename":"filename1"}]}`.  Fields are:
+  * Source data.  This defines information about a source.  For example `{"file_hash":"b9e7...", "filesize":8000, "file_type":"exe", "nonprobative_count":4, "name_pairs":["repository1","filename1","repo2","f2"]}`.  Fields are:
     * `file_hash` The hexdigest of the source file containing the block hash.
     * `filesize` The size, in bytes, of the source file.
     * `file_type` A classification of what type of file the source file is.
     * `nonprobative_count` The number of blocks in the source that are considered to be nonprobative.
-    * `names` An array of source names associated with this source, where a name consists of:
-      * `repository_name` A repository name for uniquely distinguishing this import group.
-      * `filename` The file path to the file with this file hash.
+    * `name_pairs` An array of source name, filename pairs associated with this source.
 
   * Block hash data.  This data defines information relating to one block hash.  For example `{"block_hash":"a7df...", "entropy":8, "block_label":"W", "source_offset_pairs":["b9e7...", 4096]}`.  Fields are:
     * `block_hash` A block hash hexdigest.
     * `entropy` The calculated entropy, scaled between 0 and 100, using an entropy calculation **TO BE DETERMINED**.  
     * `block_label` A label describing the type of data within the block.  The block label may include information that it matched a whitelist database during import.  The `entropy` and `block_label` fields may be used together to estimate that a block might be nonprobative.
-    * `source_offset_pairs` Pairs of sources identified by source file hash and source file offset.
+    * `source_offset_pairs` An array of source file hash, source file offset pairs associated with this block hash.
 
 #### `export_json <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to export.
