@@ -80,10 +80,7 @@ Here is an example of `<JSON text>` formatted with spacing:
         "filesize": 800,
         "file_type": "exe",
         "nonprobative_count": 2,
-        "names": [{
-          "repository_name": "repository1",
-          "filename": "filename1"
-        }]
+        "name_pairs": ["repository1", "filename1", "repo2", "f2"]
       }],
       "source_offset_pairs": ["f7035a...", 0, "f7035a...", 512]
     }
@@ -97,12 +94,10 @@ The JSON text consists of:
     * `filesize` The size, in bytes, of the source file.
     * `file_type` A classification of what type of file the source file is.
     * `nonprobative_count` The number of blocks in the source that are considered to be nonprobative.
-    * `names` An array of source names associated with this source, where a name consists of:
-      * `repository_name` A repository name for uniquely distinguishing this import group.
-      * `filename` The file path to the file with this file hash.
+    * `name_pairs` An array of repository name, filename pairs associated with this source.
   * `source_offset_pairs` An array of the source file hash, source file offset pairs associated with this block hash.
 
-To conserve space, *hashdb* internally caches matched hashes and sources and does not reprint hash and source information previously printed.  If source information has already been shown, the sources portion will be empty and will appear as `"sources":[]`.  If a hash has already been matched, the whole `<JSON text>` output will be empty.
+To conserve space, *hashdb* internally caches matched hashes and sources and does not reprint hash and source information previously printed.  If source information has already been shown, the sources portion will be empty and will appear as `"sources":[]`.  If a hash has already been matched, `<JSON text>` will be empty.
 
 #### `scan <hashdb.hdb> <hex block hash>`
 * `<hashdb.hdb>` The database to scan.
