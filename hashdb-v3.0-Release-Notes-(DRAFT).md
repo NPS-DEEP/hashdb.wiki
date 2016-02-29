@@ -12,6 +12,9 @@
   * Information about matched sources and hashes are returned only once and are not reprinted if a source or hash is matched again.
   * Information is returned in the more condensed JSON format rather than in XML.
 * A complete *hashdb* API is now available for C++ and Python.
+  * A scan interface supports scan functions and functions for reading all hash and source information.
+  * An import interface supports functions for importing hash and source information.
+  * Free functions support access to settings and higher-layer capabilities.
 * The database has been retuned to improve scan and import speed:
   * Several tuned scan interfaces are available:
     * `find_expanded_hash` scans for matches and returns complete match information in JSON format.  Matched sources and hashes are cached so that information is not reprinted in other matches.
