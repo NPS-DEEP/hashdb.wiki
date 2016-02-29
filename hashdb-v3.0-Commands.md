@@ -55,7 +55,7 @@ These commands add hash and source information to a target database based on con
 #### `subtract <A.hdb> <B.hdb> <C.hdb>`
 #### `subtract hash <A.hdb> <B.hdb> <C.hdb>`
 #### `subtract repository <A.hdb> <B.hdb> <repository name>`
-#### `deduplicate <A.hdb> <B.hdb>`
+#### `copy_unique <A.hdb> <B.hdb>`
 
 ### Scan
 Scan for hashes and report matches.
