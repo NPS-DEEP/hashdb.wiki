@@ -7,7 +7,7 @@
   * Source type and the nonprobative count of a source indicate the density of useful blocks within a source.
 * Sources are now tracked by source hash rather than by name.  This fixes two problems:
   * By not storing duplicates, source relevance and similarity between sources may be weighed.
-  * Identical sources are listed in groups.
+  * Groups of identical sources are readily identified.
 * Bulky output from scans has been significantly reduced:
   * Information about matched sources and hashes are returned only once and are not reprinted if a source or hash is matched again.
   * Information is returned in the more condensed JSON format rather than in XML.
