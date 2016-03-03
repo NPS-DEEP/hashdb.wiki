@@ -28,10 +28,10 @@ Scan for hashes.  Provide read-only access to hash and source data stores.
 * `size_t find_hash_count(binary_hash)` - return hash count else zero
 * `bool find_source_data(file_binary_hash, filesize&, file_type&, nonprobative_count&)` - false on no source ID
 * `bool find_source_names(file_binary_hash, source_names_t&)` - false on no source ID
-* `pair(bool, binary_hash) hash_begin()`
-* `pair(bool, binary_hash) hash_next(last_binary_hash)`
-* `pair(bool, file_binary_hash) source_begin()`
-* `pair(bool, file_binary_hash) source_next(last_file_binary_hash)`
+* `bool hash_begin(&binary_hash)`
+* `bool hash_next(last_binary_hash, &binary_hash)`
+* `bool source_begin(&file_binary_hash)`
+* `bool source_next(last_file_binary_hash, &file_binary_hash)`
 * `string sizes()` - return number of entries in LMDB databases
 * `size_t size()` - return number of entries in hash_data
 
@@ -47,8 +47,8 @@ Provide timestamp support.  Timestamp support may be removed in the future.
 
 ### Support Functions
 * `extern C char* version()` - Return the hashdb version.
-* `pair(bool, string) create_hashdb(hashdb_dir, settings)` - Create a hash database given settings.  Return true and "" else false and reason for failure.
-* `pair(bool, string) read_settings(hashdb_dir, settings&)` - Query settings else false and reason for failure.
+* `bool create_hashdb(hashdb_dir, settings, &error_message)` - Create a hash database given settings.  Return true and "" else false and reason for failure.
+* `bool read_settings(hashdb_dir, settings&, &error_message)` - Query settings else false and reason for failure.
 * `print_enviornment(command_line_string, ostream&)` - print command and environment to output stream. - this interface may be removed.
 * `import_recursive_dir(hashdb_dir, whitelist_dir, min_entropy, max_entropy, repository_name, import_path)` - import from path to hashdb
 
@@ -92,8 +92,8 @@ Look up information associated with a given block hash.
 * `lmdb_hash_data_manager_t(hashdb_dir, file_mode)`
 * `size_t insert(binary_hash, source_id, file_offset, entropy, block_label, &changes)` - change if different, return source count
 * `bool find(binary_hash, entropy&, block_label&, id_offset_pairs_t&)`
-* `pair(bool, binary_hash) find_begin()`
-* `pair(bool, binary_hash) find_next(last_binary_hash)`
+* `bool find_begin(&binary_hash)`
+* `bool find_next(last_binary_hash, &binary_hash)`
 * `size_t size()`
 
 ### LMDB Source ID Manager
@@ -102,8 +102,8 @@ Look up source ID from file binary hash.
 `key=file_binary_hash, data=source_id`
 
 * `lmdb_source_id_hash_manager_t(hashdb_dir, file_mode)`
-* `pair(bool, source_id) insert(file_binary_hash, &changes)` - true if a new source ID is created
-* `pair(bool, source_id) find(file_binary_hash)` - true if found else false and zero
+* `bool insert(file_binary_hash, &source_id, &changes)` - true if a new source ID is created
+* `bool find(file_binary_hash, &source_id)` - true if found else false and zero
 * `size_t size()`
 
 ### LMDB Source Data Manager
@@ -114,8 +114,8 @@ Look up source data from source ID.
 * `lmdb_source_data_manager_t(hashdb_dir, file_mode)`
 * `void insert(source_id, file_binary_hash, filesize, file_type, nonprobative_count, &changes)` - change if different
 * `bool find(source_id, file_binary_hash&, filesize&, file_type&, nonprobative_count&)` - false on no source ID
-* `pair(bool, source_id) find_begin()` - false if empty
-* `pair(bool, source_id) find_next()` - fail if already at end
+* `bool find_begin(&source_id)` - false if empty
+* `bool find_next(&source_id)` - fail if already at end
 * `size_t size()`
 
 ### LMDB Source Name Manager
