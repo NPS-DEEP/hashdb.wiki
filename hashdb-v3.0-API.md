@@ -22,12 +22,12 @@ Import hashes.  Interfaces use lock for DB safety.  The destructor appends chang
 Scan for hashes.  Provide read-only access to hash and source data stores.
 
 * `scan_manager_t(hashdb_dir)`
-* `bool find_expanded_hash(binary_hash, expanded_text&)` - find and return JSON text
-* `bool find_hash(binary_hash, entropy&, block_label&, source_hash_offset_pairs_t&)`
+* `bool find_expanded_hash(binary_hash, &expanded_text)` - find and return JSON text
+* `bool find_hash(binary_hash, &entropy, &block_label, &source_hash_offset_pairs_t)`
 * `size_t find_approximate_hash_count(binary_hash)` - return approximate hash count else zero, can be wrong
 * `size_t find_hash_count(binary_hash)` - return hash count else zero
-* `bool find_source_data(file_binary_hash, filesize&, file_type&, nonprobative_count&)` - false on no source ID
-* `bool find_source_names(file_binary_hash, source_names_t&)` - false on no source ID
+* `bool find_source_data(file_binary_hash, &filesize, &file_type, &nonprobative_count)` - false on no source ID
+* `bool find_source_names(file_binary_hash, &source_names_t)` - false on no source ID
 * `bool hash_begin(&binary_hash)`
 * `bool hash_next(last_binary_hash, &binary_hash)`
 * `bool source_begin(&file_binary_hash)`
@@ -48,8 +48,8 @@ Provide timestamp support.  Timestamp support may be removed in the future.
 ### Support Functions
 * `extern C char* version()` - Return the hashdb version.
 * `bool create_hashdb(hashdb_dir, settings, &error_message)` - Create a hash database given settings.  Return true and "" else false and reason for failure.
-* `bool read_settings(hashdb_dir, settings&, &error_message)` - Query settings else false and reason for failure.
-* `print_enviornment(command_line_string, ostream&)` - print command and environment to output stream. - this interface may be removed.
+* `bool read_settings(hashdb_dir, &settings, &error_message)` - Query settings else false and reason for failure.
+* `print_enviornment(command_line_string, &ostream)` - print command and environment to output stream. - this interface may be removed.
 * `import_recursive_dir(hashdb_dir, whitelist_dir, min_entropy, max_entropy, repository_name, import_path)` - import from path to hashdb
 
 
@@ -91,7 +91,7 @@ Look up information associated with a given block hash.
 
 * `lmdb_hash_data_manager_t(hashdb_dir, file_mode)`
 * `size_t insert(binary_hash, source_id, file_offset, entropy, block_label, &changes)` - change if different, return source count
-* `bool find(binary_hash, entropy&, block_label&, id_offset_pairs_t&)`
+* `bool find(binary_hash, &entropy, &block_label, &id_offset_pairs_t)`
 * `bool find_begin(&binary_hash)`
 * `bool find_next(last_binary_hash, &binary_hash)`
 * `size_t size()`
@@ -113,7 +113,7 @@ Look up source data from source ID.
 
 * `lmdb_source_data_manager_t(hashdb_dir, file_mode)`
 * `void insert(source_id, file_binary_hash, filesize, file_type, nonprobative_count, &changes)` - change if different
-* `bool find(source_id, file_binary_hash&, filesize&, file_type&, nonprobative_count&)` - false on no source ID
+* `bool find(source_id, &file_binary_hash, &filesize, &file_type, &nonprobative_count)` - false on no source ID
 * `bool find_begin(&source_id)` - false if empty
 * `bool find_next(&source_id)` - fail if already at end
 * `size_t size()`
@@ -125,5 +125,5 @@ Look up a set of source names given a source ID.
 
 * `lmdb_source_name_manager_t(hashdb_dir, file_mode)`
 * `void insert(source_id, repository_name, filename, &changes)`
-* `bool find(source_id, source_names_t&)` - false on no source ID
+* `bool find(source_id, &source_names_t)` - false on no source ID
 * `size_t size()`
