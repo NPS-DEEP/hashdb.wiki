@@ -32,8 +32,8 @@ Scan for hashes.  Provide read-only access to hash and source data stores.
 * `bool source_begin(&file_binary_hash)`
 * `bool source_next(last_file_binary_hash, &file_binary_hash)`
 * `string sizes()` - return number of entries in LMDB databases
-* `size_t size_hash()` - return number of hashes
-* `size_t size_source()` - return number of sources
+* `size_t size_hashes()` - return number of hashes
+* `size_t size_sources()` - return number of sources
 
 ### Settings
 Hold hashdb settings.
