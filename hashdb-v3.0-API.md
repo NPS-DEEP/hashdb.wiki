@@ -22,7 +22,7 @@ Scan for hashes.  Provide read-only access to hash and source data stores.
 
 * `scan_manager_t(hashdb_dir)`
 * `bool find_expanded_hash(binary_hash, &expanded_text)` - find and return JSON text
-* `bool find_hash(binary_hash, &entropy, &block_label, &source_hash_offset_pairs_t)`
+* `bool find_hash(binary_hash, &entropy, &block_label, &source_offset_pairs_t)`
 * `size_t find_approximate_hash_count(binary_hash)` - return approximate hash count else zero, can be wrong
 * `size_t find_hash_count(binary_hash)` - return hash count else zero
 * `bool find_source_data(file_binary_hash, &filesize, &file_type, &nonprobative_count)` - false on no source ID
@@ -56,8 +56,8 @@ Provide timestamp support.  Timestamp support may be removed in the future.
 ### Data Types
 The following data types are defined.
 
-* `source_hash_offset_pair_t: typedef pair<file_binary_hash, file_offset> id_offset_pair_t`
-* `source_hash_offset_pairs_t: typedef set<source_hash_offset_pair_t> source_hash_offset_pairs_t`
+* `source_offset_pair_t: typedef pair<file_binary_hash, file_offset> id_offset_pair_t`
+* `source_offset_pairs_t: typedef set<source_offset_pair_t> source_offset_pairs_t`
 * `source_name_t: typedef pair<repository_name, fillename> source_name_t`
 * `source_names_t: typedef set<source_name_t> source_names_t`
 
