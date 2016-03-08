@@ -15,7 +15,6 @@ Import hashes.  Interfaces use lock for DB safety.  The destructor appends chang
 * `void insert_source_data(file_binary_hash, filesize, file_type, nonprobative_count)` - change if different
 * `void insert_hash(binary_hash, file_binary_hash, file_offset, entropy, block_label)` - change if different
 * `string sizes()` - return number of entries in LMDB databases
-* `size_t size()` - return number of entries in hash_data
 * `~import_manager_t()` - append changes to change log at `hashdb_dir/log.dat`
 
 ### Scan
@@ -33,7 +32,8 @@ Scan for hashes.  Provide read-only access to hash and source data stores.
 * `bool source_begin(&file_binary_hash)`
 * `bool source_next(last_file_binary_hash, &file_binary_hash)`
 * `string sizes()` - return number of entries in LMDB databases
-* `size_t size()` - return number of entries in hash_data
+* `size_t size_hash()` - return number of hashes
+* `size_t size_source()` - return number of sources
 
 ### Settings
 Hold hashdb settings.
