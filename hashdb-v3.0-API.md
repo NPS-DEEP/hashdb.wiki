@@ -21,7 +21,6 @@ To scan for hashes, open a scan manager, for example `manager = scan_manager_t("
 * `json_hash_string = scan_manager.find_hash_json(binary_hash)`
 * `approximate_count = scan_manager.find_approximate_hash_count(binary_hash)` - This is the fastest scan function.  It returns an approximate source, offset pair count for the hash and can be wrong.
 * `count = scan_manager.find_hash_count(binary_hash)` - return the source, offset pair count for the hash.
-* `found_data, filesize, file_type, nonprobative_count = scan_manager.find_source_data(file_binary_hash)`
 * `json_source_string = scan_manager.find_source_json(file_binary_hash)`
 * `first_binary_hash = scan_manager.first_hash()`
 * `next_binary_hash = scan_manager.next_hash(binary_hash)`
