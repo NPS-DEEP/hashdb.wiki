@@ -35,6 +35,11 @@ Holds hashdb settings.
 
 * `settings = settings_t()` - Obtain default settings.  Configurable setting parameters are `settings_version`, `sector_size`, `block_size`, `max_source_offset_pairs`, `hash_prefix_bits`, `hash_suffix_bytes`.
 
+### Timestamp
+Provide timestamp support.  If not useful, timestamp support may be removed in the future.
+* `timestamp = timestamp_t()` - Create a timestamp object.
+* `timestamp_string = stamp(text)` - Create a named timestamp and provide time and delta from the last stamp time.
+
 ### Support Functions
 * `version = version()` - Return the hashdb version.
 * `error_message = create_hashdb(hashdb_dir, settings)` - Create a hash database given settings.  Return "" else reason for failure.
