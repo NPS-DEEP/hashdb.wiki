@@ -1,7 +1,7 @@
 *hashdb* provides **C++** and **Python** interfaces for importing, scanning, and working with block hashes.
 
 ## Python
-To use Python interfaces, import `hashdb`.
+Install Python module `hashdb` to use the *hashdb* Python interfaces.
 
 ### Import
 To import hash and source data, open an import manager, for example `manager = import_manager_t("hashdb.hdb", "create my DB")`.  Then use import functions to add data.
