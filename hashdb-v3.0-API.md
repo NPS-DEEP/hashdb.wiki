@@ -44,7 +44,9 @@ Provide timestamp support.  If not useful, timestamp support may be removed in t
 * `version = version()` - Return the hashdb version.
 * `error_message = create_hashdb(hashdb_dir, settings)` - Create a hash database given settings.  Return "" else reason for failure.
 * `error_message = read_settings(hashdb_dir, &settings)` - Query settings else false and reason for failure.
-* **NOT AVAILABLE IN ALPHA** `import_recursive_dir(hashdb_dir, whitelist_dir, min_entropy, max_entropy, repository_name, import_path)` - import from path to hashdb
+* `binary_string = hex_to_bin(hex_string)`
+* `hex_string = bin_to_hex(binary_string)`
+* **NOT AVAILABLE IN ALPHA:** `import_recursive_dir(hashdb_dir, whitelist_dir, min_entropy, max_entropy, repository_name, import_path)` - import from path to hashdb
 
 ##C++
 To use C++ interfaces include interface file `hashdb.hpp` and link `libhashdb`.  hashdb interfaces use the `hashdb` namespace.  Interfaces can assert on unexpected error.  For more detail, please see *hashdb* header file `hashdb.hpp` at https://github.com/NPS-DEEP/hashdb/blob/new_hashdb_3.0/src_libhashdb/hashdb.hpp.
