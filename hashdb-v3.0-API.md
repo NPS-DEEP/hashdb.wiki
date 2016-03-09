@@ -19,8 +19,8 @@ To scan for hashes, open a scan manager, for example `manager = scan_manager_t("
 * `scan_manager = scan_manager_t(hashdb_dir)`
 * `expanded_text = scan_manager.find_expanded_hash(binary_hash)` - Find and return JSON text about the hash and its sources.  Hash and source information is not returned twice.  For example on a second hash match, the returned JSON will just be `{}`.
 * `json_hash_string = scan_manager.find_hash_json(binary_hash)`
-* `approximate_count = scan_manager.find_approximate_hash_count(binary_hash)` - This is the fastest scan function.  It returns an approximate hash count or zero, and can be wrong.
-* `count = scan_manager.find_hash_count(binary_hash)` - return hash count else zero.
+* `approximate_count = scan_manager.find_approximate_hash_count(binary_hash)` - This is the fastest scan function.  It returns an approximate source, offset pair count for the hash and can be wrong.
+* `count = scan_manager.find_hash_count(binary_hash)` - return the source, offset pair count for the hash.
 * `found_data, filesize, file_type, nonprobative_count = scan_manager.find_source_data(file_binary_hash)`
 * `json_source_string = scan_manager.find_source_json(file_binary_hash)`
 * `first_binary_hash = scan_manager.first_hash()`
@@ -62,8 +62,8 @@ Scan for hashes.  Provide read-only access to hash and source data stores.
 * `std::string find_expanded_hash(binary_hash)` - find and return JSON text else "" on no match
 * `bool find_hash(binary_hash, &entropy, &block_label, &source_offset_pairs_t)`
 * `std::string find_hash_json(binary_hash)` - return json_hash_string else "" on no match
-* `size_t find_approximate_hash_count(binary_hash)` - return approximate hash count else zero, can be wrong
-* `size_t find_hash_count(binary_hash)` - return hash count else zero
+* `size_t find_approximate_hash_count(binary_hash)` - return approximate source, offset pair count for the hash, and can be wrong
+* `size_t find_hash_count(binary_hash)` - return the source, offset pair count for the hash
 * `bool find_source_data(file_binary_hash, &filesize, &file_type, &nonprobative_count)` - false on no source ID
 * `bool find_source_names(file_binary_hash, &source_names_t)` - false on no source ID
 * `std::string find_source_json(file_binary_hash)` - return json_source_string else "" on no match
