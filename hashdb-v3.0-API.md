@@ -14,6 +14,8 @@ Import hashes.  Interfaces use lock for DB safety.  The destructor appends chang
 * `void insert_source_name(file_binary_hash, repository_name, filename)`
 * `void insert_source_data(file_binary_hash, filesize, file_type, nonprobative_count)` - change if different
 * `void insert_hash(binary_hash, file_binary_hash, file_offset, entropy, block_label)` - change if different
+* `bool insert_hash_json(json_hash_string, &error_message)`
+* `bool insert_source_json(json_source_string, &error_message)`
 * `string sizes()` - return number of entries in LMDB databases
 * `~import_manager_t()` - append changes to change log at `hashdb_dir/log.dat`
 
@@ -23,10 +25,12 @@ Scan for hashes.  Provide read-only access to hash and source data stores.
 * `scan_manager_t(hashdb_dir)`
 * `bool find_expanded_hash(binary_hash, &expanded_text)` - find and return JSON text
 * `bool find_hash(binary_hash, &entropy, &block_label, &source_offset_pairs_t)`
+* `bool find_hash_json(binary_hash, &json_hash_string)`
 * `size_t find_approximate_hash_count(binary_hash)` - return approximate hash count else zero, can be wrong
 * `size_t find_hash_count(binary_hash)` - return hash count else zero
 * `bool find_source_data(file_binary_hash, &filesize, &file_type, &nonprobative_count)` - false on no source ID
 * `bool find_source_names(file_binary_hash, &source_names_t)` - false on no source ID
+* `bool find_source_json(file_binary_hash, &json_source_string)`
 * `bool hash_begin(&binary_hash)`
 * `bool hash_next(last_binary_hash, &binary_hash)`
 * `bool source_begin(&file_binary_hash)`
