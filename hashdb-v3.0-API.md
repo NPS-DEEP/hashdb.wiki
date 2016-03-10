@@ -35,7 +35,8 @@ To scan for hashes, open a scan manager, for example `manager = scan_manager_t("
 ### Settings
 Holds hashdb settings.
 
-* `settings = settings_t()` - Obtain default settings.  Configurable setting parameters are `settings_version`, `sector_size`, `block_size`, `max_source_offset_pairs`, `hash_prefix_bits`, `hash_suffix_bytes`.
+* `settings = settings_t()` - Obtain default settings.  Configurable setting parameters are: `settings_version`, `sector_size`, `block_size`, `max_source_offset_pairs`, `hash_prefix_bits`, `hash_suffix_bytes`.
+* `settings_string = settings.settings_string()` - Return setting values in JSON format.
 
 ### Timestamp
 Provide timestamp support.  If not useful, timestamp support may be removed in the future.
@@ -89,9 +90,10 @@ Scan for hashes.  Provide read-only access to hash and source data stores.
 Hold hashdb settings.
 
 * `settings_t()` - create a settings object with default values.
+* `std::string settings_string()` - Return setting values in JSON format.
 
 ### Timestamp
-Provide timestamp support.  Timestamp support may be removed in the future.
+Provide timestamp support.  If not useful, timestamp support may be removed in the future.
 * `timestamp_t()`
 * `string stamp(text)`
 
