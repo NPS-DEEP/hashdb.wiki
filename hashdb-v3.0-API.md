@@ -39,9 +39,9 @@ Holds hashdb settings.
 * `settings_string = settings.settings_string()` - Return setting values in JSON format.
 
 ### Timestamp
-Provide timestamp support.  If not useful, timestamp support may be removed in the future.
+Provide timestamp support.
 * `timestamp = timestamp_t()` - Create a timestamp object.
-* `timestamp_string = stamp(text)` - Create a named timestamp and provide time and delta from the last stamp time.
+* `timestamp_string = stamp(text)` - Create a named timestamp and provide time and delta from the last stamp time in JSON format.
 
 ### Support Functions
 * `version = version()` - Return the hashdb version.
@@ -93,9 +93,9 @@ Hold hashdb settings.
 * `std::string settings_string()` - Return setting values in JSON format.
 
 ### Timestamp
-Provide timestamp support.  If not useful, timestamp support may be removed in the future.
+Provide timestamp support.
 * `timestamp_t()`
-* `string stamp(text)`
+* `std::string stamp(text)` - Return stamp in JSON format.
 
 ### Support Functions
 * `extern C char* version()` - Return the hashdb version.
