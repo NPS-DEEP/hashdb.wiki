@@ -9,6 +9,8 @@ Set up the build environment:
     sudo dnf install libtool
     sudo dnf install gcc-c++
     sudo dnf install openssl-devel
+    sudo dnf install swig
+    sudo dnf install python-devel
 
 ## Download hashdb
     sudo dnf install git
