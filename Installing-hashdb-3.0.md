@@ -16,6 +16,8 @@ Set up the build environment:
     cd hashdb
 
 ## Build hashdb
+Note: Currently, GCC 5.3.1 20151207 on FC23 does not pass all tests. Please use another compiler, for example select clang by typing `configure CC=clang CXX=clang++`.  To run the test suite, type `make check`.
+
 ### Build as administrator
     sh bootstrap.sh
     ./configure
@@ -27,6 +29,18 @@ Set up the build environment:
     ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
     make
     make install
+
+## Running *hashdb*
+The following shell variable settings allow *hashdb* resources to be visible in the command window.  Please see output from `make install` to use your paths if they are different.  If you like, you might put these settings in your `~/.bashrc` file.
+
+### When installed as administrator
+* The *hashdb* tool should be accessible.
+* The *hashdb.py* interface can be made available by typing `export PYTHONPATH=/usr/local/lib/python2.7/site-packages:/usr/local/lib64/python2.7/site-packages` to access the installed `python.py` and `_python.so` resources, respectively.
+
+### When installed as user
+* The *hashdb* tool can be made available by typing `export PATH=$HOME/local/bin:$PATH`.  
+* The *hashdb.py* interface can be made available by typing `export PYTHONPATH=~/local/lib/python2.7/site-packages:~/local/lib64/python2.7/site-packages` to access the installed `python.py` and `_python.so` resources, respectively.
+
 
 # Mac
 We recommend using MacPorts:
