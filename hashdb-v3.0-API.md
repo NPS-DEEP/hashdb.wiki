@@ -29,8 +29,6 @@ To scan for hashes, open a scan manager, for example `manager = scan_manager_t("
 * `db_sizes = scan_manager.sizes()` - Return sizes of internal data stores in JSON format.
 * `size_hashes = scan_manager.size_hashes()` - Return the number of hash records in the database, which is typically more than the number of source, offset pairs in the database.
 * `size_sources = scan_manager.size_sources()` - Return the number of sources in the database.
-* `hash_size = manager.size_hashes()` - Returns the size of the hash store.
-* `source_size = manager.size_sources()` - Returns the size of the source store.
 
 ### Settings
 Holds hashdb settings.
