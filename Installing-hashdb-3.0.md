@@ -36,15 +36,15 @@ Note: Currently, GCC 5.3.1 20151207 on FC23 does not pass all tests. Please use 
     make install
 
 ## Running *hashdb*
-The following shell variable settings allow *hashdb* resources to be visible in the command window.  Please see output from `make install` to use your paths if they are different.  If you like, you might put these settings in your `~/.bashrc` file.
+The following shell variable settings allow *hashdb* resources to be visible at the command prompt.  Please see output from `make install` to find your paths if they are different.  If you like, you might put these settings in your `~/.bashrc` file.
 
 ### When installed as administrator
-* The *hashdb* tool should be accessible.
-* The *hashdb.py* interface can be made available by typing `export PYTHONPATH=/usr/local/lib/python2.7/site-packages:/usr/local/lib64/python2.7/site-packages` to access the installed `python.py` and `_python.so` resources, respectively.
+* The *hashdb* tool should automatically be accessible.
+* The *hashdb.py* interface can be made available by typing `export PYTHONPATH=/usr/local/lib/python2.7/site-packages:/usr/local/lib64/python2.7/site-packages`, which provides access the installed `python.py` and `_python.so` resources, respectively.
 
 ### When installed as user
 * The *hashdb* tool can be made available by typing `export PATH=$HOME/local/bin:$PATH`.  
-* The *hashdb.py* interface can be made available by typing `export PYTHONPATH=~/local/lib/python2.7/site-packages:~/local/lib64/python2.7/site-packages` to access the installed `python.py` and `_python.so` resources, respectively.
+* The *hashdb.py* interface can be made available by typing `export PYTHONPATH=~/local/lib/python2.7/site-packages:~/local/lib64/python2.7/site-packages`, which provides access the installed `python.py` and `_python.so` resources, respectively.
 
 
 # Mac
