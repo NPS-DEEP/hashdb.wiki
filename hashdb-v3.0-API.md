@@ -12,8 +12,6 @@ To import hash and source data, open an import manager, for example `manager = i
 * `error_message = manager.insert_hash_json(json_hash_string` - Returns "" on success.
 * `error_message = manager.insert_source_json(json_source_string)` - Returns "" on success.
 * `data_sizes = manager.sizes()`
-* `hash_size = manager.size_hashes()` - Returns the size of the hash store.
-* `source_size = manager.size_sources()` - Returns the size of the source store.
 
 ### Scan
 To scan for hashes, open a scan manager, for example `manager = scan_manager_t("hashdb.hdb")`.  Then use functions to find hash and source information.  Functions that return less information run faster than functions that return more.
@@ -31,6 +29,8 @@ To scan for hashes, open a scan manager, for example `manager = scan_manager_t("
 * `db_sizes = scan_manager.sizes()` - Return sizes of internal data stores in JSON format.
 * `size_hashes = scan_manager.size_hashes()` - Return the number of hash records in the database, which is typically more than the number of source, offset pairs in the database.
 * `size_sources = scan_manager.size_sources()` - Return the number of sources in the database.
+* `hash_size = manager.size_hashes()` - Returns the size of the hash store.
+* `source_size = manager.size_sources()` - Returns the size of the source store.
 
 ### Settings
 Holds hashdb settings.
