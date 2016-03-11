@@ -8,9 +8,12 @@ Set up the build environment:
     sudo dnf groupinstall development-tools
     sudo dnf install libtool
     sudo dnf install gcc-c++
+    sudo dnf install clang
     sudo dnf install openssl-devel
     sudo dnf install swig
     sudo dnf install python-devel
+
+Not all of these packages are required.  Currently, the `clang` compiler is used instead of GCC 5.3.1 to avoid a test failure.  The `swig` and `python-devel` packages are only required if you want to build the *hashdb* Python extension module.
 
 ## Download hashdb
     sudo dnf install git
@@ -22,13 +25,13 @@ Note: Currently, GCC 5.3.1 20151207 on FC23 does not pass all tests. Please use 
 
 ### Build as administrator
     sh bootstrap.sh
-    ./configure
+    ./configure CC=clang CXX=clang++
     ./make
     ./sudo make install
 
 ### Build as user
     sh bootstrap.sh
-    ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+    ./configure CC=clang CXX=clang++ --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
     make
     make install
 
