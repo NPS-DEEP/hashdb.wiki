@@ -41,7 +41,7 @@ Note: Currently, GCC 5.3.1 20151207 on FC23 does not pass all tests. Please use 
     make install
 
 ### Cross-compile for Windows
-**NOTE: In the future, Download the Windows installer instead of doing this.**
+**NOTE: In the future, you may download the Windows installer instead of doing this.**
 
 To build multiple configurations, use VPATH builds.  Build the Windows configuration under `win32/`:
 
