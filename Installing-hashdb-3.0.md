@@ -20,8 +20,15 @@ Not all of these packages are required.  Currently, the `clang` compiler is used
     git clone https://github.com/NPS-DEEP/hashdb.git
     cd hashdb
 
+## Select the hashdb 3.0 branch
+Until hashdb 3.0 is moved to the master branch, use the `new_hashdb_3.0` branch:
+
+    git checkout new_hashdb_3.0
+
 ## Build hashdb
 Note: Currently, GCC 5.3.1 20151207 on FC23 does not pass all tests. Please use another compiler, for example select clang by typing `configure CC=clang CXX=clang++`.  To run the test suite, type `make check`.
+
+Note: To build multiple configurations, use VPATH builds.  For a native build, use `mkdir build/`, `cd build`, `../configure`.  To cross-compile to Windows, use `mkdir win32`, `cd win32`, `mingw64-configure`.
 
 ### Build as administrator
     sh bootstrap.sh
