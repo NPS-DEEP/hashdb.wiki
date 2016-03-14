@@ -28,8 +28,6 @@ Until hashdb 3.0 is moved to the master branch, use the `new_hashdb_3.0` branch:
 ## Build hashdb
 Note: Currently, GCC 5.3.1 20151207 on FC23 does not pass all tests. Please use another compiler, for example select clang by typing `configure CC=clang CXX=clang++`.  To run the test suite, type `make check`.
 
-Note: To build multiple configurations, use VPATH builds.  For a native build, use `mkdir build/`, `cd build`, `../configure`.  To cross-compile to Windows, use `mkdir win32`, `cd win32`, `mingw64-configure`.
-
 ### Build as administrator
     sh bootstrap.sh
     ./configure CC=clang CXX=clang++
@@ -41,6 +39,25 @@ Note: To build multiple configurations, use VPATH builds.  For a native build, u
     ./configure CC=clang CXX=clang++ --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
     make
     make install
+
+### Cross-compile for Windows
+**NOTE: In the future, Download the Windows installer instead of doing this.**
+
+To build multiple configurations, use VPATH builds.  Build the Windows configuration under `win32/`:
+
+    mkdir win32
+    cd win32
+    mingw64-configure
+    make
+
+`make` will create the Windows installer.
+
+To keep configurations straight, you may wish to build your native Linux/Mac configuration under `build/`:
+
+    mkdir build
+    cd build
+    ../configure
+
 
 ## Running *hashdb*
 The following shell variable settings allow *hashdb* resources to be visible at the command prompt.  Please see output from `make install` to find your paths if they are different.  If you like, you might put these settings in your `~/.bashrc` file.
