@@ -1,5 +1,11 @@
 **hashdb** v3.0 is becoming available for Windows, Linux, and Mac platforms.  This guide describes installing **hashdb** to Fedora 23.  Windows and Macintosh instructions will be available soon.
 
+The following *hashdb* components are installed:
+
+  * The *hashdb* program.
+  * The *hashdb* C++ library
+  * The *hashdb* Python module
+
 # Fedora 23
 ## Setup
 Set up the build environment:
