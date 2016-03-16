@@ -9,8 +9,7 @@ To import hash and source data, open an import manager, for example `manager = i
 * `manager.insert_source_name(file_binary_hash, repository_name, filename)`
 * `manager.insert_source_data(file_binary_hash, filesize, file_type, nonprobative_count)`
 * `manager.insert_hash(binary_hash, file_binary_hash, file_offset, entropy, block_label)`
-* `error_message = manager.insert_hash_json(json_hash_string` - Returns "" on success.
-* `error_message = manager.insert_source_json(json_source_string)` - Returns "" on success.
+* `error_message = manager.insert_json(json_string)` - Insert hash or source.  Return "" on success.
 * `data_sizes = manager.sizes()`
 
 ### Scan
@@ -59,8 +58,7 @@ Import hashes.  Interfaces use lock for DB safety.  The destructor appends chang
 * `void insert_source_name(file_binary_hash, repository_name, filename)`
 * `void insert_source_data(file_binary_hash, filesize, file_type, nonprobative_count)` - change if different
 * `void insert_hash(binary_hash, file_binary_hash, file_offset, entropy, block_label)` - change if different
-* `std::string insert_hash_json(json_hash_string)` - return error_message or "" for no error
-* `std::string insert_source_json(json_source_string)` - return error_message or "" for no error
+* `std::string insert_json(json_string)` - insert hash or source, return error_message or "" for no error
 * `std::string sizes()` - return number of entries in LMDB databases
 * `~import_manager_t()` - append changes to change log at `hashdb_dir/log.dat`
 
