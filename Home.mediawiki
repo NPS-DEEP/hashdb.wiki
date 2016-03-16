@@ -6,7 +6,7 @@ Welcome to the hashdb wiki!
 * The '''hashdb''' library that allows other programs to create hash databases or scan for block hashes.  The '''hashdb''' scanner in '''bulk_extractor''' uses '''libhashdb''' to search for previously identified blocks of data.
 
 == Downloads ==
-The '''hashdb''' toolset is available for Windows, Linux, and Mac users, please see [[Installing hashdb]].  Files are available for download [http://digitalcorpora.org/downloads/hashdb here].
+'''hashdb''' is available for Windows, Linux, and Mac users, please see [[Installing hashdb]].  Files are available for download [http://digitalcorpora.org/downloads/hashdb here].
 
 == Documentation ==
 * '''[http://digitalcorpora.org/downloads/hashdb/hashdbUsersManual.pdf hashdb Users Manual]'''.
