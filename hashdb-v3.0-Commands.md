@@ -25,25 +25,11 @@ Import and export *hashdb* data.
 
 #### `import_json <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to import into.
-* `<hashdb.json>` The file to import from, in JSON format.  This file contains JSON lines, where each line provides source or hash data from the *hashdb*:
-  * Source data.  This defines information about a source.  For example `{"file_hash":"b9e7...", "filesize":8000, "file_type":"exe", "nonprobative_count":4, "name_pairs":["repository1","filename1","repo2","f2"]}`.  Fields are:
-    * `file_hash` The hexdigest of the source file containing the block hash.
-    * `filesize` The size, in bytes, of the source file.
-    * `file_type` A classification of what type of file the source file is.
-    * `nonprobative_count` The number of blocks in the source that are considered to be nonprobative.
-    * `name_pairs` An array of source name, filename pairs associated with this source.
-
-  * Block hash data.  This data defines information relating to one block hash.  For example `{"block_hash":"a7df...", "entropy":8, "block_label":"W", "source_offset_pairs":["b9e7...", 4096]}`.  Fields are:
-    * `block_hash` A block hash hexdigest.
-    * `entropy` The calculated entropy, scaled between 0 and 100, using an entropy calculation **TO BE DETERMINED**.  
-    * `block_label` A label describing the type of data within the block.  The block label may include information that it matched a whitelist database during import.  The `entropy` and `block_label` fields may be used together to estimate that a block might be nonprobative.
-    * `source_offset_pairs` An array of source file hash, source file offset pairs associated with this block hash.
+* `<hashdb.json>` The file to import from, in JSON format.  This file contains JSON lines, where each line provides source or hash data.  Please see [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data) for information on the format of the JSON source and hash data.
 
 #### `export_json <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to export.
-* `<hashdb.json>` The file to export to.
-
-Please see `import_json` for JSON syntax.
+* `<hashdb.json>` The file to export to.  Please see [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data) for information on the format of the JSON source and hash data.
 
 ### Database Manipulation
 These commands add hash and source information to a target database based on conditions.
@@ -67,35 +53,7 @@ Scan for hashes and report matches.
 Lines in `<hashes.txt>` contain hashes to scan for, formatted as `<forensic path> <tab> <hexdigest>`.  Lines starting with `#` are allowed as comment lines and are forwarded to scan output to provide context.
 
 When a hash match is found, the match is printed as `<forensic path> <tab> <hexdigest> <tab> <JSON text>`.
-Here is an example of `<JSON text>` formatted with spacing:
-
-    {
-      "entropy": 8,
-      "block_label": "W",
-      "source_list_id": 57,
-      "sources": [{
-        "file_hash": "f7035a...",
-        "filesize": 800,
-        "file_type": "exe",
-        "nonprobative_count": 2,
-        "name_pairs": ["repository1", "filename1", "repo2", "f2"]
-      }],
-      "source_offset_pairs": ["f7035a...", 0, "f7035a...", 512]
-    }
-
-The JSON text consists of:
-  * `entropy` The calculated entropy integer, scale and algorithm TBD.
-  * `block_label` A label describing the type of data within the block.
-  * `source_list_id` The source list ID which is a CRC of the associated source file hashes associated with the block hash.
-  * `sources` An array of source data for each source matching the hash, consiting of:
-    * `file_hash` The hexdigest of the source file containing the block hash.
-    * `filesize` The size, in bytes, of the source file.
-    * `file_type` A classification of what type of file the source file is.
-    * `nonprobative_count` The number of blocks in the source that are considered to be nonprobative.
-    * `name_pairs` An array of repository name, filename pairs associated with this source.
-  * `source_offset_pairs` An array of the source file hash, source file offset pairs associated with this block hash.
-
-To conserve space, *hashdb* internally caches matched hashes and sources and does not reprint hash and source information previously printed.  If source information has already been shown, the sources portion will be empty and will appear as `"sources":[]`.  If a hash has already been matched, `<JSON text>` will be empty.
+The JSON scan data is describe at [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data).
 
 #### `scan <hashdb.hdb> <hex block hash>`
 * `<hashdb.hdb>` The database to scan.
@@ -105,18 +63,21 @@ If the hash is found, `<JSON text>` will be printed as described above.
 
 ### Statistics
 #### `size <hashdb.hdb>`
-Displays sizes of the *hashdb* databases, for example `{"hash_data_store":0, "hash_store":0, "source_data_store":0, "source_id_store":0, "source_name_store":0}`.  The number of unique hashes stored is in `hash_data_store`.
+Displays sizes of the *hashdb* databases in JSON format, please see [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data).
+
 #### `sources <hashdb.hdb>`
-Displays source information for all sources, for example `{"file_hash":f7035a...", "filesize":800, "file_type":"exe", "nonprobative_count":8, "names":[{"repository_name":"repository1", "filename":"filename1"}]}`, plese see the `sources` portion of `<JSON text>` shown above.
+Displays source information for all sources, please see [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data).
+
 #### `histogram <hashdb.hdb>`
 Displays a histogram of hash frequency using JSON syntax.  The first line provides a summary.  The remaining lines show histogram information.
 #### `duplicates <hashdb.hdb> <number>`
-Shows every hash in the database that contains that number of duplicates in format `<hash hexdigest> <tab> <JSON text>`.  Please see above for format of `<JSON text>`.
+Shows every hash in the database that contains that number of duplicates in format `<hash hexdigest> <tab> <JSON text>`.  Please see [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data) Scan Data for JSON syntax.
+
 #### `hash table <hashdb.hdb> <hex file hash>`
-Shows every hash in the database that belongs to the source file identified by `<hex file hash>`.  Please see above for format of `<JSON text>`.
+Shows every hash in the database that belongs to the source file identified by `<hex file hash>`.  Please see [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data) Scan Data for JSON syntax.
 
 ### Performance Analysis
 #### `add random <hashdb.hdb> <count>`
-Add `<count>` hashes to the given database.  Timing values are stored under `<hashdb.hdb>` in file `progress.json`.
+Add `<count>` hashes to the given database.  Timing values are stored under `<hashdb.hdb>` in file `progress.json`. Please see [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data) Timestamp Data for JSON syntax. 
 #### `scan random <hashdb.hdb> <count>`
-Scan for `<count>` hashes to the given database.  Timing values are stored under `<hashdb.hdb>` in file `progress.json`.
+Scan for `<count>` hashes to the given database.  Timing values are stored under `<hashdb.hdb>` in file `progress.json`.  Please see [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data) Timestamp Data for JSON syntax.
