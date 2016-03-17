@@ -3,12 +3,8 @@ The *hashdb* Tool supports various commands for working with block hash data:
 Create a new *hashdb* database.
 
 #### `create [-b <block size>] [-s <sector size>] [-m <max ID offset pairs>] [-t <hash prefix bits:hash suffix bytes>] <hashdb.hdb>`
-* `<block size>` The data size hashed, in bytes, default 256.
-* `<sector size>` The number of bytes to increment when scanning or importing, default 256.
-* `<max ID offset pairs>` The maximum number of source ID and file offset pairs to store for a given hash, default 100,000.  Each pair identifies a location in a source where this hash is located.
-* `<hash prefix bits:hash suffix bytes>` An optimization to minimize scan lookup time and the size of the lookup data store, default 28:3.  The optimized hash store is dense and fast, but can have false positives.  False positives waste time as hashdb reads the slower hash data store and discovers that they are false.
-  * `hash prefix bits` is the number of bits of the hash prefix to use as the key in the store.  The idea is to select a value given the size of the database so that the average number of hashes with this prefix is slightly greater than 0, for example 20.  For example if you expect 5 billion hashes, you might select 28 because (5 billion)/(2^28)=18.6, which is near 20.
-  * `hash suffix bytes` is the number of bytes of the hash suffix to store in the set of values of hash suffixes for this hash key.  The idea is to store as few bytes as possible while minimizing false positives.  For example if you expect 5 billion hashes, you might select 3 bytes because (5 billion / (2^((28 prefix bits) + 8*(3 suffix bytes)))) = 5 billion / 2^52 = 0.00011% false positive rate, about 1 in 1 million.
+* `<block size>`, `<sector size>`, `<max ID offset pairs>`, and `<hash prefix bits:hash suffix bytes>` Please see [hashdb v3.0 Configuration Settings](hashdb v3.0 Configuration Settings).
+
 * `<hashdb.hdb>` The new block hash database to create.
 
 ### Import/Export
@@ -50,7 +46,7 @@ Scan for hashes and report matches.
 * `<hashdb.hdb>` The database to scan.
 * `<hashes.txt>` The file containing hashes to scan for.
 
-Lines in `<hashes.txt>` contain hashes to scan for, formatted as `<forensic path> <tab> <hexdigest>`.  Lines starting with `#` are allowed as comment lines and are forwarded to scan output to provide context.
+Lines in `<hashes.txt>` contain hashes to scan for, formatted as `<forensic path> <tab> <hexdigest>`.  Lines starting with `#` are comment lines and are forwarded to scan output to provide context.
 
 When a hash match is found, the match is printed as `<forensic path> <tab> <hexdigest> <tab> <JSON text>`.
 The JSON scan data is describe at [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data).
@@ -59,7 +55,8 @@ The JSON scan data is describe at [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data)
 * `<hashdb.hdb>` The database to scan.
 * `<hex block hash>` The block hash hexdigest to scan for.
 
-If the hash is found, `<JSON text>` will be printed as described above.
+When a hash match is found, the match is printed as `<forensic path> <tab> <hexdigest> <tab> <JSON text>`.
+The JSON scan data is describe at [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data).
 
 ### Statistics
 #### `size <hashdb.hdb>`
