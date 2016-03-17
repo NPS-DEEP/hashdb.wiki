@@ -1,5 +1,7 @@
 *hashdb* provides **C++** and **Python** interfaces for importing, scanning, and working with block hashes.
 
+For detail on JSON formats used, please see [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data).
+For detail on configuration settings, please see [hashdb v3.0 Configuration Settings](hashdb v3.0 Configuration Settings).
 ## Python
 Install Python module `hashdb` to use the *hashdb* Python interfaces.
 
