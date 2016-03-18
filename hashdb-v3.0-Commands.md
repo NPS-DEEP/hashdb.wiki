@@ -10,22 +10,36 @@ Create a new *hashdb* database.
 ### Import/Export
 Import and export *hashdb* data.
 
-#### `import [-r <repository name>] [-w <whitelist.hdb>] <hashdb.hdb> <import directory>`
+#### `import_dir [-r <repository name>] [-w <whitelist.hdb>] <hashdb.hdb> <import directory>`
+
+**NOTE: The `import_dir` command will not be available until Beta.**
+
 * `<repository name>` A repository name for uniquely distinguishing this import group.
 * `<whitelist.hdb>` Hashes matching these whitelist hashes are be annotated as such in their `block_label` field.
 * `<hashdb.hdb>` The hash database to import into.
 * `<import directory>` The source path to recursively import block hashes from.
 
+
+
 #### `import_tab [-r <repository name>] <hashdb.hdb> <tab.txt>`
 * Currently, the format of `<tab.txt>` is: `<file hexdigest> <tab> <block hash> <tab> <block offset>` where `<block offset>` is the 256-byte block number, starting at 1.  Block 1 is at offset 0, block 1 is at offset 256, etc.  This format is lacking in that it does not allow expressing all hash and source fields supported by *hashdb*.  **NOTE:** We may consider upgrading this NSRL syntax to use more fields or replacing it with the JSON format supported by the `import_json` and `export_json` commands.
 
-#### `import_json <hashdb.hdb> <hashdb.json>`
+#### `import <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to import into.
 * `<hashdb.json>` The file to import from, in JSON format.  This file contains JSON lines, where each line provides source or hash data.  Please see [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data) for information on the format of the JSON source and hash data.
 
-#### `export_json <hashdb.hdb> <hashdb.json>`
+#### `export <hashdb.hdb> <hashdb.json>`
 * `<hashdb.hdb>` The hash database to export.
 * `<hashdb.json>` The file to export to.  Please see [hashdb v3.0 JSON Data](hashdb v3.0 JSON Data) for information on the format of the JSON source and hash data.
+
+#### `import_dir [-r <repository name>] [-w <whitelist.hdb>] <hashdb.hdb> <import directory>`
+
+**NOTE: The `import_dir` command will not be available until Beta.**
+
+* `<repository name>` A repository name for uniquely distinguishing this import group.
+* `<whitelist.hdb>` Hashes matching these whitelist hashes are be annotated as such in their `block_label` field.
+* `<hashdb.hdb>` The hash database to import into.
+* `<import directory>` The source path to recursively import block hashes from.
 
 ### Database Manipulation
 These commands add hash and source information to a target database based on conditions.
