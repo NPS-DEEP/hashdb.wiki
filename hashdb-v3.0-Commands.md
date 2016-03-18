@@ -1,4 +1,5 @@
-The *hashdb* Tool supports various commands for working with block hash data:
+The *hashdb* Tool supports various commands for working with block hash data.  *hashdb* commands and parameters are shown below.  A quick reference sheet is also available [here](http://digitalcorpora.org/downloads/hashdb/experimental/hashdb_quick_reference.pdf).
+
 ### New Database
 Create a new *hashdb* database.
 
