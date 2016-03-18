@@ -22,3 +22,4 @@
     * `find_hash_count` only returns a match count and does not take time to parse match information into a data structure.
     * `find_approximate_hash_count` is fast because it does not read the hash information store when there is a match, but it can have false positives in its matching and in its count.
   * The Bloom filter has been removed in favor of the dense hash store.
+* The build process has been restructured to support parallel build trees (VPATH builds).  The goal is to support compiling to additional targets such as the ARM processor.
