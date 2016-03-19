@@ -5,7 +5,7 @@
 * Commands: [[hashdb v3.0 Commands]].
 * Commands quick-reference: [here](http://digitalcorpora.org/downloads/hashdb/experimental/hashdb_quick_reference.pdf).
 * JSON syntax used in commands and API: [[hashdb v3.0 JSON Data]].
-* *hashdb* configuration settings: [[hashdb v3.0 Configuration Settings]].
+* Configuration settings: [[hashdb v3.0 Configuration Settings]].
 * The **Python** and **C++** API reference: [[hashdb v3.0 API]].
 * Installing the pre-Alpha preview of *hashdb* v3.0: [[Installing hashdb 3.0]].
 
