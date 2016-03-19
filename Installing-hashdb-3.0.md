@@ -38,7 +38,7 @@ Until hashdb 3.0 is moved to the master branch, use the `new_hashdb_3.0` branch:
 Note: Currently, GCC 5.3.1 20151207 on FC23 does not pass all tests. Please use another compiler, for example select clang by typing `configure CC=clang CXX=clang++`.  To run the test suite, type `make check`.
 
 ### Build as administrator
-    sh bootstrap.sh
+    ./bootstrap.sh
     ./configure CC=clang CXX=clang++
     ./make
     ./sudo make install
