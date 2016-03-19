@@ -1,12 +1,18 @@
-**hashdb** v3.0 is becoming available for Windows, Linux, and Mac platforms.  This guide describes installing **hashdb** to Fedora 23.  Windows and Macintosh instructions will be available soon.
+A pre-Alpha preview of *hashdb* v3.0 is becoming available for Windows, Linux, and Mac platforms.
 
-The following *hashdb* components are installed:
+The following *hashdb* components are now available:
 
   * The *hashdb* program.
   * The *hashdb* C++ library
-  * The *hashdb* Python module
+  * The *hashdb* Python module (not Windows yet)
 
-# Fedora 23
+# Windows
+1. Uninstall any previous versions of *hashdb* and *bulk_extractor*.
+1. Download and install the pre-alpha *hashdb* and *bulk_extractor* Windows installers from [here](http://digitalcorpora.org/downloads/hashdb/experimental).  A compatible version of SectorScope is also available at this link.
+
+# Linux Flavors
+The syntax shown here is for Fedora 23.
+
 ## Setup
 Set up the build environment:
 
@@ -78,6 +84,11 @@ The following shell variable settings allow *hashdb* resources to be visible at 
 
 
 # Mac
-We recommend using MacPorts:
+Homebrew:
+
+    ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+MacPorts:
 
     sudo port install autoconf automake pkgconfig
+
