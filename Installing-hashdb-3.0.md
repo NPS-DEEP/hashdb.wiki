@@ -26,7 +26,6 @@ Set up the build environment:
 Not all of these packages are required.  Currently, the `clang` compiler is used instead of GCC 5.3.1 to avoid a test failure.  The `swig` and `python-devel` packages are only required if you want to build the *hashdb* Python extension module.
 
 ## Download hashdb
-    sudo dnf install git
     git clone https://github.com/NPS-DEEP/hashdb.git
     cd hashdb
 
