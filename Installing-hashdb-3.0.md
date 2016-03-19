@@ -1,10 +1,8 @@
-A pre-Alpha preview of *hashdb* v3.0 is becoming available for Windows, Linux, and Mac platforms.
-
-The following *hashdb* components are now available:
+A pre-Alpha preview of *hashdb* v3.0 is now available for Windows, Linux, and Mac platforms.  *hashdb* v3.0 provides the following components:
 
   * The *hashdb* program.
   * The *hashdb* C++ library
-  * The *hashdb* Python module (not Windows yet)
+  * The *hashdb* Python module (not available on Windows yet)
 
 # Windows
 1. Uninstall any previous versions of *hashdb* and *bulk_extractor*.
@@ -51,25 +49,6 @@ Note: Currently, GCC 5.3.1 20151207 on FC23 does not pass all tests. Please use 
     ./configure CC=clang CXX=clang++ --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
     make
     make install
-
-### Cross-compile for Windows
-**NOTE: In the future, you may download the Windows installer instead of doing this.**
-
-To build multiple configurations, use VPATH builds.  Build the Windows configuration under `win32/`:
-
-    mkdir win32
-    cd win32
-    mingw64-configure
-    make
-
-`make` will create the Windows installer.
-
-To keep configurations straight, you may wish to build your native Linux/Mac configuration under `build/`:
-
-    mkdir build
-    cd build
-    ../configure
-
 
 ## Running *hashdb*
 The following shell variable settings allow *hashdb* resources to be visible at the command prompt.  Please see output from `make install` to find your paths if they are different.  If you like, you might put these settings in your `~/.bashrc` file.
