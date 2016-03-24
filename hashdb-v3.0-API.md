@@ -111,23 +111,3 @@ The following data types are defined.
 * `source_name_t: typedef pair<repository_name, fillename> source_name_t`
 * `source_names_t: typedef set<source_name_t> source_names_t`
 
-
-
-
-
-
-
-
-
-
-
-
-
-Import hashes.  Interfaces use lock for DB safety.  The destructor appends changes to change log.
-#### import_manager_t(hashdb_dir, cmd)
-Create a manager for importing hash and source information.  For example `manager = import_manager_t("hashdb.hdb", "create my DB")`.
-#### insert_source_name(file_binary_hash, repository_name, filename)
-Provide a repository name and filename for a source.  For example `manager.insert_source_name(file_binary_hash, "group A", "picture.jpg)"`.
-#### void insert_source_data(file_binary_hash, filesize, file_type, nonprobative_count)
-
- - change if different
