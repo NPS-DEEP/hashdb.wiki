@@ -2,6 +2,7 @@
 
 ### Recommended links:
 * New in *hashdb* v3.0: [[hashdb v3.0 Release Notes (DRAFT)]].
+* *hashdb* v3.0 Users Manual (DRAFT): [here](http://digitalcorpora.org/downloads/hashdb/experimental/hashdb_um.pdf).
 * Commands: [[hashdb v3.0 Commands]].
 * Commands quick-reference: [here](http://digitalcorpora.org/downloads/hashdb/experimental/hashdb_quick_reference.pdf).
 * JSON syntax used in commands and API: [[hashdb v3.0 JSON Data]].
