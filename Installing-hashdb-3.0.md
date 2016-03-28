@@ -9,7 +9,15 @@ A pre-Alpha preview of *hashdb* v3.0 is now available for Windows, Linux, and Ma
 1. Download and install the pre-alpha *hashdb* and *bulk_extractor* Windows installers from [here](http://digitalcorpora.org/downloads/hashdb/experimental).  A compatible version of SectorScope is also available at this link.
 
 # Linux Flavors
-The syntax shown here is for Fedora 23.
+The syntax shown here is for Fedora 23.  Several *hashdb* components may be built, depending on how much you have installed:
+
+* The *hashdb* C++ library, the *hashdb* program, and **test set 1** for LMDB components are always built.
+* The Python **test set 2** for the *hashdb* program, if Python is installed.
+* Python bindings and **test set 3** for Python bindings, for Linux, if Python and SWIG are installed.
+* Windows installer if the MingGW cross-compiler environment is set up.
+* Python bindings for Windows is still underway.
+
+Once configured, please run `make check` to verify that all three of the test sets ran successfully.  If a test set is unexpectedly missing, please inspect output from running the configure script for warnings about missing packages.
 
 ## Setup
 Set up the build environment:
