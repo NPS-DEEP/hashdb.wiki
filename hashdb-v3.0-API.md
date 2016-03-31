@@ -62,6 +62,8 @@ Import hashes.  Interfaces use lock for DB safety.  The destructor appends chang
 * `void insert_hash(binary_hash, file_binary_hash, file_offset, entropy, block_label)` - change if different
 * `std::string insert_json(json_string)` - insert hash or source, return error_message or "" for no error
 * `std::string sizes()` - return number of entries in LMDB databases
+* `size_t size_hashes()` - return number of hash records in the database, which is typically more than the number of source, offset pairs in the database
+* `size_t size_sources()` - return number of sources
 * `~import_manager_t()` - append changes to change log at `hashdb_dir/log.dat`
 
 ### Scan
