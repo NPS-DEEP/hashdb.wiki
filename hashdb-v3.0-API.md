@@ -101,6 +101,8 @@ Provide timestamp support.
 * `extern C char* version()` - Return the hashdb version.
 * `bool create_hashdb(hashdb_dir, settings, &error_message)` - Create a hash database given settings.  Return true and "" else false and reason for failure.
 * `bool read_settings(hashdb_dir, &settings, &error_message)` - Query settings else false and reason for failure.
+* `binary_string = hex_to_bin(hex_string)`
+* `hex_string = bin_to_hex(binary_string)`
 * `print_enviornment(command_line_string, &ostream)` - print command and environment to output stream. - this interface may be removed.
 * `import_recursive_dir(hashdb_dir, whitelist_dir, min_entropy, max_entropy, repository_name, import_path)` - import from path to hashdb
 
