@@ -42,14 +42,15 @@ and then install autoconf, automake, and pkgconfig.
 ### Mac using MacPorts
     sudo port install autoconf automake pkgconfig
 
-## Download *hashdb* from .tar.gz
+## Download *hashdb*
+### Download *hashdb* from .tar.gz
 Please download and unzip the latest .tar.gz hashdb distribution tarball available here. For example type:
 
     wget http://digitalcorpora.org/downloads/hashdb/hashdb-x.x.x.tar.gz
     tar -xvf hashdb-x.x.x.tar.gz
 
-## Download *hashdb* from GitHub
-Developers may wish to build the latest source from GitHub.  Clone *hashdb* and run `bootstrap.sh`:
+### Download *hashdb* from GitHub
+Alternatively, developers may wish to build the latest source from GitHub.  Clone *hashdb* and run `bootstrap.sh`:
 
     git clone https://github.com/NPS-DEEP/hashdb.git
     cd hashdb
