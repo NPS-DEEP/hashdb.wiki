@@ -1,64 +1,75 @@
-A pre-Alpha preview of *hashdb* v3.0 is now available for Windows, Linux, and Mac platforms.  *hashdb* v3.0 provides the following components:
-
-  * The *hashdb* program.
-  * The *hashdb* C++ library
-  * The *hashdb* Python module (not available on Windows yet)
+*hashdb* v3.0-Alpha is now available for Windows, Linux, and Mac platforms.  *hashdb* v3.0 provides the *hashdb* program as well as the *hashdb* Python module and C++ library components.
 
 # Windows
-1. Uninstall any previous versions of *hashdb* and *bulk_extractor*.
-1. Download and install the pre-alpha *hashdb* and *bulk_extractor* Windows installers from [here](http://digitalcorpora.org/downloads/hashdb/experimental).  A compatible version of SectorScope is also available at this link.
+1. Uninstall any previous version of *hashdb*.
+1. Download and install the *hashdb* and *bulk_extractor* Windows installers from [here](http://digitalcorpora.org/downloads/hashdb/experimental).  A compatible version of SectorScope is also available at this link.
 
 # Linux Flavors
-The syntax shown here is for Fedora 23.  Several *hashdb* components may be built, depending on how much you have installed:
+*hashdb* is expected to be compatible with several Linux flavors.  Steps are shown to configure, build, and install *hashdb*.
 
-* The *hashdb* C++ library, the *hashdb* program, and test set 1 for testing LMDB components are always built.
-* The Python test set 2 for testing the *hashdb* program, if Python is installed.
-* Python bindings and test set 3 for testing Python bindings, for Linux, if Python and SWIG are installed.
-* The Windows installer if the MingGW cross-compiler environment is set up.
-* Python bindings for Windows is still underway.
-
-Once configured, please run `make check` to verify that all three of the test sets ran successfully.  If a test set is unexpectedly missing, please inspect output from running the configure script for warnings about missing packages.
+Once configured, you may wish to run `make check` to check that various components are installed and pass tests.  There are three test sets: 1) basic tests, 2) Python tests, and 3) Python interface tests.  Python tests will not run if Python is not installed.  Python interface tests will not run if Python-devel and SWIG are not installed or when cross-compiling to Windows.
 
 ## Setup
+### Fedora 23 Setup
 Set up the build environment:
 
     sudo dnf update
     sudo dnf groupinstall development-tools
-    sudo dnf install libtool
     sudo dnf install gcc-c++
-    sudo dnf install clang
     sudo dnf install openssl-devel
     sudo dnf install swig
     sudo dnf install python-devel
+    sudo dnf install libtool
 
-Not all of these packages are required.  Currently, the `clang` compiler is used instead of GCC 5.3.1 to avoid a test failure.  The `swig` and `python-devel` packages are only required if you want to build the *hashdb* Python extension module.
+The `swig` and `python-devel` packages are only required if you want to build the *hashdb* Python extension module.  `libtool` is only required for developers who build from GitHub source.
 
-## Download hashdb
+### Fedora 20, Ubuntu:
+    sudo yum update
+    sudo yum groupinstall development-tools
+    sudo yum install openssl-devel
+    sudo yum install gcc-c++
+
+### RHEL, CentOS:
+    sudo yum update
+    sudo yum gropuinstall development tools
+    sudo yum install openssl-devel
+
+### Mac using Homebrew
+    ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+and then install autoconf, automake, and pkgconfig.
+
+### Mac using MacPorts
+    sudo port install autoconf automake pkgconfig
+
+## Download *hashdb* from .tar.gz
+Please download and unzip the latest .tar.gz hashdb distribution tarball available here. For example type:
+
+    wget http://digitalcorpora.org/downloads/hashdb/hashdb-x.x.x.tar.gz
+    tar -xvf hashdb-x.x.x.tar.gz
+
+## Download *hashdb* from GitHub
+Developers may wish to build the latest source from GitHub.  Clone *hashdb* and run `bootstrap.sh`:
+
     git clone https://github.com/NPS-DEEP/hashdb.git
     cd hashdb
-
-## Select the hashdb 3.0 branch
-Until hashdb 3.0 is moved to the master branch, use the `new_hashdb_3.0` branch:
-
-    git checkout new_hashdb_3.0
+    ./bootstrap.sh
 
 ## Build hashdb
-Note: Currently, GCC 5.3.1 20151207 on FC23 does not pass all tests. Please use another compiler, for example select clang by typing `configure CC=clang CXX=clang++`.  To run the test suite, type `make check`.
-
 ### Build as administrator
     ./bootstrap.sh
-    ./configure CC=clang CXX=clang++
+    ./configure
     ./make
     ./sudo make install
 
 ### Build as user
     sh bootstrap.sh
-    ./configure CC=clang CXX=clang++ --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
+    ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
     make
     make install
 
 ## Running *hashdb*
-The following shell variable settings allow *hashdb* resources to be visible at the command prompt.  Please see output from `make install` to find your paths if they are different.  If you like, you might put these settings in your `~/.bashrc` file.
+The system `PATH` and `PYTHONPATH` system variables may need to be set to allow *hashdb* resources to be visible at the command prompt.  Please see output from `make install` to find your paths if they are different.  If you like, you might put these settings in your `~/.bashrc` file.
 
 ### When installed as administrator
 * The *hashdb* tool should automatically be accessible.
@@ -67,14 +78,3 @@ The following shell variable settings allow *hashdb* resources to be visible at 
 ### When installed as user
 * The *hashdb* tool can be made available by typing `export PATH=$HOME/local/bin:$PATH`.  
 * The *hashdb.py* interface can be made available by typing `export PYTHONPATH=~/local/lib/python2.7/site-packages:~/local/lib64/python2.7/site-packages`, which provides access the installed `python.py` and `_python.so` resources, respectively.
-
-
-# Mac
-Homebrew:
-
-    ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-
-MacPorts:
-
-    sudo port install autoconf automake pkgconfig
-
