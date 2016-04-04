@@ -17,6 +17,7 @@ Set up the build environment:
     sudo dnf groupinstall development-tools
     sudo dnf install gcc-c++
     sudo dnf install openssl-devel
+    sudo dnf install libewf-devel
     sudo dnf install swig
     sudo dnf install python-devel
     sudo dnf install libtool
@@ -64,7 +65,7 @@ Alternatively, developers may wish to build the latest source from GitHub.  Clon
     ./sudo make install
 
 ### Build as user
-    sh bootstrap.sh
+    ./bootstrap.sh
     ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
     make
     make install
@@ -102,3 +103,17 @@ To keep configurations straight, you may wish to build your native Linux/Mac con
     mkdir build
     cd build
     ../configure
+
+## Compiling *bulk_extractor* to include *hashdb*
+
+1. Build and install *hashdb*
+1. Install additional packages: `flex libxml2-devel tre-devel afflib-devel sqlite-devel`
+1. Obtain and bootstrap the latest bulk_extractor from GitHub:
+
+        git clone --recursive https://github.com/simsong/bulk_extractor.git
+        cd bulk_extractor
+        sh bootstrap.sh
+
+1. Then run `configure`, `make`, `make install` as shown for hashdb.
+
+For further detail, please see [[https://github.com/simsong/bulk_extractor/wiki/Installing-bulk_extractor]].
