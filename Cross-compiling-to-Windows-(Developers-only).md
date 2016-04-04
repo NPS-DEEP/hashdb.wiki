@@ -1,4 +1,4 @@
-**NOTE: Users should download a pre-built Windows installer instead of doing this.**
+**NOTE: For Developers only -- Users should download a pre-built Windows installer instead of doing this.**
 
 Run this setup script to set up a Fedora 23 system to cross-compile *hashdb*:
 
