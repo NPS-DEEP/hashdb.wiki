@@ -106,8 +106,8 @@ To keep configurations straight, you may wish to build your native Linux/Mac con
 
 ## Compiling *bulk_extractor* to include *hashdb*
 
-1. Build and install *hashdb*
-1. Install additional packages: `flex libxml2-devel tre-devel afflib-devel sqlite-devel`
+1. Build and install *hashdb*.
+1. Install additional packages: `flex libxml2-devel tre-devel afflib-devel sqlite-devel`.
 1. Obtain and bootstrap the latest bulk_extractor from GitHub:
 
         git clone --recursive https://github.com/simsong/bulk_extractor.git
