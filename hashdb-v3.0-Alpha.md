@@ -3,7 +3,7 @@
 ### Still needed for the v3.0 release:
 * Built-in Import and Scan capability so *hashdb* can run without **bulk_extractor**:
     * Import: Implement the `import_dir` command and API to import hashes from files in a directory.
-    * Scan: Implement the `scan` command and API to scan hashes from a media image or file.
+    * Scan: Implement the `scan_image` command and API to scan hashes from a media image or file.
 * Write the hasher (unthreaded) and integrate it into the import and scan functions.
 * Make the hasher threaded.
 * Add performance optimizations: prefetch thread, SEC_LARGE_PAGES in LMDB.
