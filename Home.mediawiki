@@ -27,6 +27,6 @@ Welcome to the hashdb wiki!
 * [http://github.com/simsong/bulk_extractor/wiki bulk_extractor]
 * [[License|License]]
 == Contacts ==
-* Developer: bdallen@nps.edu.
+* Developer: Bruce Allen bdallen nps edu.
 * Bulk Extractor Users Group: [[http://groups.google.com/group/bulk_extractor-users]].
 __NOTOC__
