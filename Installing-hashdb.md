@@ -28,12 +28,14 @@ The `swig` and `python-devel` packages are only required if you want to build th
     sudo yum update
     sudo yum groupinstall development-tools
     sudo yum install openssl-devel
+    sudo yum install libewf-devel
     sudo yum install gcc-c++
 
 ### RHEL, CentOS:
     sudo yum update
     sudo yum gropuinstall development tools
     sudo yum install openssl-devel
+    sudo yum install libewf-devel
 
 ### Mac using Homebrew
     ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
