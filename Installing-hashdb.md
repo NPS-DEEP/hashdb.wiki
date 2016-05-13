@@ -10,7 +10,7 @@
 Once configured, you may wish to run `make check` to check that various components are installed and pass tests.  There are three test sets: 1) basic tests, 2) Python tests, and 3) Python interface tests.  Python tests will not run if Python is not installed.  Python interface tests will not run if Python-devel and SWIG are not installed or when cross-compiling to Windows.
 
 ## Setup
-### Fedora 23 Setup
+### Fedora 23
 Set up the build environment:
 
     sudo dnf update
@@ -24,7 +24,10 @@ Set up the build environment:
 
 The `swig` and `python-devel` packages are only required if you want to build the *hashdb* Python extension module.  `libtool` is only required for developers who build from GitHub source.
 
-### Fedora 20, Ubuntu:
+### Ubuntu 16.0.4 LTS x64
+    sudo apt-get install autoconf build-essential libssl-dev libtool-bin python-dev swig libewf-dev
+
+### Fedora 20:
     sudo yum update
     sudo yum groupinstall development-tools
     sudo yum install openssl-devel
