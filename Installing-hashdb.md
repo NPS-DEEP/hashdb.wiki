@@ -64,13 +64,11 @@ Alternatively, developers may wish to build the latest source from GitHub.  Clon
 
 ## Build hashdb
 ### Build as administrator
-    ./bootstrap.sh
     ./configure
     ./make
     ./sudo make install
 
 ### Build as user
-    ./bootstrap.sh
     ./configure --prefix=$HOME/local/ --exec-prefix=$HOME/local CPPFLAGS=-I$HOME/local/include/ LDFLAGS=-L$HOME/local/lib
     make
     make install
