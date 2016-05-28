@@ -1,17 +1,22 @@
-*hashdb* v3.0 Alpha is now available.
+*hashdb* v3.0 Alpha 4 is now available.
+### Added in Alpha 4:
+* `ingest`, `scan_image`, and `read_bytes` interfaces are implemented, removing the requirement for **bulk_extractor**.
+* Block entropy is now calculated.
+* a `zero_count` field is added for tracking the number of source blocks containing bytes of all zeros.
 
 ### Still needed for the v3.0 release:
-* Built-in Import and Scan capability so *hashdb* can run without **bulk_extractor**:
-    * Import: Implement the `import_dir` command and API to import hashes from files in a directory.
-    * Scan: Implement the `scan_image` command and API to scan hashes from a media image or file.
+* `scan_image` and `ingest` commands do not recursively decompress and ingest source data, for example `.zip` content.
+* An option may be provided to enable/disable the following capabilities:
+    * Calculating block label flags.
+    * Calculating entropy.
+    * Recursively decompressing and reprocessing data such as `.zip` content.
+* More serial file image types may or may not be supported, such as `.001`, `.000`, and `.001.vmdk`.
 * The `scan_stream()` Python interface fails on Windows because the file descriptor gets dropped.  For now, on Windows, use `scan_stream_f()` instead.
+* Port to Macintosh.
 * Python bindings for Macintosh.
-* Write the hasher (unthreaded) and integrate it into the import and scan functions.
-* Make the hasher threaded.
-* Add performance optimizations: prefetch thread, SEC_LARGE_PAGES in LMDB.
-* Evaluate API usability.  Consider adding pipes to improve Python flow.
+* May or may not add performance optimizations: prefetch thread, SEC_LARGE_PAGES in LMDB.
 * Run more tests.
-* Users Manual.
+* Proofread the Users Manual.
 
 ### Recommended links:
 * *hashdb* v3.0 Users Manual (DRAFT): [here](http://digitalcorpora.org/downloads/hashdb/hashdb_um.pdf) covering topics including:
