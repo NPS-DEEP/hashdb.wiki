@@ -18,6 +18,7 @@ Set up the build environment:
     sudo dnf install gcc-c++
     sudo dnf install openssl-devel
     sudo dnf install libewf-devel
+    sudo dnf install zlib-devel
     sudo dnf install swig
     sudo dnf install python-devel
     sudo dnf install libtool
@@ -25,13 +26,14 @@ Set up the build environment:
 The `swig` and `python-devel` packages are only required if you want to build the *hashdb* Python extension module.  `libtool` is only required for developers who build from GitHub source.
 
 ### Ubuntu 16.0.4 LTS x64
-    sudo apt-get install autoconf build-essential libssl-dev libtool-bin python-dev swig libewf-dev
+    sudo apt-get install autoconf build-essential libssl-dev libtool-bin python-dev swig libewf-dev zlib-dev
 
 ### Fedora 20:
     sudo yum update
     sudo yum groupinstall development-tools
     sudo yum install openssl-devel
     sudo yum install libewf-devel
+    sudo yum install zlib-devel
     sudo yum install gcc-c++
 
 ### RHEL, CentOS:
@@ -39,6 +41,7 @@ The `swig` and `python-devel` packages are only required if you want to build th
     sudo yum gropuinstall development tools
     sudo yum install openssl-devel
     sudo yum install libewf-devel
+    sudo yum install zlib-devel
 
 ### Mac using Homebrew
     ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
