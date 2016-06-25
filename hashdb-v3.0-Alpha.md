@@ -12,11 +12,12 @@
     * Recursively decompressing and reprocessing data such as `.zip` content.
 * A scan_image option is provided to disable capability:
     * Recursively decompressing and reprocessing data such as `.zip` content.
+* We will not add performance optimizations: prefetch thread, SEC_LARGE_PAGES in LMDB.
+
 ### Still needed for the v3.0 release:
 * More serial file image types may or may not be supported, such as `.001`, `.000`, and `.001.vmdk`.
 * Port to Macintosh.
 * Python bindings for Macintosh.
-* Will not add performance optimizations: prefetch thread, SEC_LARGE_PAGES in LMDB.
 * Run more tests.
 * Proofread the Users Manual.
 
