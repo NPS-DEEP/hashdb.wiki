@@ -1,20 +1,22 @@
-*hashdb* v3.0 Alpha 4 is now available.
-### Added in Alpha 4:
+*hashdb* v3.0 Alpha 6 is now available.
+### Added recently:
+* Recursive decompression, but only zip is in place, need gzip, base64.
+* scan_stream is reworked.  It is now compatible with Windows.
 * `ingest`, `scan_image`, and `read_bytes` interfaces are implemented, removing the requirement for **bulk_extractor**.
-* Block entropy is now calculated.
+* Block entropy is now calculated.  There is no entropy scaling.  Entropy is now a float instead of an integer.
 * a `zero_count` field is added for tracking the number of source blocks containing bytes of all zeros.
-
-### Still needed for the v3.0 release:
-* `scan_image` and `ingest` commands do not recursively decompress and ingest source data, for example `.zip` content.
-* An option may be provided to enable/disable the following capabilities:
+* Now, bytes of all zero are skipped instead of bytes of all the same value.
+* An ingest option is provided to disable capability:
     * Calculating block label flags.
     * Calculating entropy.
     * Recursively decompressing and reprocessing data such as `.zip` content.
+* A scan_image option is provided to disable capability:
+    * Recursively decompressing and reprocessing data such as `.zip` content.
+### Still needed for the v3.0 release:
 * More serial file image types may or may not be supported, such as `.001`, `.000`, and `.001.vmdk`.
-* The `scan_stream()` Python interface fails on Windows because the file descriptor gets dropped.  For now, on Windows, use `scan_stream_f()` instead.
 * Port to Macintosh.
 * Python bindings for Macintosh.
-* May or may not add performance optimizations: prefetch thread, SEC_LARGE_PAGES in LMDB.
+* Will not add performance optimizations: prefetch thread, SEC_LARGE_PAGES in LMDB.
 * Run more tests.
 * Proofread the Users Manual.
 
