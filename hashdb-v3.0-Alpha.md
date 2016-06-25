@@ -15,6 +15,7 @@
 * We will not add performance optimizations: prefetch thread, SEC_LARGE_PAGES in LMDB.
 
 ### Still needed for the v3.0 release:
+* Add gzip and base64 decompression capability.
 * More serial file image types may or may not be supported, such as `.001`, `.000`, and `.001.vmdk`.
 * Port to Macintosh.
 * Python bindings for Macintosh.
