@@ -44,9 +44,17 @@ The `swig` and `python-devel` packages are only required if you want to build th
     sudo yum install zlib-devel
 
 ### Mac using Homebrew
+Install Homebrew:
+
     ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
-and then install autoconf, automake, and pkgconfig.
+Install dependencies:
+
+    brew install libtool
+    brew install autoconf
+    brew install automake
+    brew install gcc
+    brew install libewf
 
 ### Mac using MacPorts
     sudo port install autoconf automake pkgconfig
