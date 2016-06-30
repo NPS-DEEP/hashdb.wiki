@@ -55,10 +55,19 @@ Install dependencies:
     brew install automake
     brew install gcc
     brew install libewf
+    brew install openssl
+
+When running `make`, the build environment may not be able to find the compiler or packages.
 
 To select GCC:
 
     ./configure CC=g++-6 CXX=gcc-6
+
+If `openssl/evp.h` cannot be found and for example openssl is at `/usr/bin/openssl` but you need `/usr/local/include/openssl`, try helping Brew as follows, verifying the path before and after:
+
+    which openssl
+    brew link openssl --force
+    which openssl
 
 ### Mac using MacPorts
     sudo port install autoconf automake pkgconfig
