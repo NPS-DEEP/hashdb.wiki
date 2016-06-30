@@ -56,6 +56,10 @@ Install dependencies:
     brew install gcc
     brew install libewf
 
+To select GCC:
+
+    ./configure CC=g++-6 CXX=gcc-6
+
 ### Mac using MacPorts
     sudo port install autoconf automake pkgconfig
 
