@@ -35,7 +35,40 @@ This page attempts to document this transition, is subject to change, and may be
 * `insert_source_name` same.
 * `insert_source_data` same.
 * `insert_hash(block_hash, file_hash, file_offset, entropy, block_label)` -> `insert_hash(block_hash, file_hash, set<file offset>, entropy, block_label)`
-* `import_json`: the `source_offset_pairs` portion of JSON output changes to `source_offsets`:
+* `import_json`: The `file_hash` syntax stays the same.  The `block_hash` syntax changes: the `source_offset_pairs` portion changes to `source_offsets`:
+
+        {
+          "block_hash": "c313ac...",
+          "entropy": 2.5,
+          "block_label": "W",
+          "source_offset_pairs": ["b9e7...", 0, "b9e7...", 4096]
+        }
+
+    changes to
+
+        {
+          "block_hash": "c313ac...",
+          "entropy": 2.5,
+          "block_label": "W",
+          "source_offsets": ["b9e7...", [0, 4096]]
+        }
+
+* `size()`, `size_hashes()`, `size_sources()` are unchanged.
+
+# Scan manager
+
+* type: `struct source_offset_t { file_hash, set<file offset> }`
+* type: `typedef set<source_offset_t> source_offsets_t`
+* `find_hash`: `bool find_hash(block_hash, entropy, block_label, &source_offset_pairs)` -> `bool find_hash(block_hash, entropy, block_label, &source_offsets)`
+* `export_hash_json`: the `source_offset_pairs` portion of JSON output changes to `source_offsets`, see `block_hash` in `import_json`.
+* `export_source_json`: Unchanged.
+* `find_hash_count`: `size_t find_hash_count(block_hash)` -> `void find_hash_count(block_hash, count, num_sources)`
+* `find_estimated_hash_count`: `size_t find_approximate_hash_count(block_hash)` -> `size_t find_estimated_hash_count(block_hash)` where returned value now is not logarithmic and is not truncated by max `m`.
+* `find_source_data`: Unchanged.
+* `find_source_names`: Unchanged.
+* `find_hash_json`: `string find_hash_json(mode, block_hash)`: Some JSON modes and JSON output change:
+
+    `EXPANDED` mode: The `source_offset_pairs` portion of JSON output changes to `source_offsets`:
 
         {
           "block_hash": "c313ac...",
@@ -71,31 +104,12 @@ This page attempts to document this transition, is subject to change, and may be
         "source_offsets": ["f7035a...", [0, 512]]
         }
 
-    The source and hash optimizations in expanded optimized mode are unchanged.
-* `size()`, `size_hashes()`, `size_sources()` are unchanged.
+    `EXPANDED_OPTIMIZED`: See `EXPANDED`.  The source and hash optimizations are the same as before.
 
-# Scan manager
+    `COUNT_ONLY`: Additional `num_sources` field is added, for example:
 
-* type: `struct source_offset_t { file_hash, set<file offset> }`
-* type: `typedef set<source_offset_t> source_offsets_t`
-* `find_hash`: `bool find_hash(block_hash, entropy, block_label, &source_offset_pairs)` -> `bool find_hash(block_hash, entropy, block_label, &source_offsets)`
-* `export_hash_json`: the `source_offset_pairs` portion of JSON output changes to `source_offsets`:
+        { "block_hash": "c313ac...", "count": 10, "num_sources": 2 }
 
-        {
-          "block_hash": "c313ac...",
-          "entropy": 2.5,
-          "block_label": "W",
-          "source_offset_pairs": ["b9e7...", 0, "b9e7...", 4096]
-        }
+    `APPROXIMATE_COUNT` renames to `ESTIMATED_COUNT`.  JSON output is unchanged.
 
-    changes to
-
-        {
-          "block_hash": "c313ac...",
-          "entropy": 2.5,
-          "block_label": "W",
-          "source_offsets": ["b9e7...", [0, 4096]]
-        }
-
-* `export_source_json`: Unchanged.
-* `find_hash_count`: `size_t find_hash_count(block_hash)` -> `void find_hash_count(block_hash, count, num_sources)`
+* `first_hash`, `next_hash`, `first_source`, `next_source`, `size`, `size_hashes`, `size_sources` unchanged.
