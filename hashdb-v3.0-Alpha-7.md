@@ -1,19 +1,19 @@
-*hashdb* alpha7 supports tracking count fields applied to a stored hash even when the maximum count for the hash has been reached.  Alpha6 provided an `approximate_count` field, but it stopped growing when max count has been reached.  Here is a summary of changes:
+*hashdb* alpha7 supports tracking count fields applied to a stored hash even when the maximum count for the hash has been reached.  Alpha6 provided an `approximate_count` field, but it was unacceptable because it would stop growing when max count had been reached.  Here is a summary of changes:
 
 * *hashdb* JSON and API interfaces change.
-* A maximum number of source offsets that can be stored for a source for a given hash is imposed.
-* `approximate_count` is replaced with `estimated_count`.
-* `count` is split into `count` - total count of source and offset references, and `num_sources` - number of sources.
+* Now a maximum number of 1,000 source offsets can be stored for a source for a given hash.  If a source is imported and it has over 1,000 identical blocks, no more than 1,000 of them can be stored.
+* `approximate_count` is replaced with `estimated_count`.  This value is expected to be correct.  It can be wrong on a partial-hash-value collision.  It might be able to become wrong during database manipulation commands.
+* `count` is split into `count` - total count of (source, offset) tuple references, and `num_sources` - number of sources.
 
-This page attempts to document this transition, is subject to change, and may be deleted once alpha7 is in place.  Feedback on variable names, etc. is encouraged.
+This page attempts to document the transition to alpha7, is subject to change, and may be deleted once alpha7 is in place.  Feedback on variable names, etc. is encouraged.
 
 # LMDB hash data manager (below libhashdb)
+This manager is used by libhashdb, is below libhashdb, and is not visible at the *hashdb* interface.
 
 * type: `source_id_offset_t`: `struct source_id_offset_t { source_id, set<file offset> }`
 * type: `source_id_offsets_t`: `typedef set<source_id_offset_t> source_id_offsets_t`
 * rename `binary_hash` to `block_hash`
 * constructor: `max_id_offset_pairs` -> `max_count` and `max_count_per_source`
-
 * `find`: `bool find(block_hash, &entropy, &block_label, &id_offset_pairs)` -> `bool find(block_hash, &entropy, &block_label, &source_id_offsets_t)`
 * `find_count`: `size_t find_count(block_hash)` -> `void find_count(block_hash, &count, &num_sources)`
 * `insert`: `size_t insert(block_hash, source_id, file_offset, entropy, block_label, &changes)` -> `size_t insert(block_hash, file_hash, set<file offset>, entropy, block_label, &changes)`
