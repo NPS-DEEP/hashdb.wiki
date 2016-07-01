@@ -67,3 +67,4 @@ This page attempts to document this transition, is subject to change, and may be
         }
 
     The source and hash optimizations in expanded optimized mode stay the same.
+* `size()`, `size_hashes()`, `size_sources()` stay the same.
