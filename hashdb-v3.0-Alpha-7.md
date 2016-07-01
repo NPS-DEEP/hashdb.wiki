@@ -113,3 +113,6 @@ This page attempts to document this transition, is subject to change, and may be
     `APPROXIMATE_COUNT` renames to `ESTIMATED_COUNT`.  JSON output is unchanged.
 
 * `first_hash`, `next_hash`, `first_source`, `next_source`, `size`, `size_hashes`, `size_sources` unchanged.
+
+# Scan stream
+Modes and JSON output change, see `find_hash_json`, above.
