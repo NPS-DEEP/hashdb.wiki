@@ -3,18 +3,19 @@
 * *hashdb* JSON and API interfaces change.
 * A maximum number of source offsets that can be stored for a source for a given hash is imposed.
 * `approximate_count` is replaced with `estimated_count`.
-* `count` is split into `count` and `source_count`.
+* `count` is split into `count` - total count of source and offset references, and `num_sources` - number of sources.
 
 This page attempts to document this transition, is subject to change, and may be deleted once alpha7 is in place.  Feedback on variable names, etc. is encouraged.
 
 # LMDB hash data manager (below libhashdb)
 
+* type: `source_id_offset_t`: `struct source_id_offset_t { source_id, set<file offset> }`
+* type: `source_id_offsets_t`: `typedef set<source_id_offset_t> source_id_offsets_t`
 * rename `binary_hash` to `block_hash`
-* constructor: `max_id_offset_pairs` -> `max_count` and `max_source_count`
-* `source_id_reference_t`: `struct source_id_reference_t { source_id, set<file offset> }`
-* `source_id_references_t`: `typedef set<source_id_reference_t> source_id_references_t`
-* `find`: `bool find(block_hash, entropy, block_label, id_offset_pairs)` -> `bool find(block_hash, entropy, block_label, source_id_reference_t)`
-* `find_count`: `size_t find_count(block_hash)` -> `void find_count(block_hash, &count, &source_count)`
+* constructor: `max_id_offset_pairs` -> `max_count` and `max_count_per_source`
+
+* `find`: `bool find(block_hash, &entropy, &block_label, &id_offset_pairs)` -> `bool find(block_hash, &entropy, &block_label, &source_id_offsets_t)`
+* `find_count`: `size_t find_count(block_hash)` -> `void find_count(block_hash, &count, &num_sources)`
 * `insert`: `size_t insert(block_hash, source_id, file_offset, entropy, block_label, &changes)` -> `size_t insert(block_hash, file_hash, set<file offset>, entropy, block_label, &changes)`
 * `binary_hash first_hash()` stays the same.
 * `binary_hash next_hash(previous binary_hash)` stays the same.
@@ -22,19 +23,19 @@ This page attempts to document this transition, is subject to change, and may be
 
 # Settings
 
-* `max_source_offset_pairs` splits into `max_count` and `max_source_count`
+* `max_source_offset_pairs` splits into `max_count` and `max_count_per_source`
 
 # hashdb import manager
 
+* type: `struct source_offset_t { file_hash, set<file offset> }`
+* type: `typedef set<source_offset_t> source_offsets_t`
 * Rename `binary_hash` to `block_hash`.
 * Rename `file_binary_hash` to `file_hash`.
-* Structure: `struct source_reference_t { file_hash, set<file offset> }`
-* Structure: `typedef set<source_reference_t> source_references_t`
 * constructor: same.
 * `insert_source_name` same.
 * `insert_source_data` same.
 * `insert_hash(block_hash, file_hash, file_offset, entropy, block_label)` -> `insert_hash(block_hash, file_hash, set<file offset>, entropy, block_label)`
-* `import_json`: the `source_offset_pairs` portion of JSON output changes to `source_references`:
+* `import_json`: the `source_offset_pairs` portion of JSON output changes to `source_offsets`:
 
         {
           "block_hash": "c313ac...",
@@ -72,3 +73,29 @@ This page attempts to document this transition, is subject to change, and may be
 
     The source and hash optimizations in expanded optimized mode are unchanged.
 * `size()`, `size_hashes()`, `size_sources()` are unchanged.
+
+# Scan manager
+
+* type: `struct source_offset_t { file_hash, set<file offset> }`
+* type: `typedef set<source_offset_t> source_offsets_t`
+* `find_hash`: `bool find_hash(block_hash, entropy, block_label, &source_offset_pairs)` -> `bool find_hash(block_hash, entropy, block_label, &source_offsets)`
+* `export_hash_json`: the `source_offset_pairs` portion of JSON output changes to `source_offsets`:
+
+        {
+          "block_hash": "c313ac...",
+          "entropy": 2.5,
+          "block_label": "W",
+          "source_offset_pairs": ["b9e7...", 0, "b9e7...", 4096]
+        }
+
+    changes to
+
+        {
+          "block_hash": "c313ac...",
+          "entropy": 2.5,
+          "block_label": "W",
+          "source_offsets": ["b9e7...", [0, 4096]]
+        }
+
+* `export_source_json`: Unchanged.
+* `find_hash_count`: `size_t find_hash_count(block_hash)` -> `void find_hash_count(block_hash, count, num_sources)`
