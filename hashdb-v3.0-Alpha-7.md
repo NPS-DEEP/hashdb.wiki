@@ -16,7 +16,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 * constructor: `max_id_offset_pairs` -> `max_count` and `max_count_per_source`
 * `find`: `bool find(block_hash, &entropy, &block_label, &id_offset_pairs)` -> `bool find(block_hash, &entropy, &block_label, &source_id_offsets_t)`
 * `find_count`: `size_t find_count(block_hash)` -> `void find_count(block_hash, &count, &num_sources)`
-* `insert`: `size_t insert(block_hash, source_id, file_offset, entropy, block_label, &changes)` -> `size_t insert(block_hash, file_hash, set<file offset>, entropy, block_label, &changes)`
+* `insert`: `size_t insert(block_hash, source_id, file_offset, entropy, block_label, &changes)` -> `size_t insert(block_hash, source_id, entropy, block_label, set<file offset>, &changes)`
 * `binary_hash first_hash()` stays the same.
 * `binary_hash next_hash(previous binary_hash)` stays the same.
 * `size()` stays the same.  The value returned will be the number of hash data records.
@@ -34,7 +34,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 * constructor: same.
 * `insert_source_name` same.
 * `insert_source_data` same.
-* `insert_hash(block_hash, file_hash, file_offset, entropy, block_label)` -> `insert_hash(block_hash, file_hash, set<file offset>, entropy, block_label)`
+* `insert_hash(block_hash, file_hash, file_offset, entropy, block_label)` -> `insert_hash(block_hash, file_hash, entropy, block_label, set<file offset>)`
 * `import_json`: The `file_hash` syntax stays the same.  The `block_hash` syntax changes: the `source_offset_pairs` portion changes to `source_offsets`:
 
         {
