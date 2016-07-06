@@ -50,8 +50,14 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
           "block_hash": "c313ac...",
           "entropy": 2.5,
           "block_label": "W",
-          "source_offsets": ["b9e7...", [0, 4096]]
+          "source_offsets": ["b9e7...", 2, [0, 4096]]
         }
+
+    where `source_offsets` is an array of triplets, each triplet containing:
+
+    * The file hash.
+    * The portion of the count contributed by this source.
+    * A list of file offsets where this source matches this hash.
 
 * `size()`, `size_hashes()`, `size_sources()` are unchanged.
 
@@ -101,7 +107,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
           "nonprobative_count": 2,
           "names": ["repository1", "filename1", "repo2", "f2"]
         }],
-        "source_offsets": ["f7035a...", [0, 512]]
+        "source_offsets": ["f7035a...", 2, [0, 512]]
         }
 
     `EXPANDED_OPTIMIZED`: See `EXPANDED`.  The source and hash optimizations are the same as before.
