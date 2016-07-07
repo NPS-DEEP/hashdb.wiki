@@ -27,7 +27,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 
 # hashdb import manager
 
-* type: `struct source_offset_t { file_hash, set<file offset> }`
+* type: `struct source_offset_t { file_hash, sub_count, set<file offset> }`
 * type: `typedef set<source_offset_t> source_offsets_t`
 * Rename `binary_hash` to `block_hash`.
 * Rename `file_binary_hash` to `file_hash`.
