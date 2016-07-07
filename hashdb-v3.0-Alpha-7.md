@@ -29,12 +29,13 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 
 * type: `struct source_offset_t { file_hash, sub_count, set<file offset> }`
 * type: `typedef set<source_offset_t> source_offsets_t`
+* type: `typedef set<uint64_t> file_offsets_t`
 * Rename `binary_hash` to `block_hash`.
 * Rename `file_binary_hash` to `file_hash`.
 * constructor: same.
 * `insert_source_name` same.
 * `insert_source_data` same.
-* `insert_hash(block_hash, file_hash, file_offset, entropy, block_label)` -> `insert_hash(block_hash, entropy, block_label, file_hash, sub_count, set<file offset>)`
+* `insert_hash(block_hash, file_hash, file_offset, entropy, block_label)` -> `insert_hash(block_hash, entropy, block_label, file_hash, sub_count, file offsets)`
 * `import_json`: The `file_hash` syntax stays the same.  The `block_hash` syntax changes: the `source_offset_pairs` portion changes to `source_offsets`:
 
         {
