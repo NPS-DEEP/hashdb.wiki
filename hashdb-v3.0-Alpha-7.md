@@ -51,6 +51,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
           "block_hash": "c313ac...",
           "entropy": 2.5,
           "block_label": "W",
+          "count": 2,
           "source_offsets": ["b9e7...", 2, [0, 4096]]
         }
 
@@ -99,6 +100,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
           "block_hash": "c313ac...",
           "entropy": 2.5,
           "block_label": "W",
+          "count": 2,
           "source_list_id": 57,
           "sources": [{
           "file_hash": "f7035a...",
