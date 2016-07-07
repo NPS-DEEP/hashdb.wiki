@@ -10,13 +10,13 @@ This page attempts to document the transition to alpha7, is subject to change, a
 # LMDB hash data manager (below libhashdb)
 This manager is used by libhashdb, is below libhashdb, and is not visible at the *hashdb* interface.
 
-* type: `source_id_offset_t`: `struct source_id_offset_t { source_id, set<file offset> }`
+* type: `source_id_offset_t`: `struct source_id_offset_t { source_id, file_offsets }`
 * type: `source_id_offsets_t`: `typedef set<source_id_offset_t> source_id_offsets_t`
 * rename `binary_hash` to `block_hash`
 * constructor: `max_id_offset_pairs` -> `max_count` and `max_count_per_source`
 * `find`: `bool find(block_hash, &entropy, &block_label, &id_offset_pairs)` -> `bool find(block_hash, &entropy, &block_label, &source_id_offsets_t)`
 * `find_count`: `size_t find_count(block_hash)` -> `void find_count(block_hash, &count, &num_sources)`
-* `insert`: `size_t insert(block_hash, source_id, file_offset, entropy, block_label, &changes)` -> `size_t insert(block_hash, entropy, block_label, source_id, sub_count, set<file offset>, &changes)`
+* `insert`: `size_t insert(block_hash, source_id, file_offset, entropy, block_label, &changes)` -> `size_t insert(block_hash, entropy, block_label, source_id, sub_count, filel_offsets, &changes)`
 * `binary_hash first_hash()` stays the same.
 * `binary_hash next_hash(previous binary_hash)` stays the same.
 * `size()` stays the same.  The value returned will be the number of hash data records.
@@ -27,7 +27,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 
 # hashdb import manager
 
-* type: `struct source_offset_t { file_hash, sub_count, set<file offset> }`
+* type: `struct source_offset_t { file_hash, sub_count, file_offsets }`
 * type: `typedef set<source_offset_t> source_offsets_t`
 * type: `typedef set<uint64_t> file_offsets_t`
 * Rename `binary_hash` to `block_hash`.
@@ -35,7 +35,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 * constructor: same.
 * `insert_source_name` same.
 * `insert_source_data` same.
-* `insert_hash(block_hash, file_hash, file_offset, entropy, block_label)` -> `insert_hash(block_hash, entropy, block_label, file_hash, sub_count, file offsets)`
+* `insert_hash(block_hash, file_hash, file_offset, entropy, block_label)` -> `insert_hash(block_hash, entropy, block_label, file_hash, sub_count, file_offsets)`
 * `import_json`: The `file_hash` syntax stays the same.  The `block_hash` syntax changes: the `source_offset_pairs` portion changes to `source_offsets`:
 
         {
@@ -64,7 +64,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 
 # Scan manager
 
-* type: `struct source_offset_t { file_hash, set<file offset> }`
+* type: `struct source_offset_t { file_hash, file_offsets }`
 * type: `typedef set<source_offset_t> source_offsets_t`
 * `find_hash`: `bool find_hash(block_hash, entropy, block_label, &source_offset_pairs)` -> `bool find_hash(block_hash, entropy, block_label, count, &source_offsets)`
 * `export_hash_json`: the `source_offset_pairs` portion of JSON output changes to `source_offsets`, see `block_hash` in `import_json`.
