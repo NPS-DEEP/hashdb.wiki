@@ -116,7 +116,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 
         { "block_hash": "c313ac...", "count": 10, "num_sources": 2 }
 
-    `APPROXIMATE_COUNT` renames to `PROBABLE_COUNT`.  JSON output is unchanged.
+    `APPROXIMATE_COUNT` renames to `PROBABLE_COUNT`.
 
 * `first_hash`, `next_hash`, `first_source`, `next_source`, `size`, `size_hashes`, `size_sources` unchanged.
 
