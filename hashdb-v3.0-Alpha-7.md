@@ -67,7 +67,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 
 * type: `struct source_offset_t { file_hash, file_offsets }`
 * type: `typedef set<source_offset_t> source_offsets_t`
-* `find_hash`: `bool find_hash(block_hash, entropy, block_label, &source_offset_pairs)` -> `bool find_hash(block_hash, entropy, block_label, count, &source_offsets)`
+* `find_hash`: `bool find_hash(block_hash, &entropy, &block_label, &source_offset_pairs)` -> `bool find_hash(block_hash, &entropy, &block_label, &count, &source_offsets)`
 * `export_hash_json`: the `source_offset_pairs` portion of JSON output changes to `source_offsets`, see `block_hash` in `import_json`.
 * `export_source_json`: Unchanged.
 * `find_hash_count`: `size_t find_hash_count(block_hash)` -> `void find_hash_count(block_hash, count, num_sources)`
