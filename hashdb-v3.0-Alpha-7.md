@@ -2,7 +2,7 @@
 
 * *hashdb* JSON and API interfaces change.
 * Now a maximum number of 1,000 source offsets can be stored for a source for a given hash.  If a source is imported and it has over 1,000 identical blocks, no more than 1,000 of them can be stored.
-* `approximate_count` is replaced with `probable_count`.  This value can be wrong on a partial-hash-value collision.  All count values might be able to become wrong when using some database manipulation commands.
+* `approximate_count` can be wrong on a partial-hash-value collision.  All count values might be able to become wrong when using some database manipulation commands.
 * `count` is split into `count` - total count of (source, offset) tuple references, and `num_sources` - number of sources.
 
 This page attempts to document the transition to alpha7, is subject to change, and may be deleted once alpha7 is in place.  Feedback on variable names, etc. is encouraged.
@@ -69,7 +69,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 * `export_hash_json`: the `source_offset_pairs` portion of JSON output changes to `source_offsets`, see `block_hash` in `import_json`.
 * `export_source_json`: Unchanged.
 * `find_hash_count`: `size_t find_hash_count(block_hash)` -> `void find_hash_count(block_hash, count, num_sources)`
-* `find_estimated_hash_count`: `size_t find_approximate_hash_count(block_hash)` -> `size_t find_probable_hash_count(block_hash)` where returned value now is not logarithmic and is not truncated by max `m`.
+* `find_approximate_hash_count`: `size_t find_approximate_hash_count(block_hash)` logarithmic value is no longer truncated by max `m`.
 * `find_source_data`: Unchanged.
 * `find_source_names`: Unchanged.
 * `find_hash_json`: `string find_hash_json(mode, block_hash)`: Some JSON modes and JSON output change:
@@ -112,11 +112,11 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 
     `EXPANDED_OPTIMIZED`: See `EXPANDED`.  The source and hash optimizations are the same as before.
 
-    `COUNT_ONLY`: Additional `num_sources` field is added, for example:
+    `COUNT_ONLY`: Additional `num_sources` field is added to indicate the number of sources (not offsets) relevant to this hash, for example:
 
         { "block_hash": "c313ac...", "count": 10, "num_sources": 2 }
 
-    `APPROXIMATE_COUNT` renames to `PROBABLE_COUNT`.
+    `APPROXIMATE_COUNT` stays the same.
 
 * `first_hash`, `next_hash`, `first_source`, `next_source`, `size`, `size_hashes`, `size_sources` unchanged.
 
