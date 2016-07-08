@@ -14,7 +14,7 @@ This manager is used by libhashdb, is below libhashdb, and is not visible at the
 * type: `source_id_offsets_t`: `typedef set<source_id_offset_t> source_id_offsets_t`
 * rename `binary_hash` to `block_hash`
 * constructor: `max_id_offset_pairs` -> `max_count` and `max_count_per_source`
-* `find`: `bool find(block_hash, &entropy, &block_label, &id_offset_pairs)` -> `bool find(block_hash, &entropy, &block_label, &source_id_offsets_t)`
+* `find`: `bool find(block_hash, &entropy, &block_label, &id_offset_pairs)` -> `bool find(block_hash, &entropy, &block_label, &count, &source_id_offsets_t)`
 * `find_count`: `size_t find_count(block_hash)` -> `void find_count(block_hash, &count, &num_sources)`
 * `insert`: `size_t insert(block_hash, source_id, file_offset, entropy, block_label, &changes)` -> `size_t insert(block_hash, entropy, block_label, source_id, sub_count, filel_offsets, &changes)`
 * `binary_hash first_hash()` stays the same.
