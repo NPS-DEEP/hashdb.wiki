@@ -1,5 +1,11 @@
 *hashdb* v3.0 Alpha 6 is now available.
-### Added recently:
+### Added in Alpha 7:
+* `count` values are tracked for hashes even when source file offsets are not recorded.
+* `sub_count` values are tracked for each source of each hash for recording count contributions from individual sources.
+* File offsets actually tracked may be less than `count` and are limited by configuration variables `max_count` and `max_sub_count`.  Also, due to a LMDB data storage limitation, no more than 50 file offsets may be stored for a given source for a hash.
+* JSON structures and API interfaces change.
+
+### Added less recently:
 * Recursive decompression, but only zip is in place, need gzip, base64.
 * scan_stream is reworked.  It is now compatible with Windows.
 * `ingest`, `scan_image`, and `read_bytes` interfaces are implemented, removing the requirement for **bulk_extractor**.
