@@ -1,4 +1,4 @@
-*hashdb* v3.0 Alpha 6 is now available.
+*hashdb* v3.0 Alpha 7 is now available.
 ### Added in Alpha 7:
 * `count` values are tracked for hashes even when source file offsets are not recorded.
 * `sub_count` values are tracked for each source of each hash for recording count contributions from individual sources.
