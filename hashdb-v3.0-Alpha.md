@@ -1,4 +1,10 @@
 *hashdb* v3.0 Alpha 7 is now available.
+### Added in Alpha 9:
+* gzip is added.  base64 will not be added.
+* Recursion paths are fixed and they work with **SectorScope**.
+* Mac compiles with Homebrew, but Python bindings do not work.
+* Serial file image types such as `.001`, `.000`, and `.001.vmdk` will not be supported.
+
 ### Added in Alpha 7:
 * `count` values are tracked for hashes even when source file offsets are not recorded.
 * `sub_count` values are tracked for each source of each hash for recording count contributions from individual sources.
@@ -21,12 +27,8 @@
 * We will not add performance optimizations: prefetch thread, SEC_LARGE_PAGES in LMDB.
 
 ### Still needed for the v3.0 release:
-* Add gzip and base64 decompression capability.
-* More serial file image types may or may not be supported, such as `.001`, `.000`, and `.001.vmdk`.
-* Port to Macintosh.
-* Python bindings for Macintosh.
-* Run more tests.
-* Proofread the Users Manual.
+* User acceptance, user testing.
+* Python bindings for Mac may be worked out or may be left as a deficiency.
 
 ### Recommended links:
 * *hashdb* v3.0 Users Manual (DRAFT): [here](http://digitalcorpora.org/downloads/hashdb/hashdb_um.pdf) covering topics including:
