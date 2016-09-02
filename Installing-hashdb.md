@@ -18,6 +18,7 @@ Set up the build environment:
     sudo dnf install gcc-c++
     sudo dnf install openssl-devel
     sudo dnf install libewf-devel
+    sudo dnf install bzip2-devel
     sudo dnf install zlib-devel
     sudo dnf install swig
     sudo dnf install python-devel
@@ -26,13 +27,14 @@ Set up the build environment:
 The `swig` and `python-devel` packages are only required if you want to build the *hashdb* Python extension module.  `libtool` is only required for developers who build from GitHub source.
 
 ### Ubuntu 16.0.4 LTS x64
-    sudo apt-get install autoconf build-essential libssl-dev libtool-bin python-dev swig libewf-dev zlib-dev
+    sudo apt-get install autoconf build-essential libssl-dev libtool-bin python-dev swig libewf-dev bzip2-dev zlib-dev
 
 ### Fedora 20:
     sudo yum update
     sudo yum groupinstall development-tools
     sudo yum install openssl-devel
     sudo yum install libewf-devel
+    sudo yum install bzip2-devel
     sudo yum install zlib-devel
     sudo yum install gcc-c++
 
@@ -41,6 +43,7 @@ The `swig` and `python-devel` packages are only required if you want to build th
     sudo yum gropuinstall development tools
     sudo yum install openssl-devel
     sudo yum install libewf-devel
+    sudo yum install bzip2-devel
     sudo yum install zlib-devel
 
 ### Mac using Homebrew
@@ -55,6 +58,7 @@ Install dependencies:
     brew install automake
     brew install gcc
     brew install libewf
+    brew install bzip2
     brew install openssl
 
 When running `make`, the build environment may not be able to find the compiler or packages.
