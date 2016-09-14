@@ -2,15 +2,15 @@ Welcome to the hashdb wiki!
 
 '''hashdb''' is a tool for finding previously identified blocks of data in media such as disk images.
 '''hashdb''' provides the following:
-* The '''hashdb''' tool used to create hash databases, import block hashes, provide lookup services, and manage block hash databases.
-* The '''hashdb''' library that allows other programs to create hash databases or scan for block hashes.  The '''hashdb''' scanner in '''bulk_extractor''' uses '''libhashdb''' to search for previously identified blocks of data.
+* The '''hashdb''' tool used to create hash databases, import block hashes, scan, and manage block hash databases.
+* The '''hashdb''' library providing '''C++''' and '''Python''' interfaces.
 
 == Downloads ==
 '''hashdb''' is available for Windows, Linux, and Mac users, please see [[Installing hashdb]].  Files are available for download [http://digitalcorpora.org/downloads/hashdb here].
 
 == Documentation ==
 * '''[http://digitalcorpora.org/downloads/hashdb/hashdb_um.pdf hashdb Users Manual]'''.
-* '''[http://digitalcorpora.org/downloads/hashdb/hashdb_quick_reference.pdf hashdb Quick Reference sheet]'''.
+* '''[http://digitalcorpora.org/downloads/hashdb/hashdb_quick_reference.pdf hashdb Quick Reference]'''.
 
 == Papers ==
 * '''[http://www.osdfcon.org/presentations/2015/McCarrin-Allen_osdfcon.pdf Rapid Recognition of Blacklisted Files and Fragments]''' describes how '''hashdb''' and '''SectorScope''' are effective in a digital Forensics toolchain.
@@ -21,11 +21,7 @@ Welcome to the hashdb wiki!
 * '''[http://simson.net/ref/2012/kmf_thesis.pdf Using Distinct Sectors in Media Sampling and Full Media Analysis to Detect Presence of Documents From a Corpus]''' is the thesis created by Kristina Foster from which hashdb was based.
 
 <!-- * Forensics wiki entry available soon at '''[http://www.forensicswiki.org/wiki/hashdb]'''. -->
-== Quick Links ==
-* [[Installing hashdb]]
-* [http://digitalcorpora.org/downloads/hashdb downloads/hashdb] on digitalcorpora
-* [http://github.com/simsong/bulk_extractor/wiki bulk_extractor]
-* [[License|License]]
+
 == Contacts ==
 * Developer: Bruce Allen bdallen nps edu.
 * Bulk Extractor Users Group: [[http://groups.google.com/group/bulk_extractor-users]].
