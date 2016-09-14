@@ -5,12 +5,15 @@ Welcome to the hashdb wiki!
 * The '''hashdb''' tool used to create hash databases, import block hashes, scan, and manage block hash databases.
 * The '''hashdb''' library providing '''C++''' and '''Python''' interfaces.
 
-== Downloads ==
 '''hashdb''' is available for Windows, Linux, and Mac users, please see [[Installing hashdb]].  Files are available for download [http://digitalcorpora.org/downloads/hashdb here].
 
-== Documentation ==
-* '''[http://digitalcorpora.org/downloads/hashdb/hashdb_um.pdf hashdb Users Manual]'''.
-* '''[http://digitalcorpora.org/downloads/hashdb/hashdb_quick_reference.pdf hashdb Quick Reference]'''.
+== Quick Links ==
+* '''[https://github.com/NPS-DEEP/hashdb/blob/master/doc/announce/announce_3.0.0.md Release Notes]'''
+* '''[http://digitalcorpora.org/downloads/hashdb/hashdb_um.pdf hashdb Users Manual]'''
+* '''[http://digitalcorpora.org/downloads/hashdb/hashdb_quick_reference.pdf hashdb Quick Reference]'''
+* '''[http://digitalcorpora.org/downloads/hashdb Download]'''
+* '''[[Installing hashdb|Install]]'''
+* '''[[License]]'''
 
 == Papers ==
 * '''[http://www.osdfcon.org/presentations/2015/McCarrin-Allen_osdfcon.pdf Rapid Recognition of Blacklisted Files and Fragments]''' describes how '''hashdb''' and '''SectorScope''' are effective in a digital Forensics toolchain.
