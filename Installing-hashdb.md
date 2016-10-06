@@ -2,7 +2,7 @@
 
 # Windows
 1. Uninstall any previous version of *hashdb*.
-1. Download and install the *hashdb* and *bulk_extractor* Windows installers from [here](http://digitalcorpora.org/downloads/hashdb/experimental).  A compatible version of SectorScope is also available at this link.
+1. Download and install the *hashdb* and *bulk_extractor* Windows installers from [here](http://digitalcorpora.org/downloads/hashdb).  A compatible version of SectorScope is also available at this link.
 
 # Linux Flavors
 *hashdb* is expected to be compatible with several Linux flavors.  Steps are shown to configure, build, and install *hashdb*.
