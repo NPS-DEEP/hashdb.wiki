@@ -27,8 +27,8 @@ Interfaces:
 
 * `bool insert(file hash, &changes, &source_id)` acquires a source ID for the file hash.  True and new source ID or false and existing source ID.
 * `bool find(file hash, &source_id)` returns source ID and true else 0 and false.
-* `iterator()` returns a new source ID iterator.  Delete it when done.
-* `string next(it)` returns the next source ID for the iterator else "".
+* `it iterator()` returns a new source ID iterator.  Delete it when done.
+* `string next(it)` returns the next source ID for the given iterator else "".
 
 ## Source Name Store
 Stores all (repository name, filename) tuples associated with each source.
