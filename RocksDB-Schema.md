@@ -31,14 +31,14 @@ Interfaces:
 * `string next(it)` returns the next source ID for the given iterator else "".
 
 ## Source Name Store
-Stores all (repository name, filename) tuples associated with each source.
+Stores all (repository name, filename) tuples associated with each source ID.
 
-* key = file hash + repository name + filename
-* value = null
+* key = source_id + repository name + filename
+* value = ""
 
 Interfaces:
 
-* `void insert(file hash, repository name, filename)`
+* `void insert(source_id, repository name, filename)`
   Add the record.  Update status if already there.
 * `bool find(source_id, max_count, &names[])`
   Get filename, repository_name pairs, false if no source_id.
