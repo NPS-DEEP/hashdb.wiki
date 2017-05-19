@@ -5,7 +5,15 @@ Welcome to the hashdb wiki!
 * The '''hashdb''' tool used to create hash databases, import block hashes, scan, and manage block hash databases.
 * The '''hashdb''' library providing '''C++''' and '''Python''' interfaces.
 
-'''hashdb''' is available for Windows, Linux, and Mac users, please see [[Installing hashdb]].  Files are available for download [http://digitalcorpora.org/downloads/hashdb here].
+'''hashdb''' is available for Windows, Linux, and Mac users, please see [[Installing hashdb]].
+
+== hashdb Version 3.1.0 ==
+'''hashdb''' v3.1.0 fixes a halting bug encountered when creating large databases.  It is similar to '''hashdb''' v3.0.0, but does not record source offset values.  It is available for download under the hashdb-3.1.0 sub-directory [http://digitalcorpora.org/downloads/hashdb/hashdb-3.1.0 here] or, for developers, from GitHub.
+
+For further information on this release, please see Section Changes Over the hashdb v3.0.0 Release in the [http://downloads.digitalcorpora.org/downloads/hashdb/hashdb-3.1.0/hashdb_um.pdf#subsection.1.5 hashdb v3.1.0 Users Manual].
+
+== hashdb Version 3.0.0 ==
+'''hashdb''' Version 3.0.0 is available for download [http://digitalcorpora.org/downloads/hashdb here].
 
 == Quick Links ==
 * '''[https://github.com/NPS-DEEP/hashdb/blob/master/doc/announce/announce_3.0.0.md Release Notes]'''
