@@ -17,6 +17,11 @@ For further information on this release, please see the latest Release Notes und
 == hashdb Version 3.0.0 ==
 '''hashdb''' Version 3.0.0 is available for download [http://digitalcorpora.org/downloads/hashdb here].
 
+== Compatibility with SectorScope and bulk_extractor ==
+'''hashdb''' Version 3.1.0 breaks compatibility with SectorScope and bulk_extractor.  To use these tools:
+* SectorScope: Please use SectorScope v0.7.1.
+* bulk_extractor: Please re-build with the updated scanner available at [[hashdb 3.1.0 and bulk_extractor]].
+
 == Quick Links ==
 * '''[https://github.com/NPS-DEEP/hashdb/blob/master/doc/announce/announce_3.0.0.md Release Notes]'''
 * '''[http://digitalcorpora.org/downloads/hashdb/hashdb_um.pdf hashdb Users Manual]'''
