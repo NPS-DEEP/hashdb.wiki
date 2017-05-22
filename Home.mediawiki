@@ -8,9 +8,11 @@ Welcome to the hashdb wiki!
 '''hashdb''' is available for Windows, Linux, and Mac users, please see [[Installing hashdb]].
 
 == hashdb Version 3.1.0 ==
-'''hashdb''' v3.1.0 fixes a halting bug encountered when creating large databases.  It is similar to '''hashdb''' v3.0.0, but does not record source offset values.  It is available for download under the hashdb-3.1.0 sub-directory [http://digitalcorpora.org/downloads/hashdb/hashdb-3.1.0 here] or, for developers, from GitHub.
+'''hashdb''' v3.1.0 fixes a halting bug encountered when creating large databases.  It is similar to '''hashdb''' v3.0.0, but does not record source offset values.  It is available for download [http://digitalcorpora.org/downloads/hashdb here] or, for developers, from GitHub.
 
-For further information on this release, please see Section Changes Over the hashdb v3.0.0 Release in the [http://downloads.digitalcorpora.org/downloads/hashdb/hashdb-3.1.0/hashdb_um.pdf#subsection.1.5 hashdb v3.1.0 Users Manual].
+'''hashdb''' v3.1.0 is not compatible with '''hashdb''' v3.0.0.  Users are not encouraged to update to v3.1.0 unless they expect to require a very large database.
+
+For further information on this release, please see the latest Release Notes under the doc/announce directory, [https://github.com/NPS-DEEP/hashdb/tree/master/doc/announce here].
 
 == hashdb Version 3.0.0 ==
 '''hashdb''' Version 3.0.0 is available for download [http://digitalcorpora.org/downloads/hashdb here].
