@@ -26,8 +26,8 @@ Set up the build environment:
 
 The `swig` and `python-devel` packages are only required if you want to build the *hashdb* Python extension module.  `libtool` is only required for developers who build from GitHub source.
 
-### Ubuntu 16.0.4 LTS x64
-    sudo apt-get install autoconf build-essential libssl-dev libtool-bin python-dev swig libewf-dev bzip2-dev zlib-dev
+### Ubuntu 16.4 LTS x64
+    sudo apt-get install autoconf build-essential libssl-dev libtool-bin python-dev swig libewf-dev libbz2-dev zlib1g-dev
 
 ### Fedora 20:
     sudo yum update
